@@ -1,0 +1,1836 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Project ZeST: "The View" v3 (Working Draft) — EU TEN-T &amp; Verified Trade Events</title>
+    <style>
+        * { box-sizing: border-box; }
+        body {
+            margin: 0;
+            padding: 12px 18px 28px 18px;
+            background: #f8fafc;
+            color: #0f172a;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+        }
+        .top-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: #003399;
+            color: #ffffff;
+            padding: 10px 16px;
+            border-radius: 8px;
+            border-bottom: 3px solid #ffcc00;
+            margin-bottom: 10px;
+            flex-wrap: wrap;
+            gap: 10px;
+            box-shadow: 0 3px 10px rgba(0, 51, 153, 0.16);
+        }
+        .title-row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+        .title-block h1 { margin: 0; font-size: 16.5px; color: #ffffff; letter-spacing: 0.2px; }
+        .draft-pill {
+            background: #fef08a;
+            color: #78350f;
+            border: 1.5px solid #f59e0b;
+            font-size: 10.5px;
+            font-weight: 800;
+            padding: 3px 9px;
+            border-radius: 12px;
+            letter-spacing: 0.4px;
+        }
+        .title-block p { margin: 3px 0 0 0; font-size: 11px; color: #dbeafe; }
+        .toolbar { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+        .nav-link-btn {
+            background: #ffcc00;
+            color: #003399;
+            text-decoration: none;
+            padding: 5px 10px;
+            border-radius: 6px;
+            font-size: 11px;
+            font-weight: 800;
+            border: 1px solid #f59e0b;
+            white-space: nowrap;
+        }
+        .nav-link-btn:hover { background: #fef08a; }
+        .nav-link-btn.secondary {
+            background: rgba(255,255,255,0.16);
+            color: #ffffff;
+            border-color: rgba(255,255,255,0.38);
+        }
+        .nav-link-btn.secondary:hover { background: #ffcc00; color: #003399; }
+        .zoom-controls {
+            display: flex;
+            align-items: center;
+            background: rgba(255,255,255,0.12);
+            padding: 3px;
+            border-radius: 6px;
+            border: 1px solid rgba(255,255,255,0.28);
+            gap: 3px;
+        }
+        .zoom-btn {
+            background: rgba(255,255,255,0.18);
+            color: #ffffff;
+            border: none;
+            padding: 4px 9px;
+            border-radius: 4px;
+            font-size: 11.5px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+        .zoom-btn:hover { background: #ffcc00; color: #003399; }
+        .zoom-label { font-size: 11px; font-weight: 700; color: #ffcc00; min-width: 48px; text-align: center; }
+
+        .controls-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 10px;
+            background: #ffffff;
+            padding: 8px 12px;
+            border-radius: 8px;
+            border: 1px solid #cbd5e1;
+        }
+        .tab-group, .milestone-bar {
+            display: flex;
+            gap: 5px;
+            flex-wrap: wrap;
+            align-items: center;
+        }
+        .bar-label {
+            font-size: 11px;
+            font-weight: 700;
+            color: #475569;
+            text-transform: uppercase;
+            letter-spacing: 0.4px;
+            margin-right: 4px;
+        }
+        .tab-btn {
+            background: #f8fafc;
+            color: #334155;
+            border: 1px solid #cbd5e1;
+            padding: 5px 10px;
+            border-radius: 6px;
+            font-size: 11px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+        .tab-btn:hover { background: #e2e8f0; color: #0f172a; }
+        .tab-btn.active { background: #003399; color: #ffffff; border-color: #003399; }
+        .ms-btn {
+            background: #ffffff;
+            color: #003399;
+            border: 1.5px solid #003399;
+            padding: 4px 9px;
+            border-radius: 14px;
+            font-size: 11px;
+            font-weight: 800;
+            cursor: pointer;
+            transition: all 0.15s ease;
+        }
+        .ms-btn:hover { background: #eff6ff; }
+        .ms-btn.active { background: #ffcc00; color: #003399; border-color: #b45309; box-shadow: 0 2px 6px rgba(0,51,153,0.2); }
+        .ms-btn.lane12-btn {
+            background: #eef2ff;
+            color: #312e81;
+            border-color: #4338ca;
+        }
+        .ms-btn.lane12-btn.active {
+            background: #312e81;
+            color: #fde047;
+            border-color: #312e81;
+        }
+
+        .stage-container {
+            background: #ffffff;
+            border-radius: 8px;
+            padding: 8px 10px;
+            border: 1px solid #cbd5e1;
+            box-shadow: 0 4px 14px rgba(15, 23, 42, 0.06);
+            margin-bottom: 12px;
+        }
+        .stage-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: #0f172a;
+            color: #ffffff;
+            padding: 6px 14px;
+            border-radius: 5px;
+            margin-bottom: 6px;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+        .stage-header .phase-name { font-size: 13px; font-weight: 700; color: #ffcc00; }
+        .stage-header .phase-kpi {
+            font-size: 11px;
+            font-weight: 600;
+            color: #f8fafc;
+            background: #1e293b;
+            padding: 3px 10px;
+            border-radius: 4px;
+            border: 1px solid #334155;
+        }
+        .svg-viewport {
+            width: 100%;
+            overflow-x: auto;
+            overflow-y: auto;
+            border: 1px solid #94a3b8;
+            border-radius: 4px;
+            background: #ffffff;
+        }
+        svg.swimlane-svg {
+            display: block;
+            height: auto;
+            transform-origin: top left;
+        }
+        .milestone-pin { cursor: pointer; }
+        .milestone-pin:hover rect { stroke-width: 2.6; filter: brightness(1.06); }
+        .clickable-lane { cursor: pointer; }
+        .clickable-lane:hover { opacity: 0.92; }
+
+        .callout-card {
+            width: 100%;
+            height: 100%;
+            border-radius: 6px;
+            padding: 6px 10px;
+            background: rgba(255, 255, 255, 0.97);
+            border: 1.5px solid #003399;
+            border-left: 5px solid #003399;
+            color: #0f172a;
+            box-shadow: 0 2px 8px rgba(15, 23, 42, 0.12);
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+        .callout-card.callout-l12 {
+            background: #eef2ff;
+            border: 1.5px solid #4338ca;
+            border-left: 5px solid #312e81;
+            cursor: pointer;
+        }
+        .callout-card.callout-l12:hover {
+            background: #e0e7ff;
+        }
+        .callout-title {
+            font-size: 10px;
+            font-weight: 800;
+            color: #003399;
+            margin-bottom: 3px;
+            padding-bottom: 2px;
+            border-bottom: 1px solid #cbd5e1;
+        }
+        .callout-card.callout-l12 .callout-title {
+            color: #312e81;
+            border-bottom-color: #a5b4fc;
+        }
+        .callout-line { font-size: 9px; line-height: 1.3; color: #1e293b; margin: 1px 0; }
+
+        .legend-bar {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 14px;
+            font-size: 10.5px;
+            color: #334155;
+            margin-top: 6px;
+            padding: 6px 10px;
+            background: #f8fafc;
+            border-radius: 5px;
+            border: 1px solid #e2e8f0;
+            align-items: center;
+        }
+        .leg-item { display: flex; align-items: center; gap: 5px; font-weight: 600; }
+        .leg-swatch { width: 18px; height: 3px; display: inline-block; border-radius: 2px; }
+
+        .inspector-panel {
+            background: #ffffff;
+            border: 1.5px solid #003399;
+            border-top: 4px solid #ffcc00;
+            border-radius: 8px;
+            padding: 14px 16px;
+            box-shadow: 0 4px 16px rgba(0, 51, 153, 0.08);
+        }
+        .inspector-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 8px;
+            border-bottom: 1px solid #e2e8f0;
+            padding-bottom: 8px;
+            margin-bottom: 10px;
+        }
+        .inspector-title-group { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+        .inspector-badge {
+            background: #003399;
+            color: #ffcc00;
+            font-weight: 800;
+            font-size: 12.5px;
+            padding: 4px 10px;
+            border-radius: 14px;
+            border: 1.5px solid #ffcc00;
+        }
+        .inspector-name { font-size: 15px; font-weight: 800; color: #0f172a; }
+        .state-pill {
+            font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+            font-size: 10.5px;
+            font-weight: 700;
+            background: #ecfdf5;
+            color: #065f46;
+            border: 1px solid #6ee7b7;
+            padding: 3px 8px;
+            border-radius: 4px;
+        }
+        .inspector-meta {
+            font-size: 11px;
+            font-weight: 600;
+            color: #1e3a8a;
+            background: #eff6ff;
+            border: 1px solid #bfdbfe;
+            padding: 3px 9px;
+            border-radius: 5px;
+        }
+        .sub-meta-bar {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            font-size: 11.5px;
+            color: #334155;
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 6px;
+            padding: 7px 11px;
+            margin-bottom: 10px;
+        }
+        .inspector-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 12px;
+        }
+        .insp-card {
+            background: #f8fafc;
+            border: 1px solid #cbd5e1;
+            border-radius: 6px;
+            padding: 10px 12px;
+        }
+        .insp-card h3 {
+            margin: 0 0 6px 0;
+            font-size: 11.5px;
+            text-transform: uppercase;
+            letter-spacing: 0.4px;
+            color: #003399;
+            border-bottom: 1px solid #e2e8f0;
+            padding-bottom: 4px;
+        }
+        .insp-card ul { margin: 0; padding-left: 16px; font-size: 11.5px; line-height: 1.45; color: #1e293b; }
+        .insp-card li { margin-bottom: 3px; }
+        .stake-row { font-size: 11.5px; margin-bottom: 6px; line-height: 1.38; }
+        .stake-label { font-weight: 700; color: #0f172a; }
+        .legal-callout {
+            margin-top: 8px;
+            background: #fffbeb;
+            border-left: 4px solid #d97706;
+            padding: 6px 9px;
+            font-size: 11px;
+            color: #78350f;
+            border-radius: 0 4px 4px 0;
+            line-height: 1.4;
+        }
+        pre.payload-box {
+            margin: 8px 0 0 0;
+            background: #0f172a;
+            color: #e2e8f0;
+            padding: 8px 10px;
+            border-radius: 5px;
+            font-size: 10.5px;
+            line-height: 1.38;
+            overflow-x: auto;
+            font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+        }
+        .vsm-row {
+            font-size: 11.2px;
+            padding: 7px 9px;
+            border-radius: 5px;
+            margin-bottom: 6px;
+            line-height: 1.4;
+        }
+        .vsm-row.baseline {
+            background: #fff1f2;
+            border: 1px solid #fecdd3;
+            border-left: 4px solid #be123c;
+            color: #881337;
+        }
+        .vsm-row.target {
+            background: #ecfdf5;
+            border: 1px solid #a7f3d0;
+            border-left: 4px solid #059669;
+            color: #064e3b;
+            font-weight: 600;
+        }
+
+        .drawer-backdrop {
+            position: fixed;
+            inset: 0;
+            background: rgba(15, 23, 42, 0.42);
+            z-index: 900;
+            display: none;
+        }
+        .drawer-backdrop.open { display: block; }
+        .slide-drawer {
+            position: fixed;
+            top: 0;
+            right: -560px;
+            width: min(540px, 94vw);
+            height: 100vh;
+            background: #ffffff;
+            z-index: 950;
+            box-shadow: -6px 0 28px rgba(15, 23, 42, 0.25);
+            border-left: 4px solid #003399;
+            transition: right 0.22s ease-out;
+            display: flex;
+            flex-direction: column;
+        }
+        .slide-drawer.open { right: 0; }
+        .drawer-top {
+            background: #003399;
+            color: #ffffff;
+            padding: 12px 16px;
+            border-bottom: 3px solid #ffcc00;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+        }
+        .drawer-close {
+            background: rgba(255,255,255,0.18);
+            color: #ffffff;
+            border: 1px solid rgba(255,255,255,0.35);
+            border-radius: 5px;
+            padding: 4px 10px;
+            font-size: 12px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+        .drawer-close:hover { background: #ffcc00; color: #003399; }
+        .drawer-body {
+            padding: 14px 16px 24px 16px;
+            overflow-y: auto;
+            flex: 1;
+        }
+        .drawer-nav {
+            display: flex;
+            justify-content: space-between;
+            gap: 8px;
+            margin-bottom: 12px;
+        }
+        .drawer-step-btn {
+            background: #f1f5f9;
+            color: #003399;
+            border: 1px solid #cbd5e1;
+            border-radius: 5px;
+            padding: 5px 10px;
+            font-size: 11px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+        .drawer-step-btn:hover { background: #dbeafe; }
+
+        @media print {
+            body { background: #ffffff; padding: 0; }
+            .toolbar, .controls-bar, .drawer-backdrop, .slide-drawer { display: none !important; }
+            .stage-container { page-break-after: always; box-shadow: none; border: none; padding: 0; }
+            .svg-viewport { overflow: visible; border: none; }
+            svg.swimlane-svg { width: 100% !important; max-height: none !important; }
+        }
+    </style>
+</head>
+<body>
+    <div class="top-bar">
+        <div class="title-block">
+            <div class="title-row">
+                <h1 id="main-title"></h1>
+                <span class="draft-pill" id="draft-badge"></span>
+            </div>
+            <p id="main-subtitle"></p>
+        </div>
+        <div class="toolbar">
+            <a class="nav-link-btn" href="./zest_vte_financial_wip.html" title="Open Synchronized Riho Financial WIP View">View 2: Financial WIP &amp; VTE Map →</a>
+            <a class="nav-link-btn secondary" href="./zest_vte_schema_matrix.html" title="Open Schema Cross-Walk &amp; Gap Matrix">Schema Matrix ↗</a>
+            <div class="zoom-controls">
+                <button class="zoom-btn" onclick="setFitWidth()" title="Fit to screen width">Fit</button>
+                <button class="zoom-btn" onclick="setActualWidth()" title="1480px scrollable width">1480px</button>
+                <button class="zoom-btn" onclick="adjustZoom(-15)">−</button>
+                <span class="zoom-label" id="zoom-readout">Fit</span>
+                <button class="zoom-btn" onclick="adjustZoom(15)">+</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="controls-bar">
+        <div class="milestone-bar" id="milestone-controls">
+            <span class="bar-label">Inspect Corridor Milestones &amp; Lane 12 Architecture:</span>
+        </div>
+    </div>
+
+    <div id="diagrams-root"></div>
+
+    <div class="inspector-panel" id="inspector-panel"></div>
+
+    <div class="drawer-backdrop" id="drawer-backdrop" onclick="closeDrawer()"></div>
+    <aside class="slide-drawer" id="slide-drawer" aria-label="Milestone Inspector Popup">
+        <div class="drawer-top">
+            <div style="display:flex; align-items:center; gap:8px;">
+                <span class="inspector-badge" id="drawer-badge" style="background:#ffcc00; color:#003399;">M6</span>
+                <strong id="drawer-title" style="font-size:14px;">Milestone Inspector</strong>
+            </div>
+            <button class="drawer-close" onclick="closeDrawer()">✕ Close (Esc)</button>
+        </div>
+        <div class="drawer-body" id="drawer-body"></div>
+    </aside>
+
+    <script>
+        const schema = {
+  "metadata": {
+    "title": "Project ZeST: \"The View\" \u2014 EU TEN-T & Verified Trade Events (VTE) Architecture",
+    "subtitle": "Target Architecture (13 Lanes \u00b7 7 Milestones \u00b7 Single-Buyer FCL Baseline) | Reg. (EU) 2020/1056 (eFTI) \u00b7 DCSA v3.0 IoT \u00b7 eCMR \u00b7 eIDAS 2.0 \u00b7 ISO 20022",
+    "draft_badge": "PRE-PILOT ARCHITECTURE \u2014 FOR DISCUSSION",
+    "version": "3.0.0-working-draft",
+    "canvas": {
+      "lane_height": 48,
+      "svg_width": 1480,
+      "label_col_width": 170,
+      "box_height": 28
+    }
+  },
+  "lanes": [
+    {
+      "id": 0,
+      "name": "EU eFTI / PCS / B2B & VTE\n(2020/1056 \u00b7 DCSA 3.0 \u00b7 eIDAS 2)",
+      "bg": "#fefce8",
+      "label_bg": "#003399",
+      "textColor": "#ffcc00",
+      "borderColor": "#eab308"
+    },
+    {
+      "id": 1,
+      "name": "Third-Country Consignor\n(Container Owner / Shipper)",
+      "bg": "#ffffff",
+      "label_bg": "#e2e8f0",
+      "textColor": "#0f172a",
+      "borderColor": "#cbd5e1"
+    },
+    {
+      "id": 2,
+      "name": "Origin Port Staging\n(Pre-Loading Consolidation)",
+      "bg": "#f8fafc",
+      "label_bg": "#dbeafe",
+      "textColor": "#0f172a",
+      "borderColor": "#cbd5e1"
+    },
+    {
+      "id": 3,
+      "name": "Third-Country Port\n(CSPP Stability Stowage)",
+      "bg": "#ffffff",
+      "label_bg": "#e2e8f0",
+      "textColor": "#0f172a",
+      "borderColor": "#cbd5e1"
+    },
+    {
+      "id": 4,
+      "name": "Maritime Deep-Sea Leg\n(T-5 ICS2 / NCTS Window)",
+      "bg": "#eff6ff",
+      "label_bg": "#002266",
+      "textColor": "#ffffff",
+      "borderColor": "#93c5fd"
+    },
+    {
+      "id": 5,
+      "name": "EU Core Maritime Port\n(Maasvlakte II / Antwerp)",
+      "bg": "#ffffff",
+      "label_bg": "#e2e8f0",
+      "textColor": "#0f172a",
+      "borderColor": "#cbd5e1"
+    },
+    {
+      "id": 6,
+      "name": "Port Terminal Buffer\n(Customs & Rail Transfer)",
+      "bg": "#f8fafc",
+      "label_bg": "#dbeafe",
+      "textColor": "#0f172a",
+      "borderColor": "#cbd5e1"
+    },
+    {
+      "id": 7,
+      "name": "TEN-T Core Rail Spine\n(740m ERTMS & Border Gate)",
+      "bg": "#f0fdfa",
+      "label_bg": "#004d40",
+      "textColor": "#ffffff",
+      "borderColor": "#99f6e4"
+    },
+    {
+      "id": 8,
+      "name": "Core Trimodal Megahub\n(Dry Port 1: Duisburg/Venlo)",
+      "bg": "#ffffff",
+      "label_bg": "#e2e8f0",
+      "textColor": "#0f172a",
+      "borderColor": "#cbd5e1"
+    },
+    {
+      "id": 9,
+      "name": "Central/East Dry Port\n(Dry Port 2: Vienna/Curtici)",
+      "bg": "#f8fafc",
+      "label_bg": "#dbeafe",
+      "textColor": "#0f172a",
+      "borderColor": "#cbd5e1"
+    },
+    {
+      "id": 10,
+      "name": "Regional Zero-Emission\n(\u226450 km EV Drayage)",
+      "bg": "#ffffff",
+      "label_bg": "#e2e8f0",
+      "textColor": "#0f172a",
+      "borderColor": "#cbd5e1"
+    },
+    {
+      "id": 11,
+      "name": "EU Industrial Consignee\n(Customer Dock Handheld POD)",
+      "bg": "#f0fdf4",
+      "label_bg": "#dcfce7",
+      "textColor": "#14532d",
+      "borderColor": "#86efac"
+    },
+    {
+      "id": 12,
+      "name": "EU Trade Finance & Bank\n(ISO 20022 / SEPA Instant)",
+      "bg": "#eef2ff",
+      "label_bg": "#1e1b4b",
+      "textColor": "#fde047",
+      "borderColor": "#818cf8",
+      "clickable": true
+    }
+  ],
+  "boxStyles": {
+    "std": {
+      "fill": "#ffffff",
+      "stroke": "#334155",
+      "text": "#0f172a",
+      "weight": "600",
+      "rx": 4
+    },
+    "red_text": {
+      "fill": "#fff1f2",
+      "stroke": "#be123c",
+      "text": "#be123c",
+      "weight": "700",
+      "rx": 4
+    },
+    "light_red": {
+      "fill": "#ffe4e6",
+      "stroke": "#be123c",
+      "text": "#881337",
+      "weight": "700",
+      "rx": 4
+    },
+    "grey_box": {
+      "fill": "#e2e8f0",
+      "stroke": "#334155",
+      "text": "#0f172a",
+      "weight": "600",
+      "rx": 4
+    },
+    "blue_box": {
+      "fill": "#003399",
+      "stroke": "#ffcc00",
+      "text": "#ffffff",
+      "weight": "700",
+      "rx": 4
+    },
+    "dark_box": {
+      "fill": "#004d40",
+      "stroke": "#00251a",
+      "text": "#ffffff",
+      "weight": "700",
+      "rx": 4
+    },
+    "green_box": {
+      "fill": "#ccfbf1",
+      "stroke": "#0f766e",
+      "text": "#115e59",
+      "weight": "700",
+      "rx": 4
+    },
+    "green_solid": {
+      "fill": "#0d9488",
+      "stroke": "#115e59",
+      "text": "#ffffff",
+      "weight": "800",
+      "rx": 4
+    },
+    "db_box": {
+      "fill": "#003399",
+      "stroke": "#eab308",
+      "text": "#ffcc00",
+      "weight": "800",
+      "rx": 4
+    },
+    "sort_box": {
+      "fill": "#fef08a",
+      "stroke": "#003399",
+      "text": "#003399",
+      "weight": "800",
+      "rx": 4
+    },
+    "pool_box": {
+      "fill": "#e0e7ff",
+      "stroke": "#1d4ed8",
+      "text": "#1e3a8a",
+      "weight": "700",
+      "rx": 4
+    },
+    "warn_box": {
+      "fill": "#fef3c7",
+      "stroke": "#b45309",
+      "text": "#78350f",
+      "weight": "700",
+      "rx": 4
+    },
+    "bank_box": {
+      "fill": "#312e81",
+      "stroke": "#818cf8",
+      "text": "#ffffff",
+      "weight": "700",
+      "rx": 4
+    }
+  },
+  "milestones": {
+    "M1": {
+      "id": "M1",
+      "name": "Export Registration, Fleet Binding & Origin Custody",
+      "state": "CONSIGNMENT_REGISTERED",
+      "riho_ts": "t_i0 \u2014 Economic Commitment & Start of Working-Capital Exposure (D_i)",
+      "release_type": "Commercial Commitment + Container-Owner Telemetry Subscription",
+      "transition": "Export Consignment (L1) \u2192 ICS2 / DCSA eBL (L0) & Origin Staging (L2)",
+      "cardinality": "1 Sales/Transport Contract \u2194 1..N eFTI Consignments \u2194 1..M ISO 6346 Containers (BIC BoxTech + vLEI Bound)",
+      "schemas": [
+        "UN/CEFACT MMT-RDM (eFTI Core Consignment Dataset)",
+        "DCSA Booking 2.0 & eBL 3.0 / UN Accra Convention eNCD (Title Record)",
+        "DCSA Track & Trace v3.0.0 \u2014 B2B Subscription & Smart-Container IoT Stream",
+        "GLEIF vLEI (ISO 17442) + ISO 6346 / BIC BoxTech Equipment Specs + VGM"
+      ],
+      "stakeholders": {
+        "attestor": "Third-Country Consignor / Container Owner & Origin Staging Yard",
+        "verifier": "Origin PCS & eFTI / VTE Trust Layer (vLEI Role & Schema Validation)",
+        "relying": "Container Owner (Live Status Feed), Ocean Carrier, EU Port & Bank"
+      },
+      "legal_note": "Container-Owner Visibility + Data Separation: Selective B2B pub/sub webhooks (DCSA T&T v3.0) give the container owner real-time status from Gate-In onward, while commercial pricing remains locked inside private ERPs.",
+      "payload_sample": "{\n  \"vte_milestone\": \"M1_CONSIGNMENT_REGISTERED\",\n  \"container_id\": \"HLBU9284710\",\n  \"owner_b2b_stream\": \"dcsa_tnt_v3_iot_active\",\n  \"exporter_vlei\": \"549300EXPORTER0001\",\n  \"dest_zone_code\": \"ZONE_F_BUD\",\n  \"vgm_kg\": 24680\n}",
+      "vsm_contrast": {
+        "baseline": "Siloed portals & async batch EDI; container ID, PO, and carrier booking remain unlinked across systems.",
+        "target": "Contract-inception FCL pre-planning: ISO 6346 box, vLEI, DCSA v3.0 B2B webhook & EU dry-port zone bound 14\u201345d pre-berth."
+      }
+    },
+    "M2": {
+      "id": "M2",
+      "name": "Vessel Stowage & On-Board Attestation",
+      "state": "ON_BOARD_VERIFIED",
+      "riho_ts": "t_i1a \u2014 Origin Physical Event & Transferable Title Issuance",
+      "release_type": "Documentary Title Control (eBL/eNCD) + EU Pre-Arrival Security",
+      "transition": "Zone Bay Stow (L3) \u2192 Deep-Sea Voyage (L4) \u2192 Origin PCS (L0)",
+      "cardinality": "1 ULCV Voyage \u2194 N Master/House eBLs (eNCDs) \u2194 M ISO 6346 Containers \u2194 K EU ICS2 ENS Filings",
+      "schemas": [
+        "DCSA Track & Trace v3.0.0 (Loaded-on-Board + Smart-Container Seal/GPS State)",
+        "EU ICS2 Release 3 (ENS) \u2014 EUCDM Pre-Arrival Entry Summary Declaration",
+        "eIDAS 2.0 QES / UNCITRAL MLETR \u2014 Cryptographically Signed eBL / Accra eNCD",
+        "BAPLIE / EDIFACT \u2014 4th-Tensor Zone-Weight Stowage Plan (IMO GM \u2265 0.15m)"
+      ],
+      "stakeholders": {
+        "attestor": "Origin Port Terminal & Ocean Carrier",
+        "verifier": "EU ICS2 Customs System & VTE Trust Layer (Provenance & Exclusive Control)",
+        "relying": "Container Owner, Documentary Credit / L/C Bank (FOB/CIF) & EU Maritime Port"
+      },
+      "legal_note": "Strict Legal Separation (Vedler Sec. 8): Negotiability and holder rights arise ONLY from the eBL/eNCD regime (Accra Convention / MLETR). Linked eFTI/DCSA freight data provides operational state, NOT title.",
+      "payload_sample": "{\n  \"vte_milestone\": \"M2_ON_BOARD_VERIFIED\",\n  \"encd_control_ref\": \"urn:dcsa:ebl:9941-2026\",\n  \"ics2_mrn\": \"26NL0009812345ENS0\",\n  \"seal_status\": \"INTACT_IOT_VERIFIED\",\n  \"imo_gm_meters\": 1.42,\n  \"qes_timestamp\": \"2026-11-02T14:22:09Z\"\n}",
+      "vsm_contrast": {
+        "baseline": "Stability-only random stowage blind to EU rail corridors; paper/PDF eBLs cause 60\u201370% documentary check holds.",
+        "target": "QES-signed DCSA eBL 3.0 / Accra eNCD verified at sea + 4th-Tensor Zone-Weight stowage (compatible with random-stow T-5 fallback)."
+      }
+    },
+    "M3": {
+      "id": "M3",
+      "name": "T-5 Pre-Clearance & EU Port Ingress",
+      "state": "REGULATORY_RELEASE_VERIFIED",
+      "riho_ts": "t_i1b \u2192 t_i2 \u2014 Pre-Arrival Regulatory Release & Marine Terminal IN/OUT",
+      "release_type": "Synchronized T-5 Gate: Regulatory (Customs T1) + Commercial (Carrier Pin) + Rail Slot",
+      "transition": "EU eFTI Gate (L0) \u2192 Direct STS-to-Rail (L5) \u2192 0.28h Gate (L6)",
+      "cardinality": "1 ISO 6346 Container \u2194 1..K Customs NCTS T1 MRNs \u2194 1 eFTI UIL (B2A + Selective B2B) \u2194 1 Portbase Token",
+      "schemas": [
+        "EU eFTI Reg. 2020/1056 (Impl. Reg. 2024/1942 Auth. Access \u00b7 Del. Reg. 2024/2024 Dataset \u00b7 Impl. Reg. 2025/2243 Platforms)",
+        "UCC NCTS Phase 5/6 (T1 Bonded Transit MRN) & CBAM / DPP Reference (EUCDM)",
+        "eIDAS 2.0 QEAA (Organizational Wallet) & Portbase Secure Chain Token",
+        "BIC Facility Geofence + DCSA v3.0 IoT \u2014 Marine Terminal IN / OUT Timestamps"
+      ],
+      "stakeholders": {
+        "attestor": "EU Customs Authority & Maritime PCS (Portbase)",
+        "verifier": "EU eFTI Federation Gate (Validates UIL, T1 Bond & Active Status)",
+        "relying": "Container Owner, Terminal Operator (TOS), Railway Undertaking & Lender"
+      },
+      "legal_note": "Synchronizes all three port release gates at T-5\u2014Regulatory Release (NCTS T1), Commercial Cargo Release (Portbase Secure Chain / Carrier Pin), and TAF-TSI Rail Slot\u2014while keeping Financial Settlement separate until M7. ~3% physical customs holds route offline to Customs Hold Tail so the 0.28h quay-to-rail fast path never stalls.",
+      "payload_sample": "{\n  \"vte_milestone\": \"M3_REGULATORY_RELEASE_VERIFIED\",\n  \"efti_uil\": \"efti://nl.nap.eu/gate/77281-a4\",\n  \"ncts_t1_mrn\": \"26NLROT000441928T1\",\n  \"bic_geofence\": \"NLRTM-MV2 [IN -> OUT: 4.43h]\",\n  \"status\": \"CLEARED_DIRECT_RAIL\"\n}",
+      "vsm_contrast": {
+        "baseline": "Async post-berth customs T1, commercial carrier pins & rail slot booking force 57.39h mean port dwell and 1.4 yard digs/TEU.",
+        "target": "Synchronized T-5 eFTI + NCTS T1 + Secure Chain Carrier Pin drives 0.28h gate & direct STS-to-Rail: 4.43h dwell (-92.3%), 0 digs."
+      }
+    },
+    "M4": {
+      "id": "M4",
+      "name": "TEN-T Block Train Handover & Dry Port 1",
+      "state": "CUSTODY_TRANSFERRED_HUB_1",
+      "riho_ts": "t_i1c \u2014 Corridor Custody Handover & Dry Port 1 Set-Out",
+      "release_type": "Intermodal Rail Custody & Hub 1 Siding Set-Out",
+      "transition": "Green-Wave Consist (L6) \u2192 RFC Slot Leg 1 (L7) \u2192 15m Siding Drop (L8: Dry Port 1)",
+      "cardinality": "1 TAF-TSI 740m Train Path \u2194 35\u201355 Wagons \u2194 70\u2013108 TEU (Zone A Drop Block + Zone B Pass-Through Block)",
+      "schemas": [
+        "EU eFTI Rail Dataset (e-CIM / eCMR Multimodal Consignment)",
+        "ERA TAF-TSI \u2014 Train Composition Message (TCM) & Path Allocation",
+        "eIDAS 2.0 QTS (Qualified Electronic Timestamp)",
+        "BIC Geofence + DCSA v3.0 IoT \u2014 Hub 1 Dwell (OUT - IN) vs. Transit (Next IN - Prev OUT)"
+      ],
+      "stakeholders": {
+        "attestor": "Seaport Rail Terminal & Railway Undertaking 1 (RU1)",
+        "verifier": "EU eFTI National Access Point (NAP) & Corridor Telemetry Bus",
+        "relying": "Container Owner, Rail Infra Manager (ProRail/DB InfraGO) & Dry Port 1"
+      },
+      "legal_note": "Error-Proof Corridor State Binding: If a bad-order wagon or axle-weight check bumps a box at Hub 1, TAF-TSI + eFTI UIL dynamically re-binds the container to the recovery train/EV dray state immediately\u2014never passing a 'ghost' unlinked state downstream.",
+      "payload_sample": "{\n  \"vte_milestone\": \"M4_CUSTODY_TRANSFERRED_HUB_1\",\n  \"taf_tsi_train_id\": \"TRN-RFC1-740M-019\",\n  \"hub1_geofence\": \"DEDUI-DGT [IN -> OUT: 14.2m]\",\n  \"zone_b_action\": \"PASS_THROUGH_INTACT\"\n}",
+      "vsm_contrast": {
+        "baseline": "Unsorted consists suffer 18\u201324h hump-yard re-marshalling at Hub 1; rail-vs-road breakeven stuck >550 km.",
+        "target": "Pre-blocked 740m ERTMS green-wave train executes 15m Zone A siding set-out + dynamic wagon-split re-bind (195 km parity)."
+      }
+    },
+    "M5": {
+      "id": "M5",
+      "name": "Border Crossing & Multi-Hub Rail Relay",
+      "state": "BORDER_CLEARED_HUB_2_ARRIVED",
+      "riho_ts": "t_i1d \u2014 Non-Stop Cross-Border NAP Verification & Dry Port 2 Arrival",
+      "release_type": "Cross-Border Regulatory Continuity & Multi-Hub Relay",
+      "transition": "Dry Port 1 Pass-Thru (L8) \u2192 eFTI Border Gate (L7) \u2192 15m Siding Drop (L9: Dry Port 2)",
+      "cardinality": "1 Cross-Border Train Consist \u2194 Multi-State eFTI NAP Federated Query (DE\u2192AT/CZ/PL/HU/RO) \u2194 N Active NCTS T1 Bonds",
+      "schemas": [
+        "EU eFTI Cross-Border NAP-to-NAP Query (Reg. (EU) 2020/1056 Art. 9)",
+        "ERA TAF-TSI Cross-Border RU/IM Handover & Consist Continuity",
+        "UCC NCTS Phase 5/6 \u2014 In-Bond Transit Verification & Destination Office Arrival",
+        "BIC Geofence + DCSA v3.0 IoT \u2014 Border Staging Siding & Dry Port 2 Arrival"
+      ],
+      "stakeholders": {
+        "attestor": "Railway Undertaking 1/2 & Border Infrastructure Manager",
+        "verifier": "Cross-Border eFTI Gate & National Customs Authorities (Minimally Invasive Control)",
+        "relying": "Container Owner, Dry Port 2 Terminal (Vienna/Prague/Curtici) & Lender"
+      },
+      "legal_note": "Resolves non-1:1 cross-border identifier fragmentation: authorities inspect eFTI UILs & NCTS T1 tokens digitally at track speed without stopping the train as a 'warehouse on wheels' at border sidings.",
+      "payload_sample": "{\n  \"vte_milestone\": \"M5_BORDER_CLEARED_HUB_2_ARRIVED\",\n  \"cross_border_nap\": \"DE-NAP -> AT-NAP [VERIFIED]\",\n  \"border_siding_dwell_min\": 0.0,\n  \"hub2_geofence\": \"ATVIE-DUSS [ARRIVED]\",\n  \"ncts_t1_state\": \"ARRIVED_DESTINATION_OFFICE\"\n}",
+      "vsm_contrast": {
+        "baseline": "Locomotive/crew rules, siloed CIM checks & customs holds stall trains for hours/days as 'warehouses on wheels' at borders.",
+        "target": "Zero-stop federated NAP-to-NAP query (DE\u2192CEE) + 15m Hub 2 siding drop delivers cross-border velocity parity."
+      }
+    },
+    "M6": {
+      "id": "M6",
+      "name": "Dock Handheld ePOD, Fleet Stop-Clock & VTE Trigger",
+      "state": "DELIVERY_VTE_CRYSTALLIZED (OR DISPUTE_HOLD)",
+      "riho_ts": "t_i2 \u2192 t_i3 \u2014 Dock Sign-Off Recorded (t_i2) \u2192 Verified Trade Event Crystallized (t_i3)",
+      "release_type": "Configurable Contract Trigger: Intact-Seal Dock QES ePOD OR Post-Unstuffing Goods Receipt",
+      "transition": "\u226450km EV Dray (L10) \u2192 Dock Handheld ePOD (L11) \u2192 VTE Bridge (L0) [or Claused Dispute Hold]",
+      "cardinality": "1 Container Geofence IN + 1 QES Handheld eCMR Sign-Off (+ Optional EN 16931 Match) \u2192 1 VTE Proof + Empty Stop-Clock",
+      "schemas": [
+        "UN eCMR / EU eFTI ePOD \u2014 Consignee Mobile/Handheld Dock Sign-Off",
+        "eIDAS 2.0 QES / QSeal (EUDI Organizational Wallet \u2014 Verifies Dock Signer Authority)",
+        "DCSA v3.0 IoT + BIC Customer Gate IN + Door-Open / Empty Release (Detention Stop-Clock)",
+        "Optional Open-Account Rule: EN 16931 / Peppol BIS 3.0 E-Invoice + eBL/eNCD Surrender"
+      ],
+      "stakeholders": {
+        "attestor": "EU Consignee Dock Receiver (or Designated Agent) on Handheld + EV Dray Carrier",
+        "verifier": "VTE Trust Orchestrator (Checks QES Authority, Gate Geofence & Zero-Dispute State)",
+        "relying": "Exporter (Instant Payment Trigger), Container Owner (Asset Stop-Clock) & Buyer's Bank"
+      },
+      "legal_note": "Separates Custody from Commercial SKU Acceptance: BIC Customer Gate IN + handheld QES eCMR stops the container detention clock immediately. For VTE crystallization, contracts select either instant Gate-In QES sign-off (sealed FCL) OR a post-unstuffing / 24h silent-acceptance window for pallet verification. Tapping 'Damaged / Short' routes to Claused POD Hold.",
+      "payload_sample": "{\n  \"vte_id\": \"urn:vte:eu:2026:8849201\",\n  \"trigger_rule\": \"DAP_CLEAN_HANDHELD_ECMR_EPOD\",\n  \"customer_gate_in\": \"2026-11-18T09:14:02Z\",\n  \"dock_signer_qes\": \"VALID_EIDAS2_ORG_WALLET\",\n  \"claused_exception\": false,\n  \"equipment_state\": \"UNSTUFFED_EMPTY_READY\"\n}",
+      "vsm_contrast": {
+        "baseline": "Unlinked PDF PODs stall 3-way match\u2014and portal ePODs lack QES authority or post-unstuffing dispute rules (Interface Dominance).",
+        "target": "Gate IN + QES eCMR stops detention clock immediately & fires VTE on intact seal or unstuffing GR (Claused POD -> Dispute Hold)."
+      }
+    },
+    "M7": {
+      "id": "M7",
+      "name": "Bank Controls, SCF Discounting & Event-Contingent Settlement",
+      "state": "SETTLED_AND_RECONCILED",
+      "riho_ts": "t_i4 \u2192 t_i6 (t_i7) \u2014 Financial Acceptance (D_i^F) \u2192 Settlement (D_i^S) \u2192 Reconciled",
+      "release_type": "Regulated Bank Gate: Direct DAP Payout OR Early SCF Advance (Buyer Keeps Net 30/60)",
+      "transition": "VTE Bridge (L0) + Clean Dock ePOD (L11) \u2192 Bank KYC/AML Gate \u2192 SEPA Instant (L12)",
+      "cardinality": "1 Active Uncontested VTE Proof \u2192 1 Bank Compliance Decision (D_i^F) \u2192 1 ISO 20022 pain.001 (Init) \u2192 1 pacs.008 (Interbank SEPA Inst) \u2192 1 camt.054 Close",
+      "schemas": [
+        "ISO 20022 tsmt (Trade Services Management \u2014 Documentary/Event Condition Match)",
+        "ISO 20022 pain.001 (Initiation) \u2192 pacs.008.001.08 Interbank SEPA Instant (Reg. (EU) 2024/886, <10s)",
+        "ISO 20022 camt.054 (Automated Debit/Credit Notification & Treasury Close)",
+        "DORA (Reg. (EU) 2022/2554) ICT Resilience Logs & Optional MiCA EMT Settlement"
+      ],
+      "stakeholders": {
+        "attestor": "VTE Trust Orchestrator (Supplies Minimal Verified Signal at t_i3)",
+        "verifier": "Buyer's Bank / Trade Lender (Independent KYC/KYB, Sanctions, Credit & Limit Gate at t_i4)",
+        "relying": "Exporter's Bank, Corporate Treasury & Working-Capital Facility"
+      },
+      "legal_note": "Source Data \u2260 Verified Event \u2260 Financial Instruction: VTE never bypasses regulated bank controls. Supports BOTH direct DAP settlement AND bank-funded Supply-Chain / Receivables Finance\u2014releasing exporter cash in <10s via SEPA Instant while corporate buyers retain Net 30/60 payment terms. Claused M6 signals auto-block payout.",
+      "payload_sample": "{\n  \"vte_ref\": \"urn:vte:eu:2026:8849201\",\n  \"dispute_revocation_flag\": false,\n  \"bank_control_gate\": \"KYC_AML_SANCTIONS_PASS\",\n  \"iso20022_chain\": \"pain.001.001.11 -> pacs.008.001.08 (SEPA_INST)\",\n  \"settlement_elapsed_sec\": 6.4,\n  \"reconciliation\": \"camt.054_CLOSED\"\n}",
+      "vsm_contrast": {
+        "baseline": "Manual UCP 600 / invoice checks + Net 30/60 open-account terms trap exporter cash long after physical delivery.",
+        "target": "Clean VTE -> automated bank KYC/limit gate (D_i^F) -> <10s SEPA Instant payout OR early SCF advance (preserving buyer Net 30/60)."
+      }
+    },
+    "L12": {
+      "id": "L12",
+      "name": "Lane 12 Architecture: Data Separation & Regulated Bank Execution",
+      "state": "SOURCE_DATA != VERIFIED_EVENT != FINANCIAL_INSTRUCTION",
+      "riho_ts": "Decomposition: D_i = D_i^P (Physical) + D_i^V (Verification) + D_i^F (Bank Control) + D_i^S (Settlement)",
+      "release_type": "Brownfield Trade-Finance Interoperability Layer (Vedler Framework)",
+      "transition": "Authoritative Source Systems (L1\u2013L11) \u2192 Trust/VTE Layer (L0) \u2192 Regulated Financial Layer (L12)",
+      "cardinality": "Zero Raw Dataset Replication: Full shipping/IoT/commercial logs stay at source; only minimal proofs enter Lane 12",
+      "schemas": [
+        "Layer 1 (Authoritative Sources): eFTI, DCSA v3.0 IoT, eCMR, EUCDM (ICS2/NCTS), eBL/eNCD, EN 16931",
+        "Layer 2 (Trust & VTE Layer): eIDAS 2.0 QES/QSeal/QTS/QEAA, GLEIF vLEI, Record-Group Fingerprints",
+        "Layer 3 (Financial Action): Bank KYC/AML/Credit Policy + ISO 20022 (tsmt, pain.001, camt.054) + SEPA Instant",
+        "Supervisory Guardrails: GDPR Data Minimization, DORA ICT Operational Resilience, MiCA (Optional EMT)"
+      ],
+      "stakeholders": {
+        "attestor": "Competent Operational & Regulatory Sources (Carriers, Terminals, Customs, Consignees)",
+        "verifier": "Federated VTE Trust Layer (Evidentiary Proof) + Regulated Bank (Financial Acceptance)",
+        "relying": "Exporters (Working-Capital Recycling W_i), Container Owners & Lenders (Lower Spread s_i)"
+      },
+      "legal_note": "Pilot Scope & Institutional Boundary: Scoped initially to Single-Buyer FCL consignments (deferring LCL/HBL forwarder deconsolidation). Layer 2 VTE orchestration can reside in an eIDAS 2.0 QTSP, PCS/eFTI B2B extension, or regulated bank utility\u2014pulling 53h out of D_i^P and days out of D_i^V + D_i^F with zero raw data replication.",
+      "payload_sample": "// End-to-End Latency & Working-Capital Pull\n// W_i = alpha_i * c_i * Q_i * (D_i / 365)\n// 1. ZeST cuts D_i^P (57.4h -> 4.4h port dwell)\n// 2. Handheld eCMR + VTE cuts D_i^V + D_i^F (days -> secs)\n// 3. Claused POD branch isolates dispute risk p_i",
+      "vsm_contrast": {
+        "baseline": "Async EDI bloats physical dwell (D_i^P), while portal screenshots without bank pass-through leave D_i^F locked (Interface Dominance).",
+        "target": "Source data stays at source: Single-Buyer FCL pilot cuts 53h of D_i^P and unlocks <10s regulated ISO 20022 cash/SCF release."
+      }
+    }
+  },
+  "phases": [
+    {
+      "id": "phase_4",
+      "tab_label": "Target Architecture: Full ZeST Physical Cut-Through + Instant Dock-to-Bank VTE (195 km)",
+      "breakeven": "195 km",
+      "breakeven_sub": "(ZeST All-Digital Target)",
+      "dwell_kpi": "4.43h Port Dwell (-92.3%) | T-5 Customs + Carrier Pin | QES Dock ePOD \u2192 <10s SEPA / SCF",
+      "boxes": [
+        {
+          "id": "reg",
+          "lane": 0,
+          "x": 185,
+          "w": 104,
+          "text": "ICS2 / DCSA 3.0",
+          "style": "std"
+        },
+        {
+          "id": "db1",
+          "lane": 0,
+          "x": 340,
+          "w": 116,
+          "text": "Origin PCS Node",
+          "style": "db_box"
+        },
+        {
+          "id": "db2",
+          "lane": 0,
+          "x": 512,
+          "w": 130,
+          "text": "eFTI + B2B IoT Bus",
+          "style": "db_box"
+        },
+        {
+          "id": "nap_x",
+          "lane": 0,
+          "x": 885,
+          "w": 124,
+          "text": "Cross-Border NAP",
+          "style": "db_box"
+        },
+        {
+          "id": "upd",
+          "lane": 0,
+          "x": 1075,
+          "w": 134,
+          "text": "VTE Trust Bridge",
+          "style": "db_box"
+        },
+        {
+          "id": "orig",
+          "lane": 1,
+          "x": 185,
+          "w": 110,
+          "text": "Export Consign.",
+          "style": "std"
+        },
+        {
+          "id": "agg1",
+          "lane": 2,
+          "x": 185,
+          "w": 110,
+          "text": "Origin Stage",
+          "style": "warn_box"
+        },
+        {
+          "id": "sort1",
+          "lane": 2,
+          "x": 340,
+          "w": 116,
+          "text": "Zone-Wt Sort",
+          "style": "sort_box"
+        },
+        {
+          "id": "load",
+          "lane": 3,
+          "x": 340,
+          "w": 116,
+          "text": "Zone Bay Stow",
+          "style": "grey_box"
+        },
+        {
+          "id": "ocean",
+          "lane": 4,
+          "x": 332,
+          "w": 136,
+          "text": "Zone-Stowed ULCV",
+          "style": "blue_box"
+        },
+        {
+          "id": "unload",
+          "lane": 5,
+          "x": 500,
+          "w": 118,
+          "text": "Direct STS-Rail",
+          "style": "green_box"
+        },
+        {
+          "id": "agg2",
+          "lane": 6,
+          "x": 355,
+          "w": 118,
+          "text": "Customs Hold Tail",
+          "style": "warn_box"
+        },
+        {
+          "id": "sort2",
+          "lane": 6,
+          "x": 514,
+          "w": 122,
+          "text": "0.28h eFTI Gate",
+          "style": "db_box"
+        },
+        {
+          "id": "make1",
+          "lane": 6,
+          "x": 688,
+          "w": 114,
+          "text": "Green-Wave Train",
+          "style": "green_solid"
+        },
+        {
+          "id": "rail1",
+          "lane": 7,
+          "x": 688,
+          "w": 114,
+          "text": "RFC Slot (Leg 1)",
+          "style": "dark_box"
+        },
+        {
+          "id": "border",
+          "lane": 7,
+          "x": 885,
+          "w": 124,
+          "text": "eFTI Border Gate",
+          "style": "green_solid"
+        },
+        {
+          "id": "tpool1",
+          "lane": 8,
+          "x": 555,
+          "w": 104,
+          "text": "EV Dray Pool 1",
+          "style": "pool_box"
+        },
+        {
+          "id": "trans1",
+          "lane": 8,
+          "x": 688,
+          "w": 114,
+          "text": "15m Siding Drop",
+          "style": "green_box"
+        },
+        {
+          "id": "make2",
+          "lane": 8,
+          "x": 818,
+          "w": 98,
+          "text": "Pass-Through",
+          "style": "green_box"
+        },
+        {
+          "id": "wagon_py",
+          "lane": 6,
+          "x": 818,
+          "w": 114,
+          "text": "Re-Bind Guard",
+          "style": "warn_box"
+        },
+        {
+          "id": "tpool2",
+          "lane": 9,
+          "x": 780,
+          "w": 104,
+          "text": "EV Dray Pool 2",
+          "style": "pool_box"
+        },
+        {
+          "id": "trans2",
+          "lane": 9,
+          "x": 910,
+          "w": 114,
+          "text": "15m Siding Drop",
+          "style": "green_box"
+        },
+        {
+          "id": "otr",
+          "lane": 10,
+          "x": 1045,
+          "w": 116,
+          "text": "\u226450km EV Dray",
+          "style": "std"
+        },
+        {
+          "id": "empty_ret",
+          "lane": 10,
+          "x": 1175,
+          "w": 114,
+          "text": "Empty Stop-Clock",
+          "style": "green_box"
+        },
+        {
+          "id": "deliv",
+          "lane": 11,
+          "x": 1060,
+          "w": 136,
+          "text": "Handheld QES ePOD",
+          "style": "green_solid"
+        },
+        {
+          "id": "dispute",
+          "lane": 11,
+          "x": 1210,
+          "w": 118,
+          "text": "Claused POD Hold",
+          "style": "warn_box"
+        },
+        {
+          "id": "bank_chk",
+          "lane": 12,
+          "x": 1252,
+          "w": 106,
+          "text": "KYC/AML Gate (Df)",
+          "style": "bank_box"
+        },
+        {
+          "id": "bank_set",
+          "lane": 12,
+          "x": 1368,
+          "w": 102,
+          "text": "SEPA / SCF (<10s)",
+          "style": "green_solid"
+        }
+      ],
+      "links": [
+        {
+          "from": "orig",
+          "to": "reg",
+          "type": "data",
+          "orth": "v_up_box"
+        },
+        {
+          "from": "reg",
+          "to": "db1",
+          "type": "data",
+          "orth": "h"
+        },
+        {
+          "from": "db1",
+          "to": "db2",
+          "type": "data",
+          "orth": "h"
+        },
+        {
+          "from": "db2",
+          "to": "nap_x",
+          "type": "data",
+          "orth": "h"
+        },
+        {
+          "from": "nap_x",
+          "to": "upd",
+          "type": "data",
+          "orth": "h"
+        },
+        {
+          "from": "db2",
+          "to": "orig",
+          "type": "pink_ctrl",
+          "orth": "hv",
+          "label": "Owner B2B Stream"
+        },
+        {
+          "from": "db1",
+          "to": "sort1",
+          "type": "pink_ctrl",
+          "orth": "v",
+          "label": "4th-Tensor Stow"
+        },
+        {
+          "from": "db2",
+          "to": "sort2",
+          "type": "pink_ctrl",
+          "orth": "v",
+          "label": "0.28h Gate"
+        },
+        {
+          "from": "nap_x",
+          "to": "border",
+          "type": "pink_ctrl",
+          "orth": "v",
+          "label": "NAP Query"
+        },
+        {
+          "from": "deliv",
+          "to": "upd",
+          "type": "data",
+          "orth": "v_up_box"
+        },
+        {
+          "from": "deliv",
+          "to": "empty_ret",
+          "type": "phys_fast",
+          "orth": "vh"
+        },
+        {
+          "from": "deliv",
+          "to": "dispute",
+          "type": "phys_dashed",
+          "orth": "h"
+        },
+        {
+          "from": "tpool1",
+          "to": "trans1",
+          "type": "pink_ctrl",
+          "orth": "h"
+        },
+        {
+          "from": "tpool1",
+          "to": "otr",
+          "type": "pink_ctrl",
+          "orth": "vh"
+        },
+        {
+          "from": "tpool2",
+          "to": "trans2",
+          "type": "pink_ctrl",
+          "orth": "h"
+        },
+        {
+          "from": "tpool2",
+          "to": "otr",
+          "type": "pink_ctrl",
+          "orth": "vh"
+        },
+        {
+          "from": "orig",
+          "to": "agg1",
+          "type": "phys",
+          "orth": "v"
+        },
+        {
+          "from": "agg1",
+          "to": "sort1",
+          "type": "phys",
+          "orth": "h"
+        },
+        {
+          "from": "sort1",
+          "to": "load",
+          "type": "phys",
+          "orth": "v"
+        },
+        {
+          "from": "load",
+          "to": "ocean",
+          "type": "phys",
+          "orth": "v"
+        },
+        {
+          "from": "ocean",
+          "to": "unload",
+          "type": "phys",
+          "orth": "hv"
+        },
+        {
+          "from": "unload",
+          "to": "sort2",
+          "type": "phys_fast",
+          "orth": "v"
+        },
+        {
+          "from": "unload",
+          "to": "agg2",
+          "type": "phys_dashed",
+          "orth": "vh",
+          "label": "~3% Hold"
+        },
+        {
+          "from": "sort2",
+          "to": "make1",
+          "type": "phys_fast",
+          "orth": "h",
+          "label": "4.43h"
+        },
+        {
+          "from": "make1",
+          "to": "rail1",
+          "type": "phys_fast",
+          "orth": "v"
+        },
+        {
+          "from": "rail1",
+          "to": "trans1",
+          "type": "phys_fast",
+          "orth": "v"
+        },
+        {
+          "from": "trans1",
+          "to": "make2",
+          "type": "phys_fast",
+          "orth": "h"
+        },
+        {
+          "from": "rail1",
+          "to": "wagon_py",
+          "type": "phys_dashed",
+          "orth": "hv",
+          "label": "Split Re-Bind"
+        },
+        {
+          "from": "make2",
+          "to": "border",
+          "type": "phys_yellow",
+          "orth": "vh"
+        },
+        {
+          "from": "border",
+          "to": "trans2",
+          "type": "phys_yellow",
+          "orth": "v"
+        },
+        {
+          "from": "trans1",
+          "to": "otr",
+          "type": "phys_fast",
+          "orth": "vh"
+        },
+        {
+          "from": "trans2",
+          "to": "otr",
+          "type": "phys_yellow",
+          "orth": "vh"
+        },
+        {
+          "from": "otr",
+          "to": "deliv",
+          "type": "phys_fast",
+          "orth": "vh"
+        },
+        {
+          "from": "upd",
+          "to": "bank_chk",
+          "type": "fin_vte",
+          "orth": "hv",
+          "label": "Minimal VTE"
+        },
+        {
+          "from": "deliv",
+          "to": "bank_chk",
+          "type": "fin",
+          "orth": "vh"
+        },
+        {
+          "from": "bank_chk",
+          "to": "bank_set",
+          "type": "fin_fast",
+          "orth": "h"
+        }
+      ],
+      "milestone_pins": [
+        {
+          "id": "M1",
+          "x": 240,
+          "y": 48
+        },
+        {
+          "id": "M2",
+          "x": 398,
+          "y": 192
+        },
+        {
+          "id": "M3",
+          "x": 575,
+          "y": 288
+        },
+        {
+          "id": "M4",
+          "x": 745,
+          "y": 384
+        },
+        {
+          "id": "M5",
+          "x": 947,
+          "y": 338
+        },
+        {
+          "id": "M6",
+          "x": 1128,
+          "y": 528
+        },
+        {
+          "id": "M7",
+          "x": 1362,
+          "y": 584
+        }
+      ],
+      "callouts": [
+        {
+          "x": 688,
+          "y": 56,
+          "w": 360,
+          "h": 156,
+          "title": "Target Architecture: All-Digital Velocity \u2014 ZeST + Dock-to-Bank VTE",
+          "lines": [
+            "1. Origin Zone-Weight stowage (or T-5 pre-cleared random stow baseline)",
+            "2. T-5 eFTI + Customs T1 + Carrier Pin: 57.39h \u2192 4.43h dwell (0 digs)",
+            "3. Live DCSA v3.0 + eFTI B2B status across FCL port, rail & border",
+            "4. Handheld QES eCMR fires VTE + stops empty container detention clock",
+            "5. Bank Gate (D_i^F): <10s SEPA Instant OR early SCF advance (Net 30/60)"
+          ]
+        },
+        {
+          "x": 185,
+          "y": 355,
+          "w": 315,
+          "h": 124,
+          "title": "The Double Dividend (ZeST \u00d7 DigitalTrade4.EU)",
+          "lines": [
+            "\u2022 Physical D_i^P: -92.3% port dwell; 195 km rail parity",
+            "\u2022 Verification D_i^V: QES dock ePOD or post-unstuffing GR",
+            "\u2022 Financial D_i^F + D_i^S: <10s SEPA / SCF advance frees",
+            "  exporter cash W_i while preserving buyer Net 30/60 terms"
+          ]
+        },
+        {
+          "x": 1336,
+          "y": 360,
+          "w": 134,
+          "h": 158,
+          "clickable_ms": "L12",
+          "title": "Lane 12 Spec \u2197",
+          "lines": [
+            "\u2022 Raw data stays",
+            "  at source",
+            "\u2022 Clean dock QES",
+            "  -> VTE proof",
+            "\u2022 Claused POD",
+            "  blocks payout",
+            "\u2022 Click to open"
+          ]
+        }
+      ]
+    }
+  ]
+};
+
+        const canvasCfg = schema.metadata.canvas;
+        const LANE_H = canvasCfg.lane_height;
+        const SVG_W = canvasCfg.svg_width;
+        const SVG_H = schema.lanes.length * LANE_H;
+        const LABEL_COL_W = canvasCfg.label_col_width;
+        const BOX_H = canvasCfg.box_height;
+
+        const milestoneOrder = ["M1", "M2", "M3", "M4", "M5", "M6", "M7", "L12"];
+
+        let currentMode = "phase_4";
+        let currentMilestone = "M6";
+        let zoomMode = "fit";
+        let currentZoom = 100;
+
+        document.getElementById("main-title").textContent = schema.metadata.title;
+        document.getElementById("draft-badge").textContent = schema.metadata.draft_badge;
+        document.getElementById("main-subtitle").textContent = schema.metadata.subtitle;
+
+        function setFitWidth() {
+            zoomMode = "fit";
+            currentZoom = 100;
+            applyZoom();
+        }
+
+        function setActualWidth() {
+            zoomMode = "px";
+            applyZoom();
+        }
+
+        function adjustZoom(delta) {
+            if (zoomMode !== "pct") currentZoom = 100;
+            zoomMode = "pct";
+            currentZoom = Math.min(220, Math.max(65, currentZoom + delta));
+            applyZoom();
+        }
+
+        function applyZoom() {
+            const readout = document.getElementById("zoom-readout");
+            document.querySelectorAll("svg.swimlane-svg").forEach(svg => {
+                if (zoomMode === "fit") {
+                    svg.style.width = "100%";
+                    svg.style.minWidth = "1050px";
+                    readout.textContent = "Fit";
+                } else if (zoomMode === "px") {
+                    svg.style.width = SVG_W + "px";
+                    svg.style.minWidth = SVG_W + "px";
+                    readout.textContent = "1480px";
+                } else {
+                    const px = Math.round(SVG_W * (currentZoom / 100));
+                    svg.style.width = px + "px";
+                    svg.style.minWidth = px + "px";
+                    readout.textContent = currentZoom + "%";
+                }
+            });
+        }
+
+        window.addEventListener("keydown", (e) => {
+            if (e.key === "Escape") closeDrawer();
+        });
+
+        function getLinkStyle(type) {
+            const styles = {
+                "data":        { color: "#2563eb", width: 1.7, dash: "" },
+                "pink_ctrl":   { color: "#003399", width: 2.1, dash: "4,3" },
+                "phys":        { color: "#1e3a8a", width: 2.2, dash: "" },
+                "phys_heavy":  { color: "#dc2626", width: 2.8, dash: "" },
+                "phys_fast":   { color: "#059669", width: 3.1, dash: "" },
+                "phys_yellow": { color: "#d97706", width: 2.5, dash: "" },
+                "phys_dashed": { color: "#d97706", width: 2.0, dash: "5,4" },
+                "fin":         { color: "#4338ca", width: 2.3, dash: "" },
+                "fin_vte":     { color: "#7c3aed", width: 2.4, dash: "5,3" },
+                "fin_fast":    { color: "#0d9488", width: 2.9, dash: "" }
+            };
+            return styles[type] || styles["phys"];
+        }
+
+        function renderPhaseSVG(phase) {
+            let svg = `<svg class="swimlane-svg" viewBox="0 -30 ${SVG_W} ${SVG_H + 30}" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg">`;
+
+            const timeBands = [
+                { x: 0,    w: LABEL_COL_W, label: "SWIMLANE / ACTOR", bg: "#0f172a", fg: "#cbd5e1" },
+                { x: 170,  w: 150, label: "M1 · T-45d–14d: Booking", bg: "#1e293b", fg: "#e2e8f0" },
+                { x: 320,  w: 160, label: "M2 · T-14d: Stow & Sea", bg: "#1e3a8a", fg: "#bfdbfe" },
+                { x: 480,  w: 190, label: "M3 · T-5d: eFTI & T1 Gate", bg: "#0369a1", fg: "#fef08a" },
+                { x: 670,  w: 185, label: "M4 · Quay-Rail & Hub 1", bg: "#065f46", fg: "#a7f3d0" },
+                { x: 855,  w: 185, label: "M5 · Border & Hub 2 Relay", bg: "#115e59", fg: "#ccfbf1" },
+                { x: 1040, w: 205, label: "M6 · Handheld ePOD & Stop-Clock", bg: "#14532d", fg: "#dcfce7" },
+                { x: 1245, w: 235, label: "M7 · Bank KYC & SEPA / SCF", bg: "#312e81", fg: "#fde047" }
+            ];
+            timeBands.forEach(tb => {
+                svg += `<rect x="${tb.x}" y="-30" width="${tb.w}" height="30" fill="${tb.bg}" stroke="#475569" stroke-width="0.8"/>`;
+                svg += `<text x="${tb.x + tb.w / 2}" y="-11" text-anchor="middle" fill="${tb.fg}" font-size="9.0" font-weight="700">${tb.label}</text>`;
+            });
+
+            svg += `
+            <defs>
+                <filter id="shadow" x="-5%" y="-5%" width="110%" height="115%">
+                    <feDropShadow dx="1" dy="1.5" stdDeviation="1.5" flood-opacity="0.16"/>
+                </filter>
+                <marker id="arrow-data" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#2563eb"/></marker>
+                <marker id="arrow-pink_ctrl" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#003399"/></marker>
+                <marker id="arrow-phys" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#1e3a8a"/></marker>
+                <marker id="arrow-phys_heavy" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#dc2626"/></marker>
+                <marker id="arrow-phys_fast" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#059669"/></marker>
+                <marker id="arrow-phys_yellow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#d97706"/></marker>
+                <marker id="arrow-phys_dashed" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#d97706"/></marker>
+                <marker id="arrow-fin" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#4338ca"/></marker>
+                <marker id="arrow-fin_vte" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#7c3aed"/></marker>
+                <marker id="arrow-fin_fast" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#0d9488"/></marker>
+            </defs>`;
+
+            [320, 480, 670, 855, 1040, 1245].forEach(gx => {
+                svg += `<line x1="${gx}" y1="0" x2="${gx}" y2="${SVG_H}" stroke="#cbd5e1" stroke-width="0.8" stroke-dasharray="3,4"/>`;
+            });
+
+            schema.lanes.forEach((lane, i) => {
+                const y = i * LANE_H;
+                const lines = lane.name.split("\n");
+                const clickAttr = lane.clickable ? `class="clickable-lane" onclick="openMilestonePopup('L12')"` : "";
+                svg += `<g ${clickAttr}>`;
+                svg += `<rect x="0" y="${y}" width="${LABEL_COL_W}" height="${LANE_H}" fill="${lane.label_bg}" stroke="#64748b" stroke-width="0.8"/>`;
+                svg += `<rect x="${LABEL_COL_W}" y="${y}" width="${SVG_W - LABEL_COL_W}" height="${LANE_H}" fill="${lane.bg}" stroke="${lane.borderColor}" stroke-width="0.7" fill-opacity="0.72"/>`;
+                lines.forEach((lineText, idx) => {
+                    const ty = y + (lines.length === 1 ? 28 : (idx === 0 ? 20 : 34));
+                    svg += `<text x="${LABEL_COL_W - 8}" y="${ty}" text-anchor="end" fill="${lane.textColor}" font-size="9.4" font-weight="${idx === 0 ? '700' : '500'}">${lineText}</text>`;
+                });
+                svg += `</g>`;
+            });
+
+            const boxMap = {};
+            phase.boxes.forEach(b => {
+                const y = b.lane * LANE_H + (LANE_H - BOX_H) / 2;
+                boxMap[b.id] = {
+                    ...b,
+                    y: y,
+                    h: BOX_H,
+                    cx: b.x + b.w / 2,
+                    cy: y + BOX_H / 2
+                };
+            });
+
+            phase.links.forEach(lk => {
+                const src = boxMap[lk.from];
+                const dst = boxMap[lk.to];
+                if (!src || !dst) return;
+
+                const st = getLinkStyle(lk.type);
+                let d = "";
+                if (lk.orth === "h") {
+                    const x1 = src.cx < dst.cx ? src.x + src.w : src.x;
+                    const x2 = src.cx < dst.cx ? dst.x : dst.x + dst.w;
+                    d = `M ${x1} ${src.cy} L ${x2} ${dst.cy}`;
+                } else if (lk.orth === "v") {
+                    const y1 = src.cy < dst.cy ? src.y + src.h : src.y;
+                    const y2 = src.cy < dst.cy ? dst.y : dst.y + dst.h;
+                    d = `M ${src.cx} ${y1} L ${dst.cx} ${y2}`;
+                } else if (lk.orth === "v_up_box") {
+                    d = `M ${src.cx} ${src.y} L ${dst.cx} ${dst.y + dst.h}`;
+                } else if (lk.orth === "vh") {
+                    const y1 = src.cy < dst.cy ? src.y + src.h : src.y;
+                    const x2 = src.cx < dst.cx ? dst.x : dst.x + dst.w;
+                    d = `M ${src.cx} ${y1} L ${src.cx} ${dst.cy} L ${x2} ${dst.cy}`;
+                } else if (lk.orth === "hv") {
+                    const x1 = src.cx < dst.cx ? src.x + src.w : src.x;
+                    const y2 = src.cy < dst.cy ? dst.y : dst.y + dst.h;
+                    d = `M ${x1} ${src.cy} L ${dst.cx} ${src.cy} L ${dst.cx} ${y2}`;
+                } else if (lk.orth === "v_up") {
+                    d = `M ${src.cx} ${src.y} L ${src.cx} 24`;
+                } else {
+                    const y1 = src.cy < dst.cy ? src.y + src.h : src.y;
+                    const y2 = src.cy < dst.cy ? dst.y : dst.y + dst.h;
+                    d = `M ${src.cx} ${y1} L ${dst.cx} ${y2}`;
+                }
+
+                const dashAttr = st.dash ? `stroke-dasharray="${st.dash}"` : "";
+                svg += `<path d="${d}" fill="none" stroke="${st.color}" stroke-width="${st.width}" ${dashAttr} marker-end="url(#arrow-${lk.type})"/>`;
+
+                if (lk.label) {
+                    const mx = (src.cx + dst.cx) / 2;
+                    const my = (src.cy + dst.cy) / 2;
+                    const lw = lk.label.length * 5.2 + 10;
+                    svg += `<rect x="${mx - lw / 2}" y="${my - 8}" width="${lw}" height="14" rx="3" fill="rgba(255,255,255,0.96)" stroke="${st.color}" stroke-width="0.9"/>`;
+                    svg += `<text x="${mx}" y="${my + 2}" text-anchor="middle" fill="${st.color}" font-size="8.4" font-weight="700">${lk.label}</text>`;
+                }
+            });
+
+            Object.values(boxMap).forEach(b => {
+                const st = schema.boxStyles[b.style] || schema.boxStyles["std"];
+                const clickBank = b.lane === 12 ? `style="cursor:pointer" onclick="openMilestonePopup('M7')"` : (b.id === "dispute" || b.id === "empty_ret" ? `style="cursor:pointer" onclick="openMilestonePopup('M6')"` : "");
+                svg += `<g ${clickBank}>`;
+                svg += `<rect x="${b.x}" y="${b.y}" width="${b.w}" height="${b.h}" rx="${st.rx}" fill="${st.fill}" stroke="${st.stroke}" stroke-width="1.4" filter="url(#shadow)"/>`;
+                svg += `<text x="${b.cx}" y="${b.cy + 3.5}" text-anchor="middle" fill="${st.text}" font-size="9.5" font-weight="${st.weight}">${b.text}</text>`;
+                svg += `</g>`;
+            });
+
+            (phase.callouts || []).forEach(c => {
+                const linesHtml = c.lines.map(ln => `<div class="callout-line">${ln}</div>`).join("");
+                const extraCls = c.clickable_ms ? " callout-l12" : "";
+                const clickHandler = c.clickable_ms ? `onclick="openMilestonePopup('${c.clickable_ms}')"` : "";
+                svg += `
+                <foreignObject x="${c.x}" y="${c.y}" width="${c.w}" height="${c.h}">
+                    <div xmlns="http://www.w3.org/1999/xhtml" class="callout-card${extraCls}" ${clickHandler}>
+                        <div class="callout-title">${c.title}</div>
+                        ${linesHtml}
+                    </div>
+                </foreignObject>`;
+            });
+
+            // Breakeven KPI Badge (top right)
+            svg += `
+            <g filter="url(#shadow)">
+                <rect x="1304" y="56" width="164" height="76" rx="6" fill="#003399" stroke="#ffcc00" stroke-width="1.8"/>
+                <text x="1386" y="74" text-anchor="middle" fill="#dbeafe" font-size="9.2" font-weight="600">TEN-T Modal Shift</text>
+                <text x="1386" y="87" text-anchor="middle" fill="#dbeafe" font-size="9.2" font-weight="600">Rail-vs-Road Breakeven</text>
+                <text x="1386" y="109" text-anchor="middle" fill="#ffcc00" font-size="16.5" font-weight="800">${phase.breakeven}</text>
+                <text x="1386" y="123" text-anchor="middle" fill="#e2e8f0" font-size="8.2">${phase.breakeven_sub}</text>
+            </g>`;
+
+            // Clickable Milestone Pills (M1-M7)
+            (phase.milestone_pins || []).forEach(pin => {
+                const isSelected = pin.id === currentMilestone;
+                const fill = isSelected ? "#ffcc00" : "#003399";
+                const stroke = isSelected ? "#b45309" : "#ffcc00";
+                const textFill = isSelected ? "#003399" : "#ffcc00";
+                const pw = isSelected ? 34 : 30;
+                const ph = isSelected ? 20 : 18;
+                svg += `
+                <g class="milestone-pin" onclick="openMilestonePopup('${pin.id}')" filter="url(#shadow)">
+                    <rect x="${pin.x - pw / 2}" y="${pin.y - ph / 2}" width="${pw}" height="${ph}" rx="9" fill="${fill}" stroke="${stroke}" stroke-width="2.0"/>
+                    <text x="${pin.x}" y="${pin.y + 3.5}" text-anchor="middle" fill="${textFill}" font-size="9.5" font-weight="800">${pin.id}</text>
+                </g>`;
+            });
+
+            svg += `</svg>`;
+            return svg;
+        }
+
+        function buildInspectorHTML(m, includeDrawerNav) {
+            const schemasHtml = m.schemas.map(s => `<li>${s}</li>`).join("");
+            const pdcaHtml = `
+                <div class="vsm-row baseline"><strong>Baseline Friction (Today — 550 km / 57.4h Dwell):</strong><br>${m.vsm_contrast.baseline}</div>
+                <div class="vsm-row target"><strong>Target State (ZeST + VTE — 195 km / 4.4h Dwell):</strong><br>${m.vsm_contrast.target}</div>
+            `;
+
+            let navHtml = "";
+            if (includeDrawerNav) {
+                const idx = milestoneOrder.indexOf(m.id);
+                const prevId = milestoneOrder[(idx - 1 + milestoneOrder.length) % milestoneOrder.length];
+                const nextId = milestoneOrder[(idx + 1) % milestoneOrder.length];
+                navHtml = `
+                <div class="drawer-nav">
+                    <button class="drawer-step-btn" onclick="openMilestonePopup('${prevId}')">← Prev (${prevId})</button>
+                    <span class="state-pill">${m.state}</span>
+                    <button class="drawer-step-btn" onclick="openMilestonePopup('${nextId}')">Next (${nextId}) →</button>
+                </div>`;
+            }
+
+            return `
+                ${navHtml}
+                <div class="sub-meta-bar">
+                    <div><strong>Swimlane Transition:</strong> ${m.transition}</div>
+                    <div><strong>Riho Vedler Mapping:</strong> ${m.riho_ts}</div>
+                    <div><strong>Identifier Cardinality:</strong> ${m.cardinality}</div>
+                </div>
+                <div class="inspector-grid">
+                    <div class="insp-card">
+                        <h3>Mandated EU / Global Schemas</h3>
+                        <ul>${schemasHtml}</ul>
+                        <div class="legal-callout"><strong>Governance &amp; Legal Boundary:</strong> ${m.legal_note}</div>
+                    </div>
+                    <div class="insp-card">
+                        <h3>Stakeholder Chain &amp; Minimal Signal</h3>
+                        <div class="stake-row"><span class="stake-label">Attestor (Signs):</span> ${m.stakeholders.attestor}</div>
+                        <div class="stake-row"><span class="stake-label">Verifier (Trust/Control):</span> ${m.stakeholders.verifier}</div>
+                        <div class="stake-row"><span class="stake-label">Relying Party (Acts):</span> ${m.stakeholders.relying}</div>
+                        <pre class="payload-box">${m.payload_sample}</pre>
+                    </div>
+                    <div class="insp-card">
+                        <h3>Baseline Friction → Target Error-Proofed / VTE State</h3>
+                        ${pdcaHtml}
+                    </div>
+                </div>
+            `;
+        }
+
+        function renderInspector() {
+            const m = schema.milestones[currentMilestone];
+            const panel = document.getElementById("inspector-panel");
+            panel.innerHTML = `
+                <div class="inspector-header">
+                    <div class="inspector-title-group">
+                        <span class="inspector-badge">${m.id}</span>
+                        <span class="inspector-name">${m.name}</span>
+                        <span class="state-pill">${m.state}</span>
+                    </div>
+                    <span class="inspector-meta">${m.release_type}</span>
+                </div>
+                ${buildInspectorHTML(m, false)}
+            `;
+
+            document.querySelectorAll(".ms-btn").forEach(btn => {
+                btn.classList.toggle("active", btn.dataset.ms === currentMilestone);
+            });
+        }
+
+        function openMilestonePopup(msId) {
+            currentMilestone = msId;
+            selectView(currentMode);
+            const m = schema.milestones[msId];
+            document.getElementById("drawer-badge").textContent = m.id;
+            document.getElementById("drawer-title").textContent = m.name;
+            document.getElementById("drawer-body").innerHTML = buildInspectorHTML(m, true);
+            document.getElementById("drawer-backdrop").classList.add("open");
+            document.getElementById("slide-drawer").classList.add("open");
+        }
+
+        function closeDrawer() {
+            document.getElementById("drawer-backdrop").classList.remove("open");
+            document.getElementById("slide-drawer").classList.remove("open");
+        }
+
+        function selectView(mode) {
+            currentMode = mode;
+            const root = document.getElementById("diagrams-root");
+            root.innerHTML = "";
+
+            document.querySelectorAll(".tab-btn").forEach(btn => {
+                btn.classList.toggle("active", btn.dataset.mode === mode);
+            });
+
+            const phasesToRender = mode === "all" ? schema.phases : schema.phases.filter(p => p.id === mode);
+            phasesToRender.forEach(p => {
+                const card = document.createElement("div");
+                card.className = "stage-container";
+                card.innerHTML = `
+                    <div class="stage-header">
+                        <div class="phase-name">${p.tab_label}</div>
+                        <div class="phase-kpi">${p.dwell_kpi}</div>
+                    </div>
+                    <div class="svg-viewport">${renderPhaseSVG(p)}</div>
+                    <div class="legend-bar">
+                        <span class="leg-item"><span class="leg-swatch" style="background:#1e3a8a;"></span>Physical Flow</span>
+                        <span class="leg-item"><span class="leg-swatch" style="background:#059669;"></span>ZeST Cut-Through (4.43h)</span>
+                        <span class="leg-item"><span class="leg-swatch" style="background:#d97706;"></span>Border Relay / Hold Exception</span>
+                        <span class="leg-item"><span class="leg-swatch" style="background:#2563eb;"></span>eFTI / DCSA v3.0 Data</span>
+                        <span class="leg-item"><span class="leg-swatch" style="background:#7c3aed;"></span>Minimal VTE Proof</span>
+                        <span class="leg-item"><span class="leg-swatch" style="background:#4338ca;"></span>Regulated Bank / ISO 20022</span>
+                        <span class="leg-item" style="color:#003399; margin-left:auto;"><strong>Click M1–M7 or Lane 12</strong> to inspect schemas &amp; dock-handheld VTE payload</span>
+                    </div>
+                `;
+                root.appendChild(card);
+            });
+            applyZoom();
+            renderInspector();
+        }
+
+
+
+        const msBar = document.getElementById("milestone-controls");
+        milestoneOrder.forEach(msId => {
+            const b = document.createElement("button");
+            b.className = "ms-btn" + (msId === "L12" ? " lane12-btn" : "");
+            b.dataset.ms = msId;
+            b.textContent = msId === "L12" ? "Lane 12 Spec" : msId;
+            b.title = schema.milestones[msId].name;
+            b.onclick = () => openMilestonePopup(msId);
+            msBar.appendChild(b);
+        });
+
+        selectView(currentMode);
+    </script>
+</body>
+</html>
