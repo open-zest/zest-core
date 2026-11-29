@@ -37,6 +37,7 @@ nav:
       - Data-Precedes-Physical Spec: architecture/data-precedes-physical.md
   - Maps:
       - maps/index.md
+      - Interactive TEN-T Network: maps/tent-network.md
       - European & UK Corridor Reference: maps/corridor-reference-map.md
   - Methodology:
       - methodology/index.md
