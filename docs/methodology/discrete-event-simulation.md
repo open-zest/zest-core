@@ -26,3 +26,9 @@ pytest
 
 # Launch the interactive Streamlit digital twin
 streamlit run app.py
+
+---
+
+## Interactive Two-Speed Terminal (TST) Sandbox
+
+- **[Launch Ship-to-Rail Two-Speed Terminal Sandbox](../exhibits/zest_two_speed_terminal_sandbox.html)** — Adjust T-5 pre-arrival eFTI readiness (`0%` to `97%`) and toggle `Random Vessel Stow` vs. `Origin Zone-Block Stow` across a simulated 1,500-container vessel call feeding 6 TEN-T dry-port block-train rakes.
