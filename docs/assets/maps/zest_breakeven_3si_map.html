@@ -98,11 +98,20 @@
 <script>
   const map = L.map('map', { zoomControl: true }).setView([48.2, 16.5], 5);
 
-  L.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png', {
-    attribution: '&copy; OpenStreetMap contributors &copy; CARTO | Project ZeST (open-zest)',
-    subdomains: 'abcd',
-    maxZoom: 18
-  }).addTo(map);
+  const lightGrayBase = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}', {
+    attribution: 'Tiles &copy; Esri &mdash; Esri, DeLorme, NAVTEQ | Project ZeST (open-zest)',
+    maxZoom: 16
+  });
+  const lightGrayLabels = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Reference/MapServer/tile/{z}/{y}/{x}', {
+    maxZoom: 16,
+    pane: 'overlayPane'
+  });
+  const cleanLightCanvas = L.layerGroup([lightGrayBase, lightGrayLabels]).addTo(map);
+
+  const osmStandard = L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+    attribution: '&copy; OpenStreetMap contributors | Project ZeST (open-zest)',
+    maxZoom: 19
+  });
 
   // Layer groups
   const zestSeaportBreakevenLayer = L.layerGroup().addTo(map);
@@ -279,7 +288,8 @@
     "M5 Cross-Border eFTI Relay Gates": borderGatesLayer,
     "Seaport & Dry Port Hub Pins": hubsMarkerLayer
   };
-  L.control.layers(null, overlays, { collapsed: false, position: 'topright' }).addTo(map);
+  const baseMaps = { 'Clean Light Gray (Esri — No Key)': cleanLightCanvas, 'OpenStreetMap Standard': osmStandard };
+  L.control.layers(baseMaps, overlays, { collapsed: false, position: 'topright' }).addTo(map);
 
   // Legend
   const legend = L.control({ position: 'bottomright' });
