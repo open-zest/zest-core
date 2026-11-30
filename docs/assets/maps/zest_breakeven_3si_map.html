@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Project ZeST — Sim Breakeven & 3SI / Southern Gateway Parity Map</title>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin=""/>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { height: 100%; width: 100%; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: #f8fafc; }
+  #map { position: absolute; top: 66px; bottom: 0; left: 0; right: 0; z-index: 1; }
+
+  .topbar {
+    position: absolute; top: 0; left: 0; right: 0; height: 66px;
+    background: #003399; color: #ffffff; border-bottom: 4px solid #ffcc00;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 20px; z-index: 1000;
+  }
+  .topbar-title h1 { font-size: 17px; font-weight: 800; letter-spacing: -0.2px; }
+  .topbar-title p { font-size: 12px; color: #dbeafe; margin-top: 2px; }
+
+  .mode-switch {
+    display: flex; align-items: center; gap: 8px;
+    background: rgba(15, 23, 42, 0.45); padding: 5px; border-radius: 8px;
+    border: 1px solid rgba(255, 255, 255, 0.25);
+  }
+  .mode-btn {
+    border: none; cursor: pointer; padding: 7px 13px; border-radius: 6px;
+    font-size: 12.5px; font-weight: 700; transition: all 0.15s ease;
+    background: transparent; color: #e2e8f0;
+  }
+  .mode-btn.active-legacy { background: #be123c; color: #ffffff; box-shadow: 0 2px 6px rgba(0,0,0,0.25); }
+  .mode-btn.active-zest { background: #059669; color: #ffffff; box-shadow: 0 2px 6px rgba(0,0,0,0.25); }
+  .mode-btn.active-both { background: #ffcc00; color: #003399; box-shadow: 0 2px 6px rgba(0,0,0,0.25); }
+
+  .kpi-overlay {
+    position: absolute; bottom: 22px; left: 16px; z-index: 999;
+    width: 340px; background: rgba(255, 255, 255, 0.96);
+    border: 1.5px solid #cbd5e1; border-left: 6px solid #059669;
+    border-radius: 10px; padding: 12px 14px;
+    box-shadow: 0 8px 24px rgba(15, 23, 42, 0.14);
+    font-size: 12.5px; color: #1e293b;
+  }
+  .kpi-overlay.legacy-mode { border-left-color: #be123c; }
+  .kpi-overlay h3 { font-size: 13.5px; font-weight: 800; color: #0f172a; margin-bottom: 6px; }
+  .kpi-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 8px 0; }
+  .kpi-cell { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 6px; padding: 6px 8px; text-align: center; }
+  .kpi-cell .lbl { font-size: 10px; font-weight: 700; text-transform: uppercase; color: #64748b; }
+  .kpi-cell .val { font-size: 15px; font-weight: 800; color: #059669; margin-top: 2px; }
+  .kpi-overlay.legacy-mode .kpi-cell .val { color: #be123c; }
+
+  .legend-box {
+    background: rgba(255, 255, 255, 0.96); padding: 10px 13px;
+    border: 1.5px solid #cbd5e1; border-radius: 8px;
+    box-shadow: 0 4px 14px rgba(15, 23, 42, 0.1);
+    font-size: 12px; color: #1e293b; line-height: 1.55;
+  }
+  .legend-box h4 { font-size: 11.5px; text-transform: uppercase; letter-spacing: 0.4px; color: #003399; margin-bottom: 5px; font-weight: 800; }
+  .leg-row { display: flex; align-items: center; gap: 7px; margin-bottom: 3px; }
+  .dot { width: 12px; height: 12px; border-radius: 50%; display: inline-block; flex-shrink: 0; }
+  .ring-sample { width: 14px; height: 14px; border-radius: 50%; display: inline-block; flex-shrink: 0; }
+
+  @media (max-width: 820px) {
+    .topbar { height: auto; flex-direction: column; align-items: flex-start; padding: 10px 14px; gap: 8px; }
+    #map { top: 104px; }
+    .kpi-overlay { width: 290px; bottom: 12px; left: 10px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="topbar-title">
+    <h1>Sim Breakeven Compression &amp; 3SI / Southern Gateway Parity</h1>
+    <p>Seaport Rail-vs-HGV Breakeven (550 km &rarr; 195 km) + Inland Dry Port EV Drayage Circles (50 km / 120 km)</p>
+  </div>
+  <div class="mode-switch">
+    <button id="btn-zest" class="mode-btn active-zest" onclick="setScenario('zest')">ZeST T-5 Target (4.4h Dwell)</button>
+    <button id="btn-legacy" class="mode-btn" onclick="setScenario('legacy')">Legacy Queue (57.4h Dwell)</button>
+    <button id="btn-both" class="mode-btn" onclick="setScenario('both')">Compare Rings</button>
+  </div>
+</div>
+
+<div id="map"></div>
+
+<div id="kpi-card" class="kpi-overlay">
+  <h3 id="kpi-title">ZeST T-5 Error-Proofed Mode (Active)</h3>
+  <p id="kpi-desc">Pre-arrival eFTI + NCTS T1 cut-through shrinks seaport truck-only dead zones to <strong>195 km</strong> while <strong>50 km EV drayage rings</strong> around dry ports capture regional demand.</p>
+  <div class="kpi-grid">
+    <div class="kpi-cell"><div class="lbl">Port Dwell</div><div class="val" id="val-dwell">4.4h</div></div>
+    <div class="kpi-cell"><div class="lbl">Rail Breakeven</div><div class="val" id="val-break">195 km</div></div>
+    <div class="kpi-cell"><div class="lbl">Border Hold</div><div class="val" id="val-border">0.0h</div></div>
+  </div>
+  <div style="font-size:11px; color:#475569;">Click any <strong>Seaport</strong>, <strong>Dry Port</strong>, or <strong>Border Gate</strong> for corridor metrics.</div>
+</div>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+<script>
+  const map = L.map('map', { zoomControl: true }).setView([48.2, 16.5], 5);
+
+  L.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png', {
+    attribution: '&copy; OpenStreetMap contributors &copy; CARTO | Project ZeST (open-zest)',
+    subdomains: 'abcd',
+    maxZoom: 18
+  }).addTo(map);
+
+  // Layer groups
+  const zestSeaportBreakevenLayer = L.layerGroup().addTo(map);
+  const legacySeaportBreakevenLayer = L.layerGroup();
+  const dryPortEv50Layer = L.layerGroup().addTo(map);
+  const dryPort120Layer = L.layerGroup().addTo(map);
+  const corridorSpinesLayer = L.layerGroup().addTo(map);
+  const legacyOverreachLayer = L.layerGroup().addTo(map);
+  const hubsMarkerLayer = L.layerGroup().addTo(map);
+  const borderGatesLayer = L.layerGroup().addTo(map);
+
+  // 1. Emerging 3SI / Adriatic / Black Sea / Med Parity Gateways + North Range Reference
+  const seaports = [
+    { name: "Baltic Hub (Gdańsk)", lat: 54.385, lon: 18.715, group: "3SI", note: "3SI North-South Baltic anchor; T-5 cut-through unlocks Warsaw/Łódź & Poznań on rail (<340 km)." },
+    { name: "Port of Koper", lat: 45.555, lon: 13.735, group: "3SI", note: "Adriatic-CEE high-efficiency rail gateway serving Vienna, Bratislava & Budapest." },
+    { name: "Rijeka Gateway", lat: 45.325, lon: 14.435, group: "3SI", note: "Deepwater Adriatic 3SI gateway; 195 km breakeven brings Zagreb (165–185 km rail spine) & Hungary into play." },
+    { name: "Port of Trieste", lat: 45.635, lon: 13.760, group: "3SI", note: "High-frequency Central European rail hub connecting Austria, Bavaria & CEE." },
+    { name: "Port of Constanța", lat: 44.155, lon: 28.655, group: "3SI", note: "Black Sea / Rail-2-Sea & Middle Corridor gateway; COTS eFTI + NCTS T1 eliminates 'warehouses on wheels' siding queues." },
+    { name: "Port of Piraeus", lat: 37.942, lon: 23.633, group: "3SI", note: "First post-Suez EU deepwater call; Balkan-CEE rail spine benefits directly from 0.0h border eFTI gates." },
+    { name: "Port of Rotterdam (Ref)", lat: 51.955, lon: 4.135, group: "NR", note: "North Range mega-hub reference (Maasvlakte II -> Duisburg / Alpine spine)." },
+    { name: "Port of Antwerp-Bruges (Ref)", lat: 51.305, lon: 4.275, group: "NR", note: "North Range chemical & intermodal gateway reference." }
+  ];
+
+  // 2. Inland Dry Ports (zest-core Sim Zones + 3SI/CEE Dry Port Network)
+  const dryPorts = [
+    { name: "Duisburg (ZONE_A_DUI)", lat: 51.442, lon: 6.745, corridor: "Rhine-Alpine", simZone: "ZONE_A_DUI", note: "245 km from Rotterdam: inside 550 km legacy truck zone, unlocked by 195 km ZeST rail breakeven." },
+    { name: "Verona Quadrante Europa (ZONE_B_VRN)", lat: 45.425, lon: 10.945, corridor: "Brenner / Med", simZone: "ZONE_B_VRN", note: "Northern Italy manufacturing hub; 50 km EV drayage ring covers Veneto industrial belt." },
+    { name: "Poznań / Swarzędz (ZONE_C_POZ)", lat: 52.410, lon: 17.075, corridor: "Baltic-Adriatic / North Sea-Baltic", simZone: "ZONE_C_POZ", note: "Western Poland intermodal hub (~300 km from Gdańsk); prime short-corridor rail beneficiary." },
+    { name: "Vienna Freudenau / Enns (ZONE_D_VIE)", lat: 48.185, lon: 16.455, corridor: "Baltic-Adriatic", simZone: "ZONE_D_VIE", note: "Central Austrian dry port fed by Trieste, Koper & Rijeka 740m green-wave trains." },
+    { name: "Lyon Vénissieux (ZONE_E_LYS)", lat: 45.705, lon: 4.885, corridor: "North Sea-Med", simZone: "ZONE_E_LYS", note: "Rhône-Alpes inland terminal with 50 km zero-emission urban/industrial drayage pool." },
+    { name: "Budapest BILK (ZONE_F_BUD)", lat: 47.392, lon: 19.085, corridor: "Adriatic / Black Sea-CEE", simZone: "ZONE_F_BUD", note: "Core CEE hub balanced across Rijeka, Koper, Trieste & Constanța." },
+    { name: "Łódź / Stryków Central Hub", lat: 51.855, lon: 19.550, corridor: "3SI Baltic Spine", simZone: "3SI_PL_CENTRAL", note: "335 km from Baltic Hub Gdańsk—shifts from HGV to scheduled block train under 195 km breakeven." },
+    { name: "Zagreb / Dugopolje Inland Hub", lat: 45.790, lon: 16.050, corridor: "3SI Rijeka-CEE", simZone: "3SI_HR_ZAG", note: "First-stop set-out hub inland from Rijeka Gateway; 50 km EV drayage serves Croatian industrial core." },
+    { name: "Arad / Curtici & Cluj Gateway", lat: 46.290, lon: 21.310, corridor: "Constanța Rail-2-Sea", simZone: "3SI_RO_WEST", note: "Western Romanian / Schengen rail relay linking Port of Constanța to Budapest & Central Europe." },
+    { name: "Bucharest / Chitila Dry Port", lat: 44.505, lon: 25.980, corridor: "Constanța Regional", simZone: "3SI_RO_BUH", note: "225 km from Constanța—unviable on rail at 57.4h port dwell, competitive at 4.4h T-5 cut-through." }
+  ];
+
+  // 3. Track-Speed eFTI / NCTS Border Relay Points (M5)
+  const borderGates = [
+    { name: "Curtici / Lőkösháza (RO-HU)", lat: 46.345, lon: 21.255, legacyHold: "8–24h siding queue", zestHold: "0.0h track-speed eFTI UIL check" },
+    { name: "Špilje / Spielfeld-Straß (SI-AT)", lat: 46.705, lon: 15.650, legacyHold: "4–10h locomotive/doc handoff", zestHold: "0.0h federated NAP + TAF-TSI relay" },
+    { name: "Tarvisio-Boscoverde (IT-AT)", lat: 46.510, lon: 13.600, legacyHold: "3–8h staging dwell", zestHold: "0.0h synchronized green-wave slot" },
+    { name: "Kulata / Promachonas (BG-EL)", lat: 41.380, lon: 23.365, legacyHold: "6–18h border queue", zestHold: "0.0h eFTI + NCTS Phase 5 pre-clearance" },
+    { name: "Zebrzydowice / Petrovice (PL-CZ)", lat: 49.885, lon: 18.600, legacyHold: "3–9h cross-corridor hold", zestHold: "0.0h dynamic UIL consist verification" }
+  ];
+
+  // Draw Seaport Breakeven Rings & Markers
+  seaports.forEach(p => {
+    const is3SI = p.group === "3SI";
+    // 195 km ZeST Sim Breakeven Ring (Truck < 195 km; Rail wins > 195 km)
+    L.circle([p.lat, p.lon], {
+      radius: 195000,
+      color: is3SI ? "#003399" : "#64748b",
+      weight: is3SI ? 2 : 1.2,
+      dashArray: "6, 4",
+      fillColor: is3SI ? "#3b82f6" : "#94a3b8",
+      fillOpacity: 0.07
+    }).bindPopup(`<strong>${p.name} — ZeST 195 km Rail Breakeven</strong><br>With 4.4h T-5 seaport cut-through, rail beats HGV anywhere outside this 195 km coastal circle.`).addTo(zestSeaportBreakevenLayer);
+
+    // 550 km Legacy Dwell Breakeven Ring (57.4h dwell forces freight onto trucks out to 550 km)
+    if (is3SI || p.name.includes("Rotterdam")) {
+      L.circle([p.lat, p.lon], {
+        radius: 550000,
+        color: "#be123c",
+        weight: 1.8,
+        dashArray: "8, 6",
+        fillColor: "#f43f5e",
+        fillOpacity: 0.05
+      }).bindPopup(`<strong>${p.name} — Legacy 550 km HGV Dead-Zone</strong><br>At 57.4h seaport dwell + border holds, rail cannot beat HGV transit/cost inside 550 km.`).addTo(legacySeaportBreakevenLayer);
+    }
+
+    L.circleMarker([p.lat, p.lon], {
+      radius: is3SI ? 8 : 6,
+      fillColor: is3SI ? "#003399" : "#475569",
+      color: is3SI ? "#ffcc00" : "#ffffff",
+      weight: 2.5,
+      fillOpacity: 0.95
+    }).bindPopup(`
+      <strong>${p.name}</strong><br>
+      <span style="color:#003399;font-weight:700;">${is3SI ? "3SI / Southern Parity Gateway" : "North Range Reference Hub"}</span><br>
+      ${p.note}<hr style="margin:6px 0;border:none;border-top:1px solid #e2e8f0;">
+      <strong>Legacy Port Dwell:</strong> 57.4h (550 km rail breakeven)<br>
+      <strong>ZeST T-5 Dwell:</strong> 4.4h (195 km rail breakeven)
+    `).addTo(hubsMarkerLayer);
+  });
+
+  // Draw Dry Port Catchment Circles (50 km EV Drayage + 120 km Regional Turn) & Markers
+  dryPorts.forEach(d => {
+    // 50 km EV Drayage Pool Circle (M4 green circle)
+    L.circle([d.lat, d.lon], {
+      radius: 50000,
+      color: "#059669",
+      weight: 2,
+      fillColor: "#10b981",
+      fillOpacity: 0.22
+    }).bindPopup(`<strong>${d.name} — &le;50 km EV Drayage Pool</strong><br>Zero-emission short-haul drayage catchment fed by 15-minute 740m block-train set-outs (Milestone M4).`).addTo(dryPortEv50Layer);
+
+    // 120 km Same-Day Regional Drayage Ring
+    L.circle([d.lat, d.lon], {
+      radius: 120000,
+      color: "#0d9488",
+      weight: 1.2,
+      dashArray: "4, 4",
+      fillColor: "#14b8a6",
+      fillOpacity: 0.05
+    }).bindPopup(`<strong>${d.name} — 120 km Same-Day Drayage Catchment</strong><br>Single-shift out-and-back regional truck turn from dry port gate.`).addTo(dryPort120Layer);
+
+    L.circleMarker([d.lat, d.lon], {
+      radius: 6.5,
+      fillColor: "#059669",
+      color: "#ffffff",
+      weight: 2,
+      fillOpacity: 1
+    }).bindPopup(`
+      <strong>${d.name}</strong><br>
+      <span style="color:#059669;font-weight:700;">Sim Zone: ${d.simZone} (${d.corridor})</span><br>
+      ${d.note}<hr style="margin:6px 0;border:none;border-top:1px solid #e2e8f0;">
+      <strong>Inner Green Circle:</strong> &le;50 km pre-staged EV drayage<br>
+      <strong>Outer Dashed Circle:</strong> 120 km same-day turn
+    `).addTo(hubsMarkerLayer);
+  });
+
+  // Draw 3SI & Parity Rail Spines (Green)
+  const paritySpines = [
+    [[54.385, 18.715], [52.410, 17.075], [49.885, 18.600], [48.185, 16.455]], // Gdansk -> Poznan -> Vienna
+    [[54.385, 18.715], [51.855, 19.550], [47.392, 19.085]],                   // Gdansk -> Lodz -> Budapest
+    [[45.325, 14.435], [45.790, 16.050], [47.392, 19.085]],                   // Rijeka -> Zagreb -> Budapest
+    [[45.555, 13.735], [46.705, 15.650], [48.185, 16.455]],                   // Koper -> Spielfeld -> Vienna
+    [[45.635, 13.760], [46.510, 13.600], [48.185, 16.455]],                   // Trieste -> Tarvisio -> Vienna
+    [[45.635, 13.760], [45.425, 10.945]],                                     // Trieste -> Verona
+    [[44.155, 28.655], [44.505, 25.980], [46.290, 21.310], [47.392, 19.085]], // Constanta -> Bucharest -> Arad -> Budapest
+    [[37.942, 23.633], [41.380, 23.365], [44.505, 25.980]],                   // Piraeus -> Promachonas -> Bucharest
+    [[51.955, 4.135], [51.442, 6.745], [45.425, 10.945]],                     // Rotterdam -> Duisburg -> Verona
+    [[51.305, 4.275], [45.705, 4.885]]                                        // Antwerp -> Lyon
+  ];
+  paritySpines.forEach(coords => {
+    L.polyline(coords, { color: "#059669", weight: 3.2, opacity: 0.85 }).addTo(corridorSpinesLayer);
+  });
+
+  // Legacy North-Range Over-Haulage Lines into CEE (Dashed Crimson)
+  const overreachLines = [
+    [[51.955, 4.135], [51.442, 6.745], [48.185, 16.455], [47.392, 19.085]], // Rotterdam -> Vienna/Budapest over-haulage
+    [[51.955, 4.135], [52.410, 17.075], [51.855, 19.550]]                   // North Range -> Central Poland over-haulage
+  ];
+  overreachLines.forEach(coords => {
+    L.polyline(coords, { color: "#be123c", weight: 2.2, dashArray: "7, 7", opacity: 0.65 })
+      .bindPopup("<strong>Legacy North-Range Over-Haulage</strong><br>1,000+ km overland haulage caused when closer 3SI/Southern ports suffer paper border & port dwell penalties.")
+      .addTo(legacyOverreachLayer);
+  });
+
+  // Border Gates (M5)
+  borderGates.forEach(b => {
+    L.circleMarker([b.lat, b.lon], {
+      radius: 6,
+      fillColor: "#f59e0b",
+      color: "#78350f",
+      weight: 2,
+      fillOpacity: 0.95
+    }).bindPopup(`
+      <strong>M5 Border Gate: ${b.name}</strong><br>
+      <span style="color:#be123c;"><strong>Legacy Paper/Siding Hold:</strong> ${b.legacyHold}</span><br>
+      <span style="color:#059669;"><strong>ZeST Federated eFTI Check:</strong> ${b.zestHold}</span>
+    `).addTo(borderGatesLayer);
+  });
+
+  // Layer Control
+  const overlays = {
+    "Dry Port &le;50 km EV Drayage Circles (M4)": dryPortEv50Layer,
+    "Dry Port 120 km Same-Day Catchment": dryPort120Layer,
+    "Seaport 195 km ZeST Sim Breakeven": zestSeaportBreakevenLayer,
+    "Seaport 550 km Legacy Dwell Dead-Zone": legacySeaportBreakevenLayer,
+    "740m Green-Wave TEN-T / 3SI Spines": corridorSpinesLayer,
+    "Legacy North-Range Over-Haulage": legacyOverreachLayer,
+    "M5 Cross-Border eFTI Relay Gates": borderGatesLayer,
+    "Seaport & Dry Port Hub Pins": hubsMarkerLayer
+  };
+  L.control.layers(null, overlays, { collapsed: false, position: 'topright' }).addTo(map);
+
+  // Legend
+  const legend = L.control({ position: 'bottomright' });
+  legend.onAdd = function() {
+    const div = L.DomUtil.create('div', 'legend-box');
+    div.innerHTML = `
+      <h4>Map Legend</h4>
+      <div class="leg-row"><span class="dot" style="background:#003399;border:2px solid #ffcc00;"></span> 3SI / Southern Parity Seaport</div>
+      <div class="leg-row"><span class="dot" style="background:#059669;border:2px solid #fff;"></span> Inland Dry Port (Sim Zones A–F + 3SI)</div>
+      <div class="leg-row"><span class="ring-sample" style="background:rgba(16,185,129,0.28);border:2px solid #059669;"></span> Dry Port &le;50 km EV Drayage Circle</div>
+      <div class="leg-row"><span class="ring-sample" style="border:2px dashed #003399;"></span> Seaport 195 km ZeST Rail Breakeven</div>
+      <div class="leg-row"><span class="ring-sample" style="border:2px dashed #be123c;background:rgba(244,63,94,0.08);"></span> Seaport 550 km Legacy HGV Dead-Zone</div>
+      <div class="leg-row"><span class="dot" style="background:#f59e0b;border:2px solid #78350f;"></span> M5 Cross-Border eFTI Gate (0.0h)</div>
+    `;
+    return div;
+  };
+  legend.addTo(map);
+
+  function setScenario(mode) {
+    document.getElementById('btn-zest').className = 'mode-btn' + (mode === 'zest' ? ' active-zest' : '');
+    document.getElementById('btn-legacy').className = 'mode-btn' + (mode === 'legacy' ? ' active-legacy' : '');
+    document.getElementById('btn-both').className = 'mode-btn' + (mode === 'both' ? ' active-both' : '');
+
+    const card = document.getElementById('kpi-card');
+    if (mode === 'zest') {
+      if (!map.hasLayer(zestSeaportBreakevenLayer)) map.addLayer(zestSeaportBreakevenLayer);
+      if (map.hasLayer(legacySeaportBreakevenLayer)) map.removeLayer(legacySeaportBreakevenLayer);
+      if (!map.hasLayer(dryPortEv50Layer)) map.addLayer(dryPortEv50Layer);
+      card.className = 'kpi-overlay';
+      document.getElementById('kpi-title').textContent = 'ZeST T-5 Error-Proofed Mode (Active)';
+      document.getElementById('kpi-desc').innerHTML = 'Pre-arrival eFTI + NCTS T1 cut-through shrinks coastal truck-only zones to <strong>195 km</strong> while <strong>50 km EV drayage circles</strong> around dry ports serve regional demand.';
+      document.getElementById('val-dwell').textContent = '4.4h';
+      document.getElementById('val-break').textContent = '195 km';
+      document.getElementById('val-border').textContent = '0.0h';
+    } else if (mode === 'legacy') {
+      if (map.hasLayer(zestSeaportBreakevenLayer)) map.removeLayer(zestSeaportBreakevenLayer);
+      if (!map.hasLayer(legacySeaportBreakevenLayer)) map.addLayer(legacySeaportBreakevenLayer);
+      card.className = 'kpi-overlay legacy-mode';
+      document.getElementById('kpi-title').textContent = 'Legacy Batch-and-Queue Baseline';
+      document.getElementById('kpi-desc').innerHTML = '57.4h seaport dwell + multi-hour border holds create a massive <strong>550 km HGV dead-zone</strong>—stranding regional dry ports like Duisburg, Poznań, Zagreb & Bucharest.';
+      document.getElementById('val-dwell').textContent = '57.4h';
+      document.getElementById('val-break').textContent = '550 km';
+      document.getElementById('val-border').textContent = '6–24h';
+    } else {
+      if (!map.hasLayer(zestSeaportBreakevenLayer)) map.addLayer(zestSeaportBreakevenLayer);
+      if (!map.hasLayer(legacySeaportBreakevenLayer)) map.addLayer(legacySeaportBreakevenLayer);
+      card.className = 'kpi-overlay';
+      document.getElementById('kpi-title').textContent = 'Side-by-Side Ring Comparison (550 km vs. 195 km)';
+      document.getElementById('kpi-desc').innerHTML = 'Notice how many green <strong>Dry Port 50 km circles</strong> sit trapped inside the red <strong>550 km Legacy ring</strong>, yet fall cleanly outside the blue <strong>195 km ZeST ring</strong>.';
+      document.getElementById('val-dwell').textContent = '-92.3%';
+      document.getElementById('val-break').textContent = '-355 km';
+      document.getElementById('val-border').textContent = '0.0h';
+    }
+  }
+</script>
+</body>
+</html>

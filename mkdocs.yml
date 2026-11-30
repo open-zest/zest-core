@@ -37,6 +37,7 @@ nav:
       - Data-Precedes-Physical Spec: architecture/data-precedes-physical.md
   - Maps:
       - maps/index.md
+      - Sim Breakeven & 3SI Parity: maps/breakeven-3si-parity.md
       - Interactive TEN-T Network: maps/tent-network.md
       - European & UK Corridor Reference: maps/corridor-reference-map.md
   - Methodology:
