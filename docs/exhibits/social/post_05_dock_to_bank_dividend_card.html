@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<title>Post 5 Graphic — Dock-to-Bank Velocity & Working Capital</title>
+<title>Post 5 Graphic — The CEE & 3SI Parity Play</title>
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; }
   body {
@@ -18,10 +18,10 @@
     border: 2px solid #cbd5e1;
     border-radius: 16px;
     overflow: hidden;
-    box-shadow: 0 12px 32px rgba(30, 27, 75, 0.14);
+    box-shadow: 0 12px 32px rgba(15, 23, 42, 0.12);
   }
   .header {
-    background: #1e1b4b;
+    background: #003399;
     color: #ffffff;
     padding: 26px 38px;
     border-bottom: 6px solid #ffcc00;
@@ -29,7 +29,7 @@
   .series-tag {
     display: inline-block;
     background: #ffcc00;
-    color: #1e1b4b;
+    color: #003399;
     font-weight: 800;
     font-size: 13.5px;
     letter-spacing: 0.6px;
@@ -38,8 +38,8 @@
     text-transform: uppercase;
     margin-bottom: 9px;
   }
-  .header h1 { font-size: 30px; font-weight: 800; line-height: 1.18; letter-spacing: -0.3px; }
-  .header p { margin-top: 6px; font-size: 16.5px; color: #e0e7ff; font-weight: 500; }
+  .header h1 { font-size: 29px; font-weight: 800; line-height: 1.18; letter-spacing: -0.3px; }
+  .header p { margin-top: 6px; font-size: 16.5px; color: #dbeafe; font-weight: 500; }
 
   .kpi-strip {
     display: grid;
@@ -52,150 +52,84 @@
   .kpi-box {
     background: #ffffff;
     border: 1.5px solid #cbd5e1;
-    border-top: 5px solid #059669;
+    border-top: 5px solid #003399;
     border-radius: 10px;
     padding: 14px 18px;
   }
-  .kpi-box.indigo { border-top-color: #312e81; }
-  .kpi-label { font-size: 13px; font-weight: 700; text-transform: uppercase; color: #475569; letter-spacing: 0.4px; }
-  .kpi-val { font-size: 29px; font-weight: 800; color: #0f172a; margin: 5px 0 3px 0; }
-  .kpi-val span.old { color: #be123c; text-decoration: line-through; font-size: 21px; font-weight: 700; margin-right: 8px; }
+  .kpi-box.green { border-top-color: #059669; }
+  .kpi-box.gold { border-top-color: #d97706; }
+  .kpi-label { font-size: 12.5px; font-weight: 700; text-transform: uppercase; color: #475569; letter-spacing: 0.4px; }
+  .kpi-val { font-size: 27px; font-weight: 800; color: #0f172a; margin: 5px 0 3px 0; display: flex; align-items: baseline; gap: 8px; }
+  .kpi-val span.old { color: #64748b; font-size: 20px; font-weight: 700; }
+  .kpi-val span.arrow { color: #94a3b8; font-size: 19px; font-weight: 700; }
   .kpi-val span.new { color: #059669; }
   .kpi-sub { font-size: 13.5px; color: #334155; font-weight: 600; }
 
-  .trap-banner {
-    margin: 18px 38px 4px 38px;
-    background: #fff1f2;
-    border: 1.5px solid #fecdd3;
-    border-left: 7px solid #be123c;
+  .corridor-banner {
+    margin: 18px 38px 14px 38px;
+    padding: 12px 18px;
+    background: #eff6ff;
+    border: 1.5px solid #93c5fd;
+    border-left: 6px solid #003399;
     border-radius: 10px;
-    padding: 13px 18px;
-  }
-  .trap-banner h4 { font-size: 14.5px; font-weight: 800; color: #881337; text-transform: uppercase; margin-bottom: 3px; }
-  .trap-banner p { font-size: 14.5px; color: #4c0519; line-height: 1.36; font-weight: 500; }
-
-  .section-title {
-    padding: 14px 38px 10px 38px;
-    font-size: 15px;
-    font-weight: 800;
-    text-transform: uppercase;
-    letter-spacing: 0.5px;
-    color: #1e1b4b;
     display: flex;
     justify-content: space-between;
     align-items: center;
+    gap: 16px;
   }
-  .section-title span.map-note {
-    font-size: 12.5px;
-    color: #475569;
-    font-weight: 700;
-    background: #f1f5f9;
-    padding: 4px 10px;
-    border-radius: 6px;
-    border: 1px solid #cbd5e1;
-    text-transform: none;
-    letter-spacing: 0;
-  }
+  .corridor-banner strong { color: #003399; font-size: 14px; text-transform: uppercase; letter-spacing: 0.3px; }
+  .corridor-banner span { font-size: 14px; color: #1e293b; font-weight: 600; }
 
-  .stages {
+  .grid-2col {
     display: grid;
-    grid-template-columns: 1fr;
-    gap: 12px;
+    grid-template-columns: 1fr 1fr;
+    gap: 18px;
     padding: 0 38px 18px 38px;
   }
-  .stage-row {
-    display: grid;
-    grid-template-columns: 118px 1fr 295px;
-    align-items: center;
-    gap: 18px;
-    border-radius: 10px;
-    padding: 14px 18px;
+  .col-card {
+    border-radius: 12px;
+    padding: 18px 20px;
+    border: 1.5px solid #cbd5e1;
   }
-  /* Green Tint = Physical Dock Velocity & Instant Liquidity Release (Matches View 1 L11/12 & View 2 L6) */
-  .stage-row.green-zone {
+  .col-card.trap {
+    background: #fff1f2;
+    border-color: #fda4af;
+    border-top: 6px solid #be123c;
+  }
+  .col-card.parity {
     background: #f0fdf4;
-    border: 1.5px solid #86efac;
-    border-left: 8px solid #059669;
+    border-color: #86efac;
+    border-top: 6px solid #059669;
   }
-  /* Purple Tint = Layer 2 Minimal VTE Proof (Matches View 2 Lane 4 #f5f3ff / #5b21b6) */
-  .stage-row.vte-zone {
-    background: #f5f3ff;
-    border: 1.5px solid #c4b5fd;
-    border-left: 8px solid #5b21b6;
-  }
-
-  .pin-col { display: flex; flex-direction: column; align-items: center; gap: 5px; }
-  .pin {
-    width: 100%;
-    font-weight: 800;
+  .col-title {
     font-size: 16px;
-    text-align: center;
-    padding: 8px 0;
-    border-radius: 20px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+    margin-bottom: 12px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid rgba(15, 23, 42, 0.1);
   }
-  .stage-row.green-zone .pin {
-    background: #065f46;
-    color: #fde047;
-    border: 2px solid #34d399;
-  }
-  .stage-row.vte-zone .pin {
-    background: #5b21b6;
-    color: #fde047;
-    border: 2px solid #fde047;
-  }
-  .lane-ref {
-    font-size: 10.8px;
-    font-weight: 700;
-    color: #334155;
-    background: rgba(255,255,255,0.92);
-    border: 1px solid #cbd5e1;
-    padding: 2px 7px;
-    border-radius: 4px;
-    white-space: nowrap;
-  }
+  .col-card.trap .col-title { color: #9f1239; }
+  .col-card.parity .col-title { color: #065f46; }
 
-  .stage-main h3 { font-size: 18.5px; font-weight: 800; color: #0f172a; margin-bottom: 4px; }
-  .stage-main p { font-size: 14.5px; color: #334155; line-height: 1.38; }
+  .item { margin-bottom: 12px; }
+  .item:last-child { margin-bottom: 0; }
+  .item h4 { font-size: 15.5px; font-weight: 800; color: #0f172a; margin-bottom: 3px; }
+  .item p { font-size: 13.8px; color: #334155; line-height: 1.38; }
 
-  .guard-pill {
-    background: #fef3c7;
-    border: 1.5px solid #d97706;
-    border-left: 5px solid #b45309;
-    border-radius: 8px;
-    padding: 9px 12px;
-    font-size: 13px;
-    line-height: 1.35;
-    color: #78350f;
-    font-weight: 600;
-  }
-  .guard-pill.indigo-pill {
-    background: #eef2ff;
-    border-color: #818cf8;
-    border-left-color: #312e81;
-    color: #1e1b4b;
-  }
-  .guard-pill strong { color: #92400e; display: block; margin-bottom: 2px; text-transform: uppercase; font-size: 11.5px; }
-  .guard-pill.indigo-pill strong { color: #312e81; }
-
-  .legend-bar {
+  .policy-strip {
     margin: 0 38px 18px 38px;
-    padding: 10px 16px;
-    background: #f8fafc;
-    border: 1px solid #cbd5e1;
-    border-radius: 8px;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    font-size: 12.2px;
-    font-weight: 700;
-    color: #334155;
+    padding: 13px 18px;
+    background: #fffbeb;
+    border: 1.5px solid #fcd34d;
+    border-left: 6px solid #d97706;
+    border-radius: 10px;
+    font-size: 14px;
+    color: #78350f;
+    line-height: 1.4;
   }
-  .leg-item { display: flex; align-items: center; gap: 6px; }
-  .swatch { width: 16px; height: 16px; border-radius: 4px; display: inline-block; }
-  .sw-green { background: #f0fdf4; border: 2px solid #059669; border-left-width: 6px; }
-  .sw-purple { background: #f5f3ff; border: 2px solid #5b21b6; border-left-width: 6px; }
-  .sw-indigo { background: #eef2ff; border: 2px solid #312e81; border-left-width: 5px; }
-  .sw-amber { background: #fef3c7; border: 2px solid #d97706; border-left-width: 5px; }
+  .policy-strip strong { color: #92400e; text-transform: uppercase; font-size: 12.5px; letter-spacing: 0.4px; display: block; margin-bottom: 2px; }
 
   .footer {
     background: #0f172a;
@@ -212,97 +146,76 @@
 <body>
   <div class="card" id="capture-card">
     <div class="header">
-      <div class="series-tag">Series 1 · Part 5 · Physical × Financial Velocity</div>
-      <h1>Why Container IoT Alone Doesn't Unlock Working Capital</h1>
-      <p>Connecting Error-Proofed Corridor State to Verified Trade Events &amp; Regulated Bank Settlement</p>
+      <div class="series-tag">Europe's Intermodal Reset · Part 5</div>
+      <h1>The CEE &amp; Three Seas Parity Play: Why Handicap Your Corridor with Paper?</h1>
+      <p>Turning July 2027 eFTI Into Voluntary Shipper Speed Across Baltic, Adriatic &amp; Black Sea Gateways</p>
     </div>
 
     <div class="kpi-strip">
-      <div class="kpi-box">
-        <div class="kpi-label">Exporter Financed WIP</div>
-        <div class="kpi-val"><span class="old">30 Days</span><span class="new">10 Days</span></div>
-        <div class="kpi-sub">-66.7% Locked Capital · 3&times; Credit Capacity</div>
+      <div class="kpi-box gold">
+        <div class="kpi-label">EU eFTI Mandate</div>
+        <div class="kpi-val">July 9, 2027</div>
+        <div class="kpi-sub">Authorities Must Accept · Shippers Need ROI</div>
       </div>
-      <div class="kpi-box">
-        <div class="kpi-label">Dock-to-Cash Gate</div>
-        <div class="kpi-val"><span class="old">T+5d+</span><span class="new">&lt;10 sec</span></div>
-        <div class="kpi-sub">ISO 20022 pacs.008 SEPA Instant / SCF</div>
+      <div class="kpi-box green">
+        <div class="kpi-label">Border Siding Dwell</div>
+        <div class="kpi-val"><span class="old">6–24h</span><span class="arrow">&rarr;</span><span class="new">0.0h</span></div>
+        <div class="kpi-sub">Ends "Warehouses on Wheels" at Borders</div>
       </div>
-      <div class="kpi-box indigo">
-        <div class="kpi-label">Buyer Payment Terms</div>
-        <div class="kpi-val" style="color:#1e1b4b;">Net 30/60</div>
-        <div class="kpi-sub">Preserved via Bank SCF Discounting</div>
+      <div class="kpi-box green">
+        <div class="kpi-label">Corridor Rail Parity</div>
+        <div class="kpi-val"><span class="old">550 km</span><span class="arrow">&rarr;</span><span class="new">195 km</span></div>
+        <div class="kpi-sub">Software Velocity Without Mega-Port CapEx</div>
       </div>
     </div>
 
-    <div class="trap-banner">
-      <h4>The Interface Bottleneck: Live Visibility &ne; Bankable Proof</h4>
-      <p>Streaming GPS pings or "driver squiggle on glass" PDFs into a portal still leaves bank compliance officers checking documents manually—stranding fast payment rails behind multi-day verification holds.</p>
+    <div class="corridor-banner">
+      <strong>3SI Gateways &rarr; CEE Industrial Belt</strong>
+      <span>Gdańsk · Koper · Trieste · Rijeka · Constanța &rarr; Poznań · Prague · Žilina · Vienna · Budapest · Bucharest</span>
     </div>
 
-    <div class="section-title">
-      <span>Source Data &ne; Verified Event &ne; Bank Instruction</span>
-      <span class="map-note">Mapped 1:1 to View 1 (L0, L10–12) &amp; View 2 (Lanes 1–6)</span>
-    </div>
-
-    <div class="stages">
-      <div class="stage-row green-zone">
-        <div class="pin-col">
-          <div class="pin">M6 · DOCK</div>
-          <div class="lane-ref">V1 L11 · V2 L1–3</div>
+    <div class="grid-2col">
+      <div class="col-card trap">
+        <div class="col-title">Today's Trap: Commingled Paper Friction</div>
+        <div class="item">
+          <h4>1. Digital Cargo Held to Paper Speed</h4>
+          <p>Pre-cleared containers sit in the same 57.4h coastal stacks as paper exceptions—erasing the shipper's incentive to adopt eFTI.</p>
         </div>
-        <div class="stage-main">
-          <h3>Instant Handheld QES eCMR + Detention Stop-Clock</h3>
-          <p>BIC Customer Gate IN + eIDAS 2.0 organizational wallet tap stops the carrier's empty detention clock immediately.</p>
+        <div class="item">
+          <h4>2. "Warehouses on Wheels" at Borders</h4>
+          <p>Paper CIM notes and manual transit checks park multi-country CEE freight trains on border sidings for hours or days.</p>
         </div>
-        <div class="guard-pill">
-          <strong>Incentive &amp; Inspection</strong>
-          Aligns warehouse &amp; carrier skin-in-the-game; supports intact-seal FCL trigger or post-unstuffing GR.
+        <div class="item">
+          <h4>3. The 15-Year Concrete Disadvantage</h4>
+          <p>Waiting decades for multi-billion-euro automated mega-yards locks Eastern and Southern corridors into a two-tier Europe.</p>
         </div>
       </div>
 
-      <div class="stage-row vte-zone">
-        <div class="pin-col">
-          <div class="pin">LAYER 2 · VTE</div>
-          <div class="lane-ref">V1 L0 · V2 Lane 4</div>
+      <div class="col-card parity">
+        <div class="col-title">The Parity Play: T-5 Digital Fast Lanes</div>
+        <div class="item">
+          <h4>1. Reach-Stacker Velocity Parity (4.4h)</h4>
+          <p>Existing gantry and reach-stacker terminals segregate T-5 pre-cleared boxes straight from ship to rail—zero yard digging.</p>
         </div>
-        <div class="stage-main">
-          <h3>Minimal Verified Trade Event (Zero Raw Data Replication)</h3>
-          <p>Binds EN 16931 PO/Invoice &harr; ISO 6346 Box &harr; eFTI UIL &harr; QES ePOD while full commercial logs stay at source.</p>
+        <div class="item">
+          <h4>2. Non-Stop Cross-Border eFTI Relay</h4>
+          <p>National authorities verify digital eFTI credentials and NCTS T1 transit bonds at track speed across DE, PL, CZ, AT, SK, HU &amp; RO.</p>
         </div>
-        <div class="guard-pill">
-          <strong>Claused POD Hold</strong>
-          If receiver flags "Damaged / Short," Layer 2 halts automated payout and routes cleanly to Dispute Hold.
-        </div>
-      </div>
-
-      <div class="stage-row green-zone">
-        <div class="pin-col">
-          <div class="pin">M7 · SETTLE</div>
-          <div class="lane-ref">V1 L12 · V2 L5–6</div>
-        </div>
-        <div class="stage-main">
-          <h3>Bank KYC Gate &rarr; &lt;10s SEPA Instant / SCF Release</h3>
-          <p>Compact 35-char VTE reference triggers regulated bank policy check and instant exporter working-capital release.</p>
-        </div>
-        <div class="guard-pill indigo-pill">
-          <strong>Regulated Bank Policy</strong>
-          Exporter recycles cash in &lt;10s via Supply-Chain Finance while corporate buyer keeps Net 30/60 terms.
+        <div class="item">
+          <h4>3. Working-Capital Release (Net 30/60 Intact)</h4>
+          <p>Faster corridor transit + verified dock ePOD sign-offs free trapped exporter cash without changing buyer payment terms.</p>
         </div>
       </div>
     </div>
 
-    <div class="legend-bar">
-      <span style="text-transform:uppercase; color:#0f172a; font-size:11.5px; letter-spacing:0.4px;">View 1 &amp; 2 Key:</span>
-      <span class="leg-item"><span class="swatch sw-green"></span>Instant Dock / Cash Velocity</span>
-      <span class="leg-item"><span class="swatch sw-purple"></span>Layer 2 VTE Proof</span>
-      <span class="leg-item"><span class="swatch sw-indigo"></span>Bank Policy Gate</span>
-      <span class="leg-item"><span class="swatch sw-amber"></span>Exception Guardrail</span>
+    <div class="policy-strip">
+      <strong>Post-2027 EU Budget Lever (MFF &amp; CEF III Transport)</strong>
+      Condition public terminal grants on open, machine-readable T-5 digital fast-lane rail handoffs—giving shippers an immediate 50-hour commercial reason to go 100% digital voluntarily.
     </div>
 
     <div class="footer">
-      <div><strong>Project ZeST</strong> · Single-Buyer FCL Pre-Pilot Architecture (eFTI · eCMR · eIDAS 2.0 · ISO 20022)</div>
-      <div>Explore View 1 &amp; View 2 Interactive Maps: <strong>open-zest.web.app</strong></div>
+      <div><strong>Project ZeST</strong> · Open Apache 2.0 Intermodal Architecture (Reg. EU 2020/1056 · NCTS Phase 5/6)</div>
+      <div>Explore 3SI Catchments &amp; Corridor Swimlanes: <strong>open-zest.web.app</strong></div>
     </div>
   </div>
 </body>
