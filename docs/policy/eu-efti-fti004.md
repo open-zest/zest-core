@@ -43,3 +43,8 @@ Discrete-event terminal and rail-corridor simulations in [`open-zest/zest-core`]
 * **57.39 h → 4.43 h** simulated mean container dwell (1,500-box corridor baseline vs. T-5 pre-arrival handshake).
 * **0 yard re-handles** via zone-sequenced quay-to-rail transfer once clearance precedes physical discharge.
 * **Vendor-neutral architecture** built in Python, Pydantic v2, and SimPy, aligned with DCSA 3.0 eBL and eFTI XML V1.0.0 Beta.
+
+## Interactive Standards & Schema Crosswalks
+
+* **[eFTI & UN/CEFACT MMT-RDM Data Integration Matrix](../exhibits/zest_efti_mmt_rdm_matrix.html)** — Four-layer alignment mapping EU eFTI (Reg. 2020/1056 & 2024/2024), FTI004 Registry extensions, UN/CEFACT MMT-RDM semantics, and GEFEG.FX subset governance across Milestones M1–M7.
+* **[Verified Trade Events (VTE) & Financial Settlement Schema Matrix](../exhibits/zest_vte_schema_matrix.html)** — Cross-reference of Layer 2 VTE attestations, eIDAS 2.0 / MLETR compliance, and ISO 20022 settlement triggers.

@@ -1,0 +1,631 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Project ZeST | eFTI &amp; UN/CEFACT MMT-RDM Data Integration Matrix</title>
+  <style>
+    :root {
+      --bg: #ffffff;
+      --surface: #f8fafc;
+      --surface-alt: #f1f5f9;
+      --border: #cbd5e1;
+      --border-light: #e2e8f0;
+      --text: #0f172a;
+      --text-muted: #475569;
+      --primary: #1d4ed8;
+      --primary-soft: #eff6ff;
+      --primary-border: #bfdbfe;
+      --teal: #0f766e;
+      --teal-soft: #f0fdfa;
+      --teal-border: #99f6e4;
+      --amber: #b45309;
+      --amber-soft: #fffbeb;
+      --amber-border: #fde68a;
+      --slate-pill: #e2e8f0;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      padding: 28px 20px 56px;
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+      line-height: 1.5;
+      font-size: 14px;
+    }
+
+    .container {
+      max-width: 1220px;
+      margin: 0 auto;
+    }
+
+    .top-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding-bottom: 14px;
+      border-bottom: 2px solid var(--text);
+      margin-bottom: 20px;
+    }
+
+    .brand-tag {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--primary);
+    }
+
+    .nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 5px 10px;
+      border-radius: 5px;
+    }
+
+    .nav-links a:hover {
+      background: var(--primary-soft);
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    h1 {
+      margin: 4px 0 8px;
+      font-size: 24px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+
+    .subtitle {
+      margin: 0 0 18px;
+      color: var(--text-muted);
+      font-size: 14.5px;
+      max-width: 980px;
+    }
+
+    .callout-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 12px;
+      margin-bottom: 26px;
+    }
+
+    .callout {
+      background: var(--surface);
+      border: 1px solid var(--border-light);
+      border-left: 4px solid var(--primary);
+      border-radius: 6px;
+      padding: 12px 14px;
+    }
+
+    .callout.teal { border-left-color: var(--teal); }
+    .callout.amber { border-left-color: var(--amber); }
+
+    .callout-title {
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin-bottom: 4px;
+      color: var(--text);
+    }
+
+    .callout p {
+      margin: 0;
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    .section-header {
+      margin: 28px 0 10px;
+      padding-bottom: 6px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 8px;
+    }
+
+    .section-header h2 {
+      margin: 0;
+      font-size: 17px;
+      font-weight: 700;
+    }
+
+    .section-header span {
+      font-size: 12px;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      background: #ffffff;
+      margin-bottom: 22px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      min-width: 880px;
+    }
+
+    th {
+      background: var(--surface-alt);
+      color: var(--text);
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border);
+      border-right: 1px solid var(--border-light);
+    }
+
+    td {
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border-light);
+      border-right: 1px solid var(--border-light);
+      vertical-align: top;
+      font-size: 13px;
+    }
+
+    tr:last-child td { border-bottom: none; }
+    th:last-child, td:last-child { border-right: none; }
+
+    tr:hover td { background-color: #fafcff; }
+
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 12px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border-light);
+      padding: 1px 5px;
+      border-radius: 4px;
+      color: #0f172a;
+    }
+
+    .badge {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: var(--slate-pill);
+      color: var(--text);
+      margin-bottom: 4px;
+    }
+
+    .badge.blue {
+      background: var(--primary-soft);
+      color: var(--primary);
+      border: 1px solid var(--primary-border);
+    }
+
+    .badge.teal {
+      background: var(--teal-soft);
+      color: var(--teal);
+      border: 1px solid var(--teal-border);
+    }
+
+    .badge.amber {
+      background: var(--amber-soft);
+      color: var(--amber);
+      border: 1px solid var(--amber-border);
+    }
+
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+      gap: 14px;
+      margin-bottom: 24px;
+    }
+
+    .card {
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 14px;
+      background: #ffffff;
+    }
+
+    .card h3 {
+      margin: 0 0 6px;
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--primary);
+    }
+
+    .card p {
+      margin: 0 0 8px;
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    .card ul {
+      margin: 0;
+      padding-left: 18px;
+      font-size: 12.5px;
+      color: var(--text);
+    }
+
+    .card li { margin-bottom: 4px; }
+
+    .footer {
+      margin-top: 32px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border-light);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="top-bar">
+      <div>
+        <div class="brand-tag">Project ZeST &middot; Open-Source Reference Architecture (Apache 2.0)</div>
+        <h1>eFTI &amp; UN/CEFACT MMT-RDM Data Integration Matrix</h1>
+      </div>
+      <div class="nav-links">
+        <a href="https://open-zest.web.app">Portal Home</a>
+        <a href="zest_eu_tent_vte_corridor.html">13-Lane Swimlane (M1&ndash;M7)</a>
+        <a href="zest_vte_financial_wip.html">Financial WIP Mirror</a>
+        <a href="../assets/maps/zest_tent_network.html">17-Gateway Corridor Map</a>
+      </div>
+    </div>
+
+    <p class="subtitle">
+      Technical alignment mapping Project ZeST&rsquo;s pre-arrival maritime-to-rail synchronization (Milestones M1&ndash;M7) and four proposed
+      <strong>FTI004 Registry of Identifiers</strong> extensions onto the <strong>EU eFTI Common Data Set</strong> (Reg. (EU) 2024/2024),
+      <strong>UN/CEFACT Multimodal Transport Reference Data Model (MMT-RDM)</strong>, and <strong>GEFEG.FX</strong> subset governance—without breaking single-mode B2A road enforcement ahead of the July 9, 2027 deadline.
+    </p>
+
+    <div class="callout-grid">
+      <div class="callout">
+        <div class="callout-title">1. Non-Breaking B2A Preservation</div>
+        <p>Leaves the 409-element eFTI Common Data Set (Reg. 2024/2024) intact for roadside inspections; intermodal continuity fields operate as optional B2B/Gate profile attributes ignored by single-mode road platforms.</p>
+      </div>
+      <div class="callout teal">
+        <div class="callout-title">2. UN/CEFACT MMT-RDM Native</div>
+        <p>Separates <em>Consignment</em> (regulatory/contractual) from <em>Logistics Transport Equipment</em> (ISO 6346 unit) and <em>Logistics Transport Movement</em> (multi-leg mode &amp; UN/LOCODE handoffs) to resolve 1:N and N:1 cardinality.</p>
+      </div>
+      <div class="callout amber">
+        <div class="callout-title">3. Downstream Consumer Ready</div>
+        <p>Clean upstream equipment-to-consignment lineage powers quayside zero-rehandle rail loading (57.4h &rarr; 4.4h dwell) and downstream Layer 2 Verified Trade Events (VTE) / ISO 20022 settlement at M6&ndash;M7.</p>
+      </div>
+    </div>
+
+    <!-- SECTION 1: 4-LAYER ARCHITECTURE ALIGNMENT -->
+    <div class="section-header">
+      <h2>1. Four-Layer Standards &amp; Tooling Alignment</h2>
+      <span>Regulatory Mandate &rarr; Semantic Model &rarr; Schema Governance &rarr; Executable Reference</span>
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th style="width: 16%;">Domain</th>
+            <th style="width: 21%;">Layer 1: EU Statutory &amp; Implementing Acts</th>
+            <th style="width: 22%;">Layer 2: UN/CEFACT Semantic Reference Model</th>
+            <th style="width: 20%;">Layer 3: GEFEG.FX &amp; Subset Governance</th>
+            <th style="width: 21%;">Layer 4: Project ZeST (<code>zest-core</code> / FTI004)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Core Regulatory Data Set</strong></td>
+            <td>
+              <span class="badge blue">Reg. (EU) 2020/1056</span><br />
+              <span class="badge blue">Del. Reg. (EU) 2024/2024</span><br />
+              eFTI Common Data Set &amp; Member State Data Subsets (Mandatory July 9, 2027).
+            </td>
+            <td>
+              <strong>UN/CEFACT MMT-RDM</strong> &amp; <strong>Buy/Ship/Pay (BSP) RDM</strong>:<br />
+              Canonical semantic dictionary defining <code>SupplyChainConsignment</code>, <code>TransportEquipment</code>, and <code>TransportMovement</code>.
+            </td>
+            <td>
+              <strong>GEFEG.FX</strong> Subset Modeling:<br />
+              Maps ~180&ndash;200 EU &amp; national legal subsets onto UN/CEFACT CCL with CCTS Naming &amp; Design Rules (NDR) and XML/JSON artifacts.
+            </td>
+            <td>
+              <code>schemas/manifest_models.py</code> (Pydantic v2):<br />
+              Ingests standard eFTI data elements at T&minus;14d to T&minus;5d ahead of berthing rather than T+48h post-discharge.
+            </td>
+          </tr>
+          <tr>
+            <td><strong>Platform &amp; Gate Interfaces</strong></td>
+            <td>
+              <span class="badge blue">Impl. Reg. (EU) 2025/2243</span><br />
+              Functional &amp; technical specs for eFTI Platforms, eFTI Gates, and Authority Access Points (AAP).
+            </td>
+            <td>
+              <strong>UN/CEFACT Data Pipeline</strong> &amp; Linked Data Graph:<br />
+              Decentralized pull architecture; source-of-truth state remains on certified operator platforms.
+            </td>
+            <td>
+              <strong>eFTI4EU / eFTI4ALL / eFTI4LIVE</strong>:<br />
+              Open-source Gate reference interface, UIL (Unique Identification Link) resolution, and certified platform message exchange.
+            </td>
+            <td>
+              <strong>ATM Federated Trust Model</strong>:<br />
+              Resolves UIL + single-use cryptographic readiness tokens (VGM, Hazmat, NCTS status) via Port Community Systems (PCS) without exposing commercial rates.
+            </td>
+          </tr>
+          <tr>
+            <td><strong>Multi-Leg Identifier Continuity</strong></td>
+            <td>
+              <span class="badge amber">FTI004 Consultation</span><br />
+              eFTI Registry of Identifiers &amp; cross-border modal handoff indexing.
+            </td>
+            <td>
+              Decouples <strong>Consignment ID</strong> (e-CMR / e-CIM) from <strong>Equipment ID</strong> (ISO 6346) and <strong>Conveyance/Voyage</strong> legs.
+            </td>
+            <td>
+              Optional <strong>B2B / Multimodal Extension Profile</strong> on the eFTI subset schema so road-only platforms remain unaffected.
+            </td>
+            <td>
+              Four FTI004 attributes:<br />
+              <code>intermodalUnitId</code>, <code>transportModeChain</code>, <code>transferTerminalLocode</code>, <code>upstreamRefPointer</code>.
+            </td>
+          </tr>
+          <tr>
+            <td><strong>Customs &amp; Bonded Transit</strong></td>
+            <td>
+              <strong>Union Customs Code (UCC)</strong> &amp; <strong>NCTS Phase 5/6</strong>:<br />
+              External transit (T1) movement from coastal port of entry to inland customs dry port.
+            </td>
+            <td>
+              <strong>WCO Data Model &harr; UN/CEFACT MMT-RDM</strong> cross-walk:<br />
+              Aligns Customs MRN and seal status with transport equipment movement events.
+            </td>
+            <td>
+              Harmonized eFTI &harr; Customs single-window state flags (<code>CLEARED_T1</code>, <code>PENDING_INSPECTION</code>, <code>DLQ_HOLD</code>).
+            </td>
+            <td>
+              <strong>Offline Fall-Out Routing</strong>:<br />
+              Containers transfer direct quay-to-rail under T1 bond; flagged units route to inland dry-port inspection tracks without stalling mainline trains.
+            </td>
+          </tr>
+          <tr>
+            <td><strong>Rail Corridor &amp; Telematics</strong></td>
+            <td>
+              <span class="badge blue">Reg. (EU) 2024/1679</span> (TEN-T) &amp; <strong>TAF/TAP TSI</strong>:<br />
+              740m train paths, ERTMS/ETCS corridors, and e-CIM rail consignment notes.
+            </td>
+            <td>
+              <strong>MMT-RDM Rail Movement</strong> &amp; <strong>UN/LOCODE</strong>:<br />
+              Links maritime bill of lading / discharge sequence to railway undertaking path allocation.
+            </td>
+            <td>
+              Cross-schema bridge between eFTI road/rail subsets and TAF TSI / Xrail / Rail-Flow operational messaging.
+            </td>
+            <td>
+              <code>solvers/des/milkrun_sim.py</code>:<br />
+              Pre-allocates 740m quayside rail slots by destination zone, cutting dwell 57.4h &rarr; 4.4h (&minus;92.3%) and rail breakeven 550 km &rarr; 195 km.
+            </td>
+          </tr>
+          <tr>
+            <td><strong>Downstream Trade &amp; Settlement</strong></td>
+            <td>
+              <strong>eIDAS 2.0</strong>, <strong>PSD3 / Instant Payments</strong>, &amp; <strong>MLETR</strong> alignment:<br />
+              Verifiable digital proof of delivery and automated payment release.
+            </td>
+            <td>
+              <strong>UN/CEFACT Buy/Ship/Pay (BSP)</strong> &amp; <strong>ISO 20022</strong>:<br />
+              Connects physical <em>Ship</em> milestones to commercial <em>Pay</em> settlement events.
+            </td>
+            <td>
+              Read-only event consumption:<br />
+              Verified eFTI/PCS milestone attestations trigger downstream financial state without altering core B2A eFTI schemas.
+            </td>
+            <td>
+              <strong>Lane 12 VTE / ISO 20022 Bridge</strong>:<br />
+              Consumes M6&ndash;M7 attested milestones to cut financed WIP from 30 to 10 days (&minus;66.7%) with &lt;10s settlement.
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- SECTION 2: FOUR FTI004 EXTENSIONS -->
+    <div class="section-header">
+      <h2>2. FTI004 Registry Extension Specification (UN/CEFACT MMT-RDM Mapping)</h2>
+      <span>Proposed optional attributes for multi-leg maritime &rarr; rail &rarr; drayage continuity</span>
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th style="width: 19%;">Proposed Field</th>
+            <th style="width: 22%;">UN/CEFACT MMT-RDM Class &amp; Semantic Anchor</th>
+            <th style="width: 16%;">Format &amp; Cardinality</th>
+            <th style="width: 23%;">Operational Problem Solved</th>
+            <th style="width: 20%;">Schema Governance Behavior</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><code>intermodalUnitId</code></td>
+            <td>
+              <code>Logistics_TransportEquipment.Identification.Identifier</code><br />
+              (ISO 6346 BIC container / ILU code)
+            </td>
+            <td>
+              String (<code>^[A-Z]{4}[0-9]{7}$</code>)<br />
+              <span class="badge teal">1:N &amp; N:1 Safe</span>
+            </td>
+            <td>
+              Decouples the physical box lifted by quay/rail cranes from the regulatory consignment UIL—handling consolidated LCL boxes (many consignments in 1 unit) and split shipments (1 consignment across N units).
+            </td>
+            <td>
+              Optional attribute on Equipment block; indexed in FTI004 Registry so terminal/rail gates query by box ID without exposing commercial manifest payloads.
+            </td>
+          </tr>
+          <tr>
+            <td><code>transportModeChain</code></td>
+            <td>
+              <code>Logistics_TransportMovement.Mode.Code</code> (UN/ECE Rec. 19 ordered array)<br />
+              e.g., <code>["1", "2", "3"]</code> (Maritime &rarr; Rail &rarr; Road)
+            </td>
+            <td>
+              Ordered List of Mode Codes<br />
+              <span class="badge">Sequence</span>
+            </td>
+            <td>
+              Signals downstream eFTI Gates and PCS hubs at T&minus;5d that the container is booked on an intermodal rail leg rather than local road gate-out, preventing default stacking yard placement.
+            </td>
+            <td>
+              Ignored by single-mode road eFTI platforms; triggers pre-arrival rail slot reservation when present in multimodal Gate profiles.
+            </td>
+          </tr>
+          <tr>
+            <td><code>transferTerminalLocode</code></td>
+            <td>
+              <code>Logistics_Location.Identification.Identifier</code><br />
+              (UN/LOCODE + terminal sub-code, e.g., <code>NLRTM-MV2</code>, <code>PLGDN-DCT</code>)
+            </td>
+            <td>
+              String (UN/LOCODE)<br />
+              <span class="badge">1..N Handoff Nodes</span>
+            </td>
+            <td>
+              Identifies the exact physical modal-change node where maritime eFTI state hands off to rail e-CIM / TAF TSI telematics, enabling direct quay-to-rail buffer staging.
+            </td>
+            <td>
+              Links the eFTI UIL to the specific Port Community System (PCS) or inland dry-port terminal operator authorized to pull readiness tokens.
+            </td>
+          </tr>
+          <tr>
+            <td><code>upstreamRefPointer</code></td>
+            <td>
+              <code>Referenced_Document.IssuerAssigned.Identifier</code><br />
+              (Cryptographic URI / hash pointer to parent maritime manifest, B/L, or NCTS MRN)
+            </td>
+            <td>
+              URI / SHA-256 Ref<br />
+              <span class="badge teal">Lineage Link</span>
+            </td>
+            <td>
+              Preserves verifiable audit lineage when a deep-sea ocean consignment splits into inland rail e-CIM and last-mile e-CMR legs—eliminating manual re-keying at border crossings and inland terminals.
+            </td>
+            <td>
+              Zero-knowledge reference pointer: verifies upstream customs/safety clearance state without duplicating sensitive shipper/pricing fields downstream.
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- SECTION 3: M1-M7 MILESTONE & INTERFACE TRIGGERS -->
+    <div class="section-header">
+      <h2>3. End-to-End Corridor Data Flow (Milestones M1&ndash;M7)</h2>
+      <span>How upstream data crystallization precedes physical container movement</span>
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th style="width: 13%;">Milestone</th>
+            <th style="width: 22%;">Physical Corridor Event</th>
+            <th style="width: 24%;">Active Data Standard / Message</th>
+            <th style="width: 21%;">ZeST / FTI004 State Transition</th>
+            <th style="width: 20%;">Operational &amp; Financial Outcome</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>M1 &amp; M2</strong><br /><span class="badge">T&minus;30d to T&minus;14d</span></td>
+            <td>Export registration &amp; coarse-zone vessel stowage at origin port.</td>
+            <td>UN/CEFACT BSP / eFTI early consignment dataset + EDIFACT BAPLIE stowage plan.</td>
+            <td><code>intermodalUnitId</code> bound to inland zone code &amp; <code>transportModeChain</code>; IMO intact stability verified (<code>GM &ge; 0.15m</code>).</td>
+            <td>Eliminates blind stowage; boxes grouped by TEN-T rail corridor before vessel departs.</td>
+          </tr>
+          <tr>
+            <td><strong>M3</strong><br /><span class="badge blue">T&minus;5d to T=0</span></td>
+            <td>Pre-arrival clearance &amp; direct quay crane discharge onto rail buffer.</td>
+            <td>eFTI Gate UIL lookup + UCC / NCTS T1 status + PCS discharge sequence.</td>
+            <td><code>upstreamRefPointer</code> validates T1 customs bond &amp; VGM; <code>transferTerminalLocode</code> triggers quayside rail staging.</td>
+            <td>Zero yard stack re-handles (0.0 digs); port dwell drops <strong>57.4h &rarr; 4.4h (&minus;92.3%)</strong>.</td>
+          </tr>
+          <tr>
+            <td><strong>M4 &amp; M5</strong><br /><span class="badge blue">Corridor Rail</span></td>
+            <td>740m electric mainline rail transit &amp; cross-border relay (Dry Port 1 &rarr; Dry Port 2).</td>
+            <td>eFTI rail subset (e-CIM) + TAF/TAP TSI train path &amp; consist messaging.</td>
+            <td>Continuous UIL continuity across national borders; customs holds handled offline at inland dry port.</td>
+            <td>Rail-vs-HGV economic breakeven collapses from <strong>550 km &rarr; 195 km</strong>.</td>
+          </tr>
+          <tr>
+            <td><strong>M6 &amp; M7</strong><br /><span class="badge amber">Last Mile &amp; Pay</span></td>
+            <td>Short-haul EV drayage (&lt;50 km), consignee POD, &amp; settlement.</td>
+            <td>eFTI road subset (e-CMR) + eIDAS signature &rarr; Layer 2 VTE / ISO 20022.</td>
+            <td>Attested POD event closes physical <code>transportModeChain</code> and emits Verified Trade Event (VTE).</td>
+            <td>Exporter financed WIP drops <strong>30 &rarr; 10 days (&minus;66.7%)</strong>; settlement in <strong>&lt;10 sec</strong>.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- SECTION 4: OPEN DESIGN QUESTIONS FOR FRIDAY'S CALL -->
+    <div class="section-header">
+      <h2>4. Open Alignment Questions for eFTI4LIVE Data Model &amp; Interfaces</h2>
+      <span>Target discussion points for Friday, December 4, 2026 (13:00 CET)</span>
+    </div>
+
+    <div class="card-grid">
+      <div class="card">
+        <h3>1. Canonical Home for the 4 Pointers</h3>
+        <p>Should <code>intermodalUnitId</code>, <code>transportModeChain</code>, <code>transferTerminalLocode</code>, and <code>upstreamRefPointer</code> live inside the <strong>FTI004 Registry index</strong> or as a standardized <strong>eFTI B2B multimodal profile</strong>?</p>
+        <ul>
+          <li>Goal: Keep B2A roadside enforcement untouched while avoiding bespoke PCS point-to-point APIs.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>2. GEFEG.FX / MMT-RDM Class Binding</h3>
+        <p>Which exact UN/CEFACT MMT-RDM BIEs (Business Information Entities) in the current eFTI subset should anchor equipment-to-consignment many-to-many lineage?</p>
+        <ul>
+          <li>Goal: Align <code>zest-core</code> Pydantic v2 schemas 1:1 with official GEFEG.FX XML/JSON artifacts.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>3. Post-eFTI4EU Gate Handoff</h3>
+        <p>How will the open-source eFTI Gate reference implementation (transitioning from eFTI4EU to eFTI4ALL / eFTI4LIVE) expose UIL metadata to port and rail interfaces?</p>
+        <ul>
+          <li>Goal: Validate how mid-tier and CEE rail corridors plug into open-source Gate tooling before July 9, 2027.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer">
+      <div><strong>Project ZeST</strong> &middot; Apache 2.0 Open-Source Reference Architecture &middot; <a href="https://github.com/open-zest/zest-core">github.com/open-zest/zest-core</a></div>
+      <div>Prepared for eFTI4LIVE Data Model &amp; Interfaces Task Group &middot; December 2026</div>
+    </div>
+  </div>
+</body>
+</html>
