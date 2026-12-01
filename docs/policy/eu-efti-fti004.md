@@ -48,3 +48,5 @@ Discrete-event terminal and rail-corridor simulations in [`open-zest/zest-core`]
 
 * **[eFTI & UN/CEFACT MMT-RDM Data Integration Matrix](../exhibits/zest_efti_mmt_rdm_matrix.html)** — Four-layer alignment mapping EU eFTI (Reg. 2020/1056 & 2024/2024), FTI004 Registry extensions, UN/CEFACT MMT-RDM semantics, and GEFEG.FX subset governance across Milestones M1–M7.
 * **[Verified Trade Events (VTE) & Financial Settlement Schema Matrix](../exhibits/zest_vte_schema_matrix.html)** — Cross-reference of Layer 2 VTE attestations, eIDAS 2.0 / MLETR compliance, and ISO 20022 settlement triggers.
+
+* **[Decoupling Intermodal Container Flow from Road Enforcement (DigitalTrade4.EU Technical Brief)](../exhibits/zest_digitaltrade4eu_brief.html)** — Split-stack architecture separating mode-agnostic container bindings (`eFTI448` / ISO 6346, `MRN`/`UIL`, `BOUND`/`UNBOUND` + TTL) from road-specific compliance.
