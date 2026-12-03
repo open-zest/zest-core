@@ -7,7 +7,7 @@
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
-      background: #f1f5f9;
+      background: #f8fafc;
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
       color: #0f172a;
       display: flex;
@@ -62,11 +62,11 @@
       margin-bottom: 26px;
     }
     .boundary-banner {
-      background: #f8fafc;
+      background: #ffffff;
       border-left: 5px solid #0284c7;
-      border-top: 1px solid #e2e8f0;
-      border-right: 1px solid #e2e8f0;
-      border-bottom: 1px solid #e2e8f0;
+      border-top: 1px solid #cbd5e1;
+      border-right: 1px solid #cbd5e1;
+      border-bottom: 1px solid #cbd5e1;
       padding: 14px 20px;
       border-radius: 8px;
       font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
@@ -92,8 +92,8 @@
       justify-content: space-between;
     }
     .step-box.highlight {
-      border-color: #0284c7;
-      background: #f0f9ff;
+      border: 2px solid #0284c7;
+      background: #ffffff;
     }
     .step-num {
       font-size: 12px;
@@ -118,8 +118,8 @@
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       gap: 16px;
-      background: #f8fafc;
-      border: 1px solid #e2e8f0;
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
       border-radius: 12px;
       padding: 18px 24px;
     }
@@ -154,7 +154,7 @@
     </div>
 
     <h1>Why Container IoT Alone Doesn't Unlock Working Capital</h1>
-    <p class="subtitle">Live GPS visibility does not equal bankable proof. Closing the dock-to-bank gap bridges operational ePOD telemetry to regulated instant settlement.</p>
+    <p class="subtitle">Live visibility does not equal bankable proof. Closing the dock-to-bank gap bridges operational ePOD telemetry to regulated instant settlement.</p>
 
     <div class="boundary-banner">
       Source Data &nbsp;&ne;&nbsp; Verified Event (VTE) &nbsp;&ne;&nbsp; Bank Instruction
@@ -163,25 +163,25 @@
     <div class="flow-grid">
       <div class="step-box">
         <div>
-          <div class="step-num">1 · M6 Dock Gate</div>
-          <div class="step-title">Handheld QES ePOD &amp; Stop-Clock</div>
-          <p class="step-desc">BIC Customer Gate IN geofence + eIDAS 2.0 Qualified Electronic Signature (eCMR/ePOD) immediately halts the empty-container detention clock.</p>
+          <div class="step-num">1 · Handheld Qualified ePOD</div>
+          <div class="step-title">ePOD &amp; Detention Stop-Clock</div>
+          <p class="step-desc">Customer gate geofence arrival + mobile eIDAS 2.0 Qualified Electronic Signature (eCMR/ePOD) immediately halts the empty-container detention clock.</p>
         </div>
       </div>
 
       <div class="step-box highlight">
         <div>
-          <div class="step-num">2 · Layer 2 Bridge</div>
-          <div class="step-title">Minimal Verified Trade Event</div>
-          <p class="step-desc">Binds PO/Invoice ref, ISO 6346 box ID, eFTI UIL, and QES proof with zero raw pricing replication. Claused "Damaged/Short" flags trigger an automatic Dispute Hold.</p>
+          <div class="step-num">2 · Minimal Verified Trade Event</div>
+          <div class="step-title">Zero Raw Data Replication</div>
+          <p class="step-desc">Binds PO/invoice reference, ISO 6346 container ID, and signed delivery proof while keeping pricing private at source. Claused "Damaged/Short" flags trigger an automatic Dispute Hold.</p>
         </div>
       </div>
 
       <div class="step-box">
         <div>
-          <div class="step-num">3 · M7 Settlement</div>
-          <div class="step-title">Regulated Bank Gate &rarr; &lt;10s Cash</div>
-          <p class="step-desc">35-char ISO 20022 <code>pacs.008</code> VTE hook clears bank KYC/policy controls for &lt;10s SEPA Instant or Supply-Chain Finance payout while buyers keep Net 30/60 terms.</p>
+          <div class="step-num">3 · Regulated Bank Gate</div>
+          <div class="step-title">&lt;10s SEPA Instant or SCF</div>
+          <p class="step-desc">Passes standard bank KYC and credit checks to release cash in &lt;10s via ISO 20022 SEPA Instant or early Supply-Chain Finance discounting while corporate buyers keep Net 30/60 terms intact.</p>
         </div>
       </div>
     </div>
@@ -189,7 +189,7 @@
     <div class="kpi-strip">
       <div class="kpi">
         <div class="kpi-val">30d &rarr; 10d</div>
-        <div class="kpi-label">Exporter Financed WIP (-66.7% / 3x Capacity)</div>
+        <div class="kpi-label">Exporter Financed WIP (-66.7% / 3x Credit Capacity)</div>
       </div>
       <div class="kpi">
         <div class="kpi-val">&lt; 10 Seconds</div>
@@ -197,13 +197,13 @@
       </div>
       <div class="kpi">
         <div class="kpi-val">Net 30 / 60</div>
-        <div class="kpi-label">Corporate Buyer Payment Terms Preserved</div>
+        <div class="kpi-label">Corporate Buyer Terms Preserved</div>
       </div>
     </div>
 
     <div class="footer">
-      <span>Physical &times; Financial Velocity (Milestones M6–M7)</span>
-      <span>Architecture Alignment: eFTI (EU 2020/1056) &middot; eIDAS 2.0 &middot; DCSA &middot; ISO 20022</span>
+      <span>Physical &times; Financial Velocity · Milestones M6–M7</span>
+      <span>eFTI (EU 2020/1056) &middot; eIDAS 2.0 &middot; DCSA &middot; GLEIF &middot; ICC DSI &middot; ISO 20022</span>
     </div>
   </div>
 </body>
