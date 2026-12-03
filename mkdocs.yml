@@ -32,6 +32,7 @@ draft_docs: |
 
 nav:
   - Home: index.md
+  - Corridor Simulator: simulator.md
   - Architecture:
       - architecture/index.md
       - Data-Precedes-Physical Spec: architecture/data-precedes-physical.md
@@ -53,3 +54,6 @@ nav:
       - "Part 3: Corridor Value Stream Map": series/s01/03-corridor-value-stream-map.md
       - "Part 4: Concrete vs. Process": series/s01/04-corridor-error-proofing.md
       - "Part 5: Why Container IoT Alone Doesn't Unlock Working Capital": series/s01/05-dock-to-bank-dividend.md
+
+extra_css:
+  - assets/stylesheets/extra.css

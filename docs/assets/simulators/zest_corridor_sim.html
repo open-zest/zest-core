@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Project ZeST — European Seaport Corridor Flow & Rail-vs-OTR Breakeven Simulator</title>
+  <style>
+    :root {
+      --bg: #ffffff;
+      --surface: #f8fafc;
+      --border: #cbd5e1;
+      --text: #0f172a;
+      --muted: #475569;
+      --legacy: #dc2626;
+      --zest: #0284c7;
+      --otr: #d97706;
+      --accent: #0f766e;
+    }
+    * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+    body { margin: 0; padding: 18px; background: var(--bg); color: var(--text); max-width: 1140px; margin-inline: auto; }
+    h1 { font-size: 1.3rem; margin: 0 0 4px; }
+    .subtitle { color: var(--muted); font-size: 0.88rem; margin-bottom: 14px; }
+    .presets { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 14px; }
+    button.preset {
+      padding: 7px 11px; border: 1px solid var(--border); background: var(--surface);
+      border-radius: 6px; cursor: pointer; font-size: 0.83rem; font-weight: 600; color: var(--text);
+    }
+    button.preset.active { background: var(--zest); color: #fff; border-color: var(--zest); }
+    .grid { display: grid; grid-template-columns: 315px 1fr; gap: 16px; }
+    @media (max-width: 860px) { .grid { grid-template-columns: 1fr; } }
+    .panel { border: 1px solid var(--border); border-radius: 8px; padding: 14px; background: var(--surface); }
+    .panel h2 { font-size: 0.82rem; margin: 0 0 10px; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); }
+    .control { margin-bottom: 10px; }
+    .control label { display: flex; justify-content: space-between; font-size: 0.82rem; font-weight: 600; margin-bottom: 3px; }
+    .control input[type="range"] { width: 100%; }
+    .toggle-box {
+      border: 1px solid var(--border); background: #fff; border-radius: 6px; padding: 8px 10px; margin-bottom: 8px;
+      display: flex; align-items: flex-start; gap: 9px; cursor: pointer;
+    }
+    .toggle-box input { margin-top: 3px; cursor: pointer; }
+    .toggle-title { font-size: 0.82rem; font-weight: 700; display: block; }
+    .toggle-desc { font-size: 0.75rem; color: var(--muted); line-height: 1.35; }
+    .note { font-size: 0.77rem; color: var(--muted); background: #fff; border: 1px solid var(--border); padding: 8px; border-radius: 6px; line-height: 1.4; margin-top: 8px; }
+    .kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-bottom: 12px; }
+    @media (max-width: 680px) { .kpis { grid-template-columns: repeat(2, 1fr); } }
+    .kpi { border: 1px solid var(--border); border-radius: 8px; padding: 10px; background: #fff; }
+    .kpi .label { font-size: 0.72rem; color: var(--muted); text-transform: uppercase; font-weight: 600; }
+    .kpi .val { font-size: 1.22rem; font-weight: 700; margin: 2px 0; }
+    .kpi .sub { font-size: 0.76rem; color: var(--accent); font-weight: 600; }
+    .chart-box { border: 1px solid var(--border); border-radius: 8px; padding: 11px 12px; background: #fff; margin-bottom: 12px; }
+    .chart-title { font-size: 0.83rem; font-weight: 700; margin-bottom: 6px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; }
+    .dist-readout { font-size: 0.79rem; background: var(--surface); border: 1px solid var(--border); border-radius: 6px; padding: 7px 10px; margin-top: 8px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; }
+    .legend { display: flex; flex-wrap: wrap; gap: 12px; font-size: 0.75rem; color: var(--muted); }
+    .dot { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 4px; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.8rem; background: #fff; }
+    th, td { border: 1px solid var(--border); padding: 6px 8px; text-align: left; }
+    th { background: var(--surface); }
+  </style>
+</head>
+<body>
+  <h1>Project ZeST — European Seaport Corridor Flow & Rail-vs-OTR Breakeven Simulator</h1>
+  <div class="subtitle">168-hour discrete-batch model evaluating Legacy Paper SOPs vs. ZeST Digital Express (T-5 Pre-Arrival Sync), Cross-Border Handoffs, and July 9, 2027 eFTI Outlier Risk.</div>
+
+  <div class="presets" id="presetBar"></div>
+
+  <div class="grid">
+    <div class="panel">
+      <h2>1. Corridor & Batch Inputs</h2>
+      <div class="control">
+        <label><span>Vessel Discharge Batch</span><span id="lblTeu">2,840 TEU</span></label>
+        <input type="range" id="inTeu" min="1000" max="6000" step="100" value="2840" />
+      </div>
+      <div class="control">
+        <label><span>Manifest Defect / Rework Rate</span><span id="lblDefect">18%</span></label>
+        <input type="range" id="inDefect" min="0" max="40" step="1" value="18" />
+      </div>
+      <div class="control">
+        <label><span>Rail Block Departure Window</span><span id="lblRailFreq">Every 8h</span></label>
+        <input type="range" id="inRailFreq" min="4" max="24" step="2" value="8" />
+      </div>
+      <div class="control">
+        <label><span>Corridor Rail Linehaul Speed</span><span id="lblRailSpeed">68 km/h</span></label>
+        <input type="range" id="inRailSpeed" min="40" max="85" step="2" value="68" />
+      </div>
+      <div class="control">
+        <label><span>Target Hinterland Distance</span><span id="lblDist">450 km</span></label>
+        <input type="range" id="inDist" min="150" max="1000" step="25" value="450" />
+      </div>
+
+      <h2>2. Policy & Friction Layers</h2>
+      <label class="toggle-box" for="chkBorder">
+        <input type="checkbox" id="chkBorder" checked />
+        <div>
+          <span class="toggle-title">+ Cross-Border Rail Handover</span>
+          <span class="toggle-desc">Adds inland EU border checkpoint (loco/crew swap & consignment check). Legacy adds full border dwell; ZeST T-5 passes via pre-validated LOCODE state.</span>
+        </div>
+      </label>
+
+      <label class="toggle-box" for="chkOutlier">
+        <input type="checkbox" id="chkOutlier" />
+        <div>
+          <span class="toggle-title">+ July 9, 2027 eFTI Outlier State</span>
+          <span class="toggle-desc">Simulates a transit Member State missing the July 2027 eFTI deadline. Unprotected flows revert to paper fallback; Digital Express isolates the outlier.</span>
+        </div>
+      </label>
+
+      <div class="note" id="scenarioNote"></div>
+    </div>
+
+    <div>
+      <div class="kpis">
+        <div class="kpi">
+          <div class="label">Legacy Rail Dwell</div>
+          <div class="val" style="color:var(--legacy)" id="kpiLegDwell">—</div>
+          <div class="sub" style="color:var(--muted)" id="kpiLegTotal">—</div>
+        </div>
+        <div class="kpi">
+          <div class="label">ZeST Express Rail Dwell</div>
+          <div class="val" style="color:var(--zest)" id="kpiZestDwell">—</div>
+          <div class="sub" id="kpiDwellDelta">—</div>
+        </div>
+        <div class="kpi">
+          <div class="label">Rail + End-Haul Breakeven</div>
+          <div class="val" style="color:var(--accent)" id="kpiBreakeven">—</div>
+          <div class="sub" id="kpiBreakevenShift">—</div>
+        </div>
+        <div class="kpi">
+          <div class="label">72h Yard Clearance (ZeST)</div>
+          <div class="val" id="kpiClear72">—</div>
+          <div class="sub" id="kpiClearLeg">vs Legacy: —</div>
+        </div>
+      </div>
+
+      <div class="chart-box">
+        <div class="chart-title">
+          <span>Door-to-Door Time Trade-Off: Direct OTR Truck vs. Intermodal Rail + End-Haul Drayage</span>
+          <span class="legend">
+            <span><i class="dot" style="background:#d97706"></i>Direct OTR Truck (Point-to-Point)</span>
+            <span><i class="dot" style="background:#dc2626"></i>Legacy Rail + Drayage</span>
+            <span><i class="dot" style="background:#0284c7"></i>ZeST Express Rail + Drayage</span>
+          </span>
+        </div>
+        <svg id="breakevenSvg" width="100%" height="185" viewBox="0 0 700 185"></svg>
+        <div class="dist-readout" id="distReadout"></div>
+      </div>
+
+      <div class="chart-box">
+        <div class="chart-title">
+          <span>Seaport Terminal Yard Queue Depth Over 168 Hours (TEU)</span>
+          <span class="legend">
+            <span><i class="dot" style="background:#dc2626"></i>Legacy Paper / Siloed SOP</span>
+            <span><i class="dot" style="background:#0284c7"></i>ZeST T-5 Digital Express</span>
+          </span>
+        </div>
+        <svg id="curveSvg" width="100%" height="150" viewBox="0 0 700 150"></svg>
+      </div>
+
+      <table>
+        <thead>
+          <tr>
+            <th>Downstream Mode</th>
+            <th>Gateway Split</th>
+            <th>Batch & Dispatch Mechanics</th>
+            <th>Legacy Avg Dwell</th>
+            <th>ZeST Express Dwell</th>
+          </tr>
+        </thead>
+        <tbody id="modeTable"></tbody>
+      </table>
+    </div>
+  </div>
+
+<script>
+const PORTS = [
+  {
+    id: "athens",
+    name: "1. Piraeus (Athens)",
+    corridor: "Orient / East-Med (Athens → Budapest / Central EU)",
+    teu: 3100, defect: 26, railFreq: 12, railSpeed: 54, dist: 950,
+    split: { truck: 0.48, barge: 0.00, rail: 0.52 },
+    bargeFreq: 24, bargeCap: 0, railCap: 76, truckRateHr: 28,
+    legacyDocHoldHr: 40, zestDocHoldHr: 2.5, borderPenaltyHr: 18,
+    note: "Piraeus (Orient/East-Med): Long-haul rail corridor (~1,200+ km to Central EU) where multi-border paper holds and slower Balkan linehaul speeds erode rail's distance advantage over Direct OTR."
+  },
+  {
+    id: "trieste",
+    name: "2. Trieste",
+    corridor: "Baltic-Adriatic (Trieste → Munich / Vienna / Budapest)",
+    teu: 2400, defect: 16, railFreq: 6, railSpeed: 66, dist: 525,
+    split: { truck: 0.42, barge: 0.00, rail: 0.58 },
+    bargeFreq: 24, bargeCap: 0, railCap: 82, truckRateHr: 26,
+    legacyDocHoldHr: 28, zestDocHoldHr: 2, borderPenaltyHr: 10,
+    note: "Trieste (~58% rail modal share): High-frequency Alpine rail shuttles. Compressing port-to-siding dwell pulls rail + end-haul drayage breakeven well inside 400 km."
+  },
+  {
+    id: "valencia",
+    name: "3. Valencia",
+    corridor: "Mediterranean Corridor (Valencia → Madrid / Zaragoza / EU)",
+    teu: 2900, defect: 20, railFreq: 10, railSpeed: 62, dist: 375,
+    split: { truck: 0.76, barge: 0.00, rail: 0.24 },
+    bargeFreq: 24, bargeCap: 0, railCap: 80, truckRateHr: 38,
+    legacyDocHoldHr: 32, zestDocHoldHr: 2, borderPenaltyHr: 14,
+    note: "Valencia (~76% Direct OTR): Mid-haul battleground (350–650 km). Cutting terminal dwell shifts the rail + end-haul breakeven radius inward."
+  },
+  {
+    id: "antwerp",
+    name: "4. Antwerp-Bruges",
+    corridor: "Rhine-Alpine / North Sea-Baltic (Antwerp → Ruhr / Basel)",
+    teu: 3400, defect: 18, railFreq: 8, railSpeed: 68, dist: 400,
+    split: { truck: 0.56, barge: 0.34, rail: 0.10 },
+    bargeFreq: 12, bargeCap: 250, railCap: 84, truckRateHr: 34,
+    legacyDocHoldHr: 35, zestDocHoldHr: 2, borderPenaltyHr: 12,
+    note: "Antwerp-Bruges: Multi-terminal barge & truck mix. T-5 pre-clearance prevents intra-port transfer holds from missing scheduled block-train windows."
+  },
+  {
+    id: "rotterdam",
+    name: "5. Rotterdam",
+    corridor: "Rhine-Alpine (Maasvlakte II → Duisburg / Basel / Milan)",
+    teu: 2840, defect: 18, railFreq: 8, railSpeed: 70, dist: 450,
+    split: { truck: 0.55, barge: 0.35, rail: 0.10 },
+    bargeFreq: 12, bargeCap: 260, railCap: 84, truckRateHr: 32,
+    legacyDocHoldHr: 34, zestDocHoldHr: 2, borderPenaltyHr: 12,
+    note: "Rotterdam Showcase (2,840 TEU ULCV batch): Contrasts legacy post-arrival customs/manifest queues against T-5 pre-arrival synchronization."
+  },
+  {
+    id: "hamburg",
+    name: "6. Hamburg",
+    corridor: "Scandinavian-Med / North Sea-Baltic (Hamburg → Prague / Munich)",
+    teu: 3000, defect: 15, railFreq: 6, railSpeed: 72, dist: 500,
+    split: { truck: 0.48, barge: 0.02, rail: 0.50 },
+    bargeFreq: 24, bargeCap: 120, railCap: 90, truckRateHr: 30,
+    legacyDocHoldHr: 30, zestDocHoldHr: 2, borderPenaltyHr: 12,
+    note: "Hamburg (~50% rail modal share): Europe's premier rail port. Shows how Poka-Yoke upstream data validation stops missed block-train cut-off cliffs."
+  },
+  {
+    id: "gdansk",
+    name: "7. Gdańsk",
+    corridor: "Baltic-Adriatic / Three Seas (Gdańsk → Warsaw / Ostrava / Vienna)",
+    teu: 2600, defect: 21, railFreq: 8, railSpeed: 64, dist: 550,
+    split: { truck: 0.54, barge: 0.00, rail: 0.46 },
+    bargeFreq: 24, bargeCap: 0, railCap: 84, truckRateHr: 28,
+    legacyDocHoldHr: 34, zestDocHoldHr: 2, borderPenaltyHr: 14,
+    note: "Gdańsk (Three Seas / CEE parity): Rapidly scaling Baltic container hub where digital-first rail corridors bypass legacy drayage congestion."
+  }
+];
+
+let activePort = PORTS[4];
+
+function simulate(params, isZest) {
+  const totalTeu = params.teu;
+  const outlierPenalty = params.outlier ? (isZest ? 3 : 16) : 0;
+  const defectRate = isZest ? params.defect * 0.10 : params.defect;
+  const reworkHoldHrs = (defectRate / 100) * (isZest ? 8 : 55);
+  const baseHold = (isZest ? params.zestDocHoldHr : params.legacyDocHoldHr) + outlierPenalty + reworkHoldHrs;
+  const quaysideHrs = Math.max(8, Math.round(totalTeu / 165));
+
+  let modes = {
+    truck: { target: totalTeu * params.split.truck, ready: 0, shipped: 0, dwellSum: 0 },
+    barge: { target: totalTeu * params.split.barge, ready: 0, shipped: 0, dwellSum: 0 },
+    rail:  { target: totalTeu * params.split.rail,  ready: 0, shipped: 0, dwellSum: 0 }
+  };
+
+  let discharged = 0;
+  let yardQueueHistory = [];
+  let cleared72 = 0;
+
+  for (let h = 1; h <= 168; h++) {
+    const newlyDischarged = h <= quaysideHrs ? (totalTeu / quaysideHrs) : 0;
+    discharged += newlyDischarged;
+
+    const releaseFraction = h > baseHold ? Math.min(1, (h - baseHold) / quaysideHrs) : 0;
+
+    for (const m of ["truck", "barge", "rail"]) {
+      const cumulativeReleased = modes[m].target * releaseFraction;
+      const deltaReady = Math.max(0, cumulativeReleased - (modes[m].shipped + modes[m].ready));
+      modes[m].ready += deltaReady;
+    }
+
+    const truckOut = Math.min(modes.truck.ready, params.truckRateHr);
+    modes.truck.ready -= truckOut;
+    modes.truck.shipped += truckOut;
+
+    if (params.bargeCap > 0 && h % params.bargeFreq === 0) {
+      const bargeOut = Math.min(modes.barge.ready, params.bargeCap);
+      modes.barge.ready -= bargeOut;
+      modes.barge.shipped += bargeOut;
+    }
+
+    if (h % params.railFreq === 0) {
+      const railOut = Math.min(modes.rail.ready, params.railCap);
+      modes.rail.ready -= railOut;
+      modes.rail.shipped += railOut;
+    }
+
+    for (const m of ["truck", "barge", "rail"]) {
+      const unshipped = Math.max(0, (discharged * params.split[m]) - modes[m].shipped);
+      modes[m].dwellSum += unshipped;
+    }
+
+    const totalShipped = modes.truck.shipped + modes.barge.shipped + modes.rail.shipped;
+    if (h === 72) cleared72 = totalShipped;
+    yardQueueHistory.push(Math.max(0, discharged - totalShipped));
+  }
+
+  const borderDwell = params.border ? (isZest ? 1.5 : params.borderPenaltyHr + (defectRate * 0.25)) : 0;
+  const railPortDwell = modes.rail.target > 0 ? modes.rail.dwellSum / modes.rail.target : 0;
+
+  return {
+    railTotalDwell: railPortDwell + borderDwell,
+    cleared72Pct: (cleared72 / totalTeu) * 100,
+    yardQueueHistory,
+    modeDwell: {
+      truck: modes.truck.target > 0 ? modes.truck.dwellSum / modes.truck.target : 0,
+      barge: modes.barge.target > 0 ? modes.barge.dwellSum / modes.barge.target : 0,
+      rail:  railPortDwell + borderDwell
+    }
+  };
+}
+
+// Direct OTR Truck (Point-to-Point): seaport gate + ~52 km/h effective road pace + EU driver rest & highway congestion steps
+function otrHours(km) {
+  const congestionPenalty = km > 250 ? ((km - 250) / 100) * 1.4 : 0;
+  const restBlend = km > 400 ? Math.min(9, ((km - 400) / 250) * 9) : 0;
+  return 5 + (km / 54) + congestionPenalty + restBlend;
+}
+
+// Intermodal Rail + End-Haulage: Terminal/Border Dwell + Corridor Block-Train Linehaul + 3h Inland Terminal-to-Door Drayage
+function railHours(km, railDwellHrs, railSpeedKmh) {
+  return railDwellHrs + (km / railSpeedKmh) + 3;
+}
+
+function findBreakevenKm(railDwellHrs, railSpeedKmh) {
+  for (let km = 150; km <= 1000; km += 10) {
+    if (railHours(km, railDwellHrs, railSpeedKmh) <= otrHours(km)) return km;
+  }
+  return ">1,000";
+}
+
+function render() {
+  const params = {
+    ...activePort,
+    teu: +document.getElementById("inTeu").value,
+    defect: +document.getElementById("inDefect").value,
+    railFreq: +document.getElementById("inRailFreq").value,
+    railSpeed: +document.getElementById("inRailSpeed").value,
+    dist: +document.getElementById("inDist").value,
+    border: document.getElementById("chkBorder").checked,
+    outlier: document.getElementById("chkOutlier").checked
+  };
+
+  document.getElementById("lblTeu").textContent = params.teu.toLocaleString() + " TEU";
+  document.getElementById("lblDefect").textContent = params.defect + "%";
+  document.getElementById("lblRailFreq").textContent = "Every " + params.railFreq + "h";
+  document.getElementById("lblRailSpeed").textContent = params.railSpeed + " km/h";
+  document.getElementById("lblDist").textContent = params.dist + " km";
+  document.getElementById("scenarioNote").innerHTML = `<strong>${params.corridor}</strong><br/>${params.note}`;
+
+  const leg = simulate(params, false);
+  const zest = simulate(params, true);
+
+  const otrAtDist = otrHours(params.dist);
+  const legRailAtDist = railHours(params.dist, leg.railTotalDwell, params.railSpeed);
+  const zestRailAtDist = railHours(params.dist, zest.railTotalDwell, params.railSpeed);
+  const dwellSaved = Math.max(0, leg.railTotalDwell - zest.railTotalDwell);
+
+  const legBE = findBreakevenKm(leg.railTotalDwell, params.railSpeed);
+  const zestBE = findBreakevenKm(zest.railTotalDwell, params.railSpeed);
+
+  document.getElementById("kpiLegDwell").textContent = leg.railTotalDwell.toFixed(1) + "h";
+  document.getElementById("kpiLegTotal").textContent = `At ${params.dist}km: ${legRailAtDist.toFixed(0)}h E2E`;
+  document.getElementById("kpiZestDwell").textContent = zest.railTotalDwell.toFixed(1) + "h";
+  document.getElementById("kpiDwellDelta").textContent = `-${dwellSaved.toFixed(1)}h dwell (${zestRailAtDist.toFixed(0)}h E2E)`;
+
+  document.getElementById("kpiBreakeven").textContent = typeof zestBE === "number" ? `${zestBE} km` : zestBE;
+  document.getElementById("kpiBreakevenShift").textContent = `vs Legacy: ${typeof legBE === "number" ? legBE + " km" : legBE}`;
+
+  document.getElementById("kpiClear72").textContent = zest.cleared72Pct.toFixed(0) + "%";
+  document.getElementById("kpiClearLeg").textContent = `vs Legacy: ${leg.cleared72Pct.toFixed(0)}%`;
+
+  const distances = [];
+  for (let d = 150; d <= 1000; d += 25) distances.push(d);
+  const maxHrs = Math.max(
+    ...distances.map(d => Math.max(otrHours(d), railHours(d, leg.railTotalDwell, params.railSpeed))),
+    85
+  );
+
+  const mapX = (d) => 48 + ((d - 150) / 850) * 625;
+  const mapY = (h) => 155 - (Math.min(h, maxHrs) / maxHrs) * 135;
+
+  const otrPts = distances.map(d => `${mapX(d)},${mapY(otrHours(d))}`).join(" ");
+  const legPts = distances.map(d => `${mapX(d)},${mapY(railHours(d, leg.railTotalDwell, params.railSpeed))}`).join(" ");
+  const zestPts = distances.map(d => `${mapX(d)},${mapY(railHours(d, zest.railTotalDwell, params.railSpeed))}`).join(" ");
+  const targetX = mapX(params.dist);
+
+  document.getElementById("breakevenSvg").innerHTML = `
+    <line x1="48" y1="155" x2="675" y2="155" stroke="#cbd5e1" />
+    <line x1="48" y1="20" x2="48" y2="155" stroke="#cbd5e1" />
+    <line x1="${targetX}" y1="20" x2="${targetX}" y2="155" stroke="#64748b" stroke-dasharray="4,3" />
+    <text x="${Math.min(targetX + 4, 590)}" y="30" font-size="10" font-weight="600" fill="#334155">${params.dist} km</text>
+    <polyline fill="none" stroke="#d97706" stroke-width="2.5" points="${otrPts}" />
+    <polyline fill="none" stroke="#dc2626" stroke-width="2.5" points="${legPts}" />
+    <polyline fill="none" stroke="#0284c7" stroke-width="2.5" points="${zestPts}" />
+    <text x="48" y="172" font-size="10" fill="#64748b">150 km</text>
+    <text x="295" y="172" font-size="10" fill="#64748b">500 km</text>
+    <text x="645" y="172" font-size="10" fill="#64748b">1,000 km</text>
+    <text x="6" y="26" font-size="10" fill="#64748b">${Math.round(maxHrs)}h</text>
+    <text x="6" y="155" font-size="10" fill="#64748b">0h</text>
+  `;
+
+  const zestDeltaVsOtr = zestRailAtDist - otrAtDist;
+  const verdict = zestDeltaVsOtr <= 0
+    ? `ZeST Rail + End-Haul is ${Math.abs(zestDeltaVsOtr).toFixed(1)}h faster than Direct OTR at ${params.dist} km`
+    : `Direct OTR is ${zestDeltaVsOtr.toFixed(1)}h faster at ${params.dist} km (Rail breakeven: ${typeof zestBE === "number" ? zestBE + " km" : zestBE})`;
+
+  document.getElementById("distReadout").innerHTML = `
+    <span><strong>At ${params.dist} km:</strong> Direct OTR = <strong>${otrAtDist.toFixed(1)}h</strong> | Legacy Rail + Drayage = <strong style="color:#dc2626">${legRailAtDist.toFixed(1)}h</strong> | ZeST Rail + Drayage = <strong style="color:#0284c7">${zestRailAtDist.toFixed(1)}h</strong></span>
+    <span style="font-weight:600;color:#0f766e">${verdict}</span>
+  `;
+
+  const maxQ = Math.max(...leg.yardQueueHistory, 500);
+  const toQPts = (arr) => arr.map((v, i) => `${48 + (i / 167) * 625},${128 - (v / maxQ) * 108}`).join(" ");
+  document.getElementById("curveSvg").innerHTML = `
+    <line x1="48" y1="128" x2="675" y2="128" stroke="#cbd5e1" />
+    <line x1="48" y1="20" x2="48" y2="128" stroke="#cbd5e1" />
+    <polyline fill="none" stroke="#dc2626" stroke-width="2.3" points="${toQPts(leg.yardQueueHistory)}" />
+    <polyline fill="none" stroke="#0284c7" stroke-width="2.3" points="${toQPts(zest.yardQueueHistory)}" />
+    <text x="48" y="144" font-size="10" fill="#64748b">0h (Berth)</text>
+    <text x="325" y="144" font-size="10" fill="#64748b">72h (3 Days)</text>
+    <text x="630" y="144" font-size="10" fill="#64748b">168h (7d)</text>
+    <text x="6" y="26" font-size="10" fill="#64748b">${Math.round(maxQ)}</text>
+  `;
+
+  const rows = [
+    ["Direct OTR Truck (Point-to-Point)", Math.round(params.split.truck * 100) + "%", `Continuous port gate dispatch (~${params.truckRateHr} TEU/hr)`, leg.modeDwell.truck.toFixed(1) + "h", zest.modeDwell.truck.toFixed(1) + "h"],
+    ["Inland Waterway (Barge)", Math.round(params.split.barge * 100) + "%", params.bargeCap > 0 ? `${params.bargeCap} TEU rotation every ${params.bargeFreq}h` : "N/A on gateway", params.bargeCap > 0 ? leg.modeDwell.barge.toFixed(1) + "h" : "—", params.bargeCap > 0 ? zest.modeDwell.barge.toFixed(1) + "h" : "—"],
+    ["Intermodal Rail + End-Haul Drayage", Math.round(params.split.rail * 100) + "%", `${params.railCap} TEU train every ${params.railFreq}h @ ${params.railSpeed} km/h${params.border ? " + Border" : ""}`, leg.modeDwell.rail.toFixed(1) + "h", zest.modeDwell.rail.toFixed(1) + "h"]
+  ];
+  document.getElementById("modeTable").innerHTML = rows.map(r => `<tr>${r.map(c => `<td>${c}</td>`).join("")}</tr>`).join("");
+}
+
+const bar = document.getElementById("presetBar");
+PORTS.forEach((pt, idx) => {
+  const btn = document.createElement("button");
+  btn.className = "preset" + (idx === 4 ? " active" : "");
+  btn.textContent = pt.name;
+  btn.onclick = () => {
+    document.querySelectorAll("button.preset").forEach(b => b.classList.remove("active"));
+    btn.classList.add("active");
+    activePort = pt;
+    document.getElementById("inTeu").value = pt.teu;
+    document.getElementById("inDefect").value = pt.defect;
+    document.getElementById("inRailFreq").value = pt.railFreq;
+    document.getElementById("inRailSpeed").value = pt.railSpeed;
+    document.getElementById("inDist").value = pt.dist;
+    render();
+  };
+  bar.appendChild(btn);
+});
+
+["inTeu", "inDefect", "inRailFreq", "inRailSpeed", "inDist"].forEach(id => {
+  document.getElementById(id).addEventListener("input", render);
+});
+["chkBorder", "chkOutlier"].forEach(id => {
+  document.getElementById(id).addEventListener("change", render);
+});
+
+render();
+</script>
+</body>
+</html>
