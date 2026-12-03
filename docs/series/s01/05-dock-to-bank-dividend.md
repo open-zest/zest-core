@@ -10,6 +10,8 @@ Compressing seaport dwell from 57.4 hours to 4.4 hours ([Part 4](04-corridor-err
 
 ---
 
+![Source Data to Verified Trade Event (VTE) to Bank Instruction](../../assets/images/Gemini_Generated_Image_sajekcsajekcsaje.jpg)
+
 ## Working-Capital & Settlement Impact
 
 | Financial Flow Metric | Legacy Document Queue | VTE-Connected Corridor | Net Dividend |
