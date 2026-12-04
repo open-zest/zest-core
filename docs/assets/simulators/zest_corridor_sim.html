@@ -353,10 +353,10 @@ function railHours(km, railDwellHrs, railSpeedKmh) {
 }
 
 function findBreakevenKm(railDwellHrs, railSpeedKmh) {
-  for (let km = 150; km <= 1000; km += 10) {
+  for (let km = 150; km <= 1600; km += 10) {
     if (railHours(km, railDwellHrs, railSpeedKmh) <= otrHours(km)) return km;
   }
-  return ">1,000";
+  return ">1,600";
 }
 
 function render() {
