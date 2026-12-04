@@ -15,6 +15,7 @@
       --zest: #0284c7;
       --otr: #d97706;
       --accent: #0f766e;
+      --cap: #7c3aed;
     }
     * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
     body { margin: 0; padding: 18px; background: var(--bg); color: var(--text); max-width: 1140px; margin-inline: auto; }
@@ -41,12 +42,12 @@
     .toggle-title { font-size: 0.82rem; font-weight: 700; display: block; }
     .toggle-desc { font-size: 0.75rem; color: var(--muted); line-height: 1.35; }
     .note { font-size: 0.77rem; color: var(--muted); background: #fff; border: 1px solid var(--border); padding: 8px; border-radius: 6px; line-height: 1.4; margin-top: 8px; }
-    .kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-bottom: 12px; }
-    @media (max-width: 680px) { .kpis { grid-template-columns: repeat(2, 1fr); } }
+    .kpis { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 12px; }
+    @media (max-width: 720px) { .kpis { grid-template-columns: repeat(2, 1fr); } }
     .kpi { border: 1px solid var(--border); border-radius: 8px; padding: 10px; background: #fff; }
-    .kpi .label { font-size: 0.72rem; color: var(--muted); text-transform: uppercase; font-weight: 600; }
-    .kpi .val { font-size: 1.22rem; font-weight: 700; margin: 2px 0; }
-    .kpi .sub { font-size: 0.76rem; color: var(--accent); font-weight: 600; }
+    .kpi .label { font-size: 0.71rem; color: var(--muted); text-transform: uppercase; font-weight: 600; }
+    .kpi .val { font-size: 1.2rem; font-weight: 700; margin: 2px 0; }
+    .kpi .sub { font-size: 0.75rem; color: var(--accent); font-weight: 600; }
     .chart-box { border: 1px solid var(--border); border-radius: 8px; padding: 11px 12px; background: #fff; margin-bottom: 12px; }
     .chart-title { font-size: 0.83rem; font-weight: 700; margin-bottom: 6px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; }
     .dist-readout { font-size: 0.79rem; background: var(--surface); border: 1px solid var(--border); border-radius: 6px; padding: 7px 10px; margin-top: 8px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; }
@@ -59,7 +60,7 @@
 </head>
 <body>
   <h1>Project ZeST — European Seaport Corridor Flow & Rail-vs-OTR Breakeven Simulator</h1>
-  <div class="subtitle">168-hour discrete-batch model evaluating Legacy Paper SOPs vs. ZeST Digital Express (T-5 Pre-Arrival Sync), Cross-Border Handoffs, and July 9, 2027 eFTI Outlier Risk.</div>
+  <div class="subtitle">168-hour discrete-batch model evaluating Legacy Paper SOPs vs. ZeST Digital Express (T-5 Pre-Arrival Sync), Working Capital Velocity, Virtual Yard Capacity, Cross-Border Handoffs, and July 9, 2027 eFTI Outlier Risk.</div>
 
   <div class="presets" id="presetBar"></div>
 
@@ -71,6 +72,10 @@
         <input type="range" id="inTeu" min="1000" max="6000" step="100" value="2840" />
       </div>
       <div class="control">
+        <label><span>Mean Cargo Value / TEU</span><span id="lblCargoVal">€45,000</span></label>
+        <input type="range" id="inCargoVal" min="20000" max="100000" step="5000" value="45000" />
+      </div>
+      <div class="control">
         <label><span>Manifest Defect / Rework Rate</span><span id="lblDefect">18%</span></label>
         <input type="range" id="inDefect" min="0" max="40" step="1" value="18" />
       </div>
@@ -79,8 +84,8 @@
         <input type="range" id="inRailFreq" min="4" max="24" step="2" value="8" />
       </div>
       <div class="control">
-        <label><span>Corridor Rail Linehaul Speed</span><span id="lblRailSpeed">68 km/h</span></label>
-        <input type="range" id="inRailSpeed" min="40" max="85" step="2" value="68" />
+        <label><span>Corridor Rail Linehaul Speed</span><span id="lblRailSpeed">70 km/h</span></label>
+        <input type="range" id="inRailSpeed" min="40" max="85" step="2" value="70" />
       </div>
       <div class="control">
         <label><span>Target Hinterland Distance</span><span id="lblDist">450 km</span></label>
@@ -125,6 +130,16 @@
           <div class="sub" id="kpiBreakevenShift">—</div>
         </div>
         <div class="kpi">
+          <div class="label">Working Capital Freed</div>
+          <div class="val" style="color:var(--accent)" id="kpiCapital">—</div>
+          <div class="sub" id="kpiTeuDays">—</div>
+        </div>
+        <div class="kpi">
+          <div class="label">Virtual Yard Capacity Gain</div>
+          <div class="val" style="color:var(--cap)" id="kpiYardGain">—</div>
+          <div class="sub" id="kpiYardSlots">—</div>
+        </div>
+        <div class="kpi">
           <div class="label">72h Yard Clearance (ZeST)</div>
           <div class="val" id="kpiClear72">—</div>
           <div class="sub" id="kpiClearLeg">vs Legacy: —</div>
@@ -146,10 +161,11 @@
 
       <div class="chart-box">
         <div class="chart-title">
-          <span>Seaport Terminal Yard Queue Depth Over 168 Hours (TEU)</span>
+          <span>Seaport Terminal Yard Queue Depth Over 168 Hours (TEU) — Shaded = Virtual Yard Capacity Reclaimed</span>
           <span class="legend">
-            <span><i class="dot" style="background:#dc2626"></i>Legacy Paper / Siloed SOP</span>
-            <span><i class="dot" style="background:#0284c7"></i>ZeST T-5 Digital Express</span>
+            <span><i class="dot" style="background:#dc2626"></i>Legacy Paper SOP</span>
+            <span><i class="dot" style="background:#0284c7"></i>ZeST Digital Express</span>
+            <span><i class="dot" style="background:rgba(124,58,237,0.22);border:1px solid #7c3aed"></i>Virtual Capacity Freed</span>
           </span>
         </div>
         <svg id="curveSvg" width="100%" height="150" viewBox="0 0 700 150"></svg>
@@ -263,6 +279,7 @@ function simulate(params, isZest) {
   let discharged = 0;
   let yardQueueHistory = [];
   let cleared72 = 0;
+  let peakYardQueue = 0;
 
   for (let h = 1; h <= 168; h++) {
     const newlyDischarged = h <= quaysideHrs ? (totalTeu / quaysideHrs) : 0;
@@ -299,14 +316,20 @@ function simulate(params, isZest) {
 
     const totalShipped = modes.truck.shipped + modes.barge.shipped + modes.rail.shipped;
     if (h === 72) cleared72 = totalShipped;
-    yardQueueHistory.push(Math.max(0, discharged - totalShipped));
+    const queueNow = Math.max(0, discharged - totalShipped);
+    if (queueNow > peakYardQueue) peakYardQueue = queueNow;
+    yardQueueHistory.push(queueNow);
   }
 
   const borderDwell = params.border ? (isZest ? 1.5 : params.borderPenaltyHr + (defectRate * 0.25)) : 0;
   const railPortDwell = modes.rail.target > 0 ? modes.rail.dwellSum / modes.rail.target : 0;
+  const totalPortTeuHours = modes.truck.dwellSum + modes.barge.dwellSum + modes.rail.dwellSum;
+  const totalCorridorTeuHours = totalPortTeuHours + (modes.rail.target * borderDwell);
 
   return {
     railTotalDwell: railPortDwell + borderDwell,
+    totalCorridorTeuHours,
+    peakYardQueue,
     cleared72Pct: (cleared72 / totalTeu) * 100,
     yardQueueHistory,
     modeDwell: {
@@ -317,7 +340,7 @@ function simulate(params, isZest) {
   };
 }
 
-// Direct OTR Truck (Point-to-Point): seaport gate + ~52 km/h effective road pace + EU driver rest & highway congestion steps
+// Smooth Direct OTR Truck curve (Point-to-Point)
 function otrHours(km) {
   const congestionPenalty = km > 250 ? ((km - 250) / 100) * 1.4 : 0;
   const restBlend = km > 400 ? Math.min(9, ((km - 400) / 250) * 9) : 0;
@@ -340,6 +363,7 @@ function render() {
   const params = {
     ...activePort,
     teu: +document.getElementById("inTeu").value,
+    cargoVal: +document.getElementById("inCargoVal").value,
     defect: +document.getElementById("inDefect").value,
     railFreq: +document.getElementById("inRailFreq").value,
     railSpeed: +document.getElementById("inRailSpeed").value,
@@ -349,6 +373,7 @@ function render() {
   };
 
   document.getElementById("lblTeu").textContent = params.teu.toLocaleString() + " TEU";
+  document.getElementById("lblCargoVal").textContent = "€" + params.cargoVal.toLocaleString();
   document.getElementById("lblDefect").textContent = params.defect + "%";
   document.getElementById("lblRailFreq").textContent = "Every " + params.railFreq + "h";
   document.getElementById("lblRailSpeed").textContent = params.railSpeed + " km/h";
@@ -366,6 +391,14 @@ function render() {
   const legBE = findBreakevenKm(leg.railTotalDwell, params.railSpeed);
   const zestBE = findBreakevenKm(zest.railTotalDwell, params.railSpeed);
 
+  // Executive Impact 1: Working Capital Velocity Released Earlier
+  const teuDaysSaved = Math.max(0, (leg.totalCorridorTeuHours - zest.totalCorridorTeuHours) / 24);
+  const capitalFreedM = (teuDaysSaved * params.cargoVal) / 1e6;
+
+  // Executive Impact 2: Virtual Seaport Yard Capacity Gain (Peak Buffer Reduction via Little's Law)
+  const peakSlotsSaved = Math.max(0, Math.round(leg.peakYardQueue - zest.peakYardQueue));
+  const yardGainPct = leg.peakYardQueue > 0 ? Math.max(0, ((leg.peakYardQueue - zest.peakYardQueue) / leg.peakYardQueue) * 100) : 0;
+
   document.getElementById("kpiLegDwell").textContent = leg.railTotalDwell.toFixed(1) + "h";
   document.getElementById("kpiLegTotal").textContent = `At ${params.dist}km: ${legRailAtDist.toFixed(0)}h E2E`;
   document.getElementById("kpiZestDwell").textContent = zest.railTotalDwell.toFixed(1) + "h";
@@ -374,9 +407,16 @@ function render() {
   document.getElementById("kpiBreakeven").textContent = typeof zestBE === "number" ? `${zestBE} km` : zestBE;
   document.getElementById("kpiBreakevenShift").textContent = `vs Legacy: ${typeof legBE === "number" ? legBE + " km" : legBE}`;
 
+  document.getElementById("kpiCapital").textContent = `€${capitalFreedM.toFixed(1)}M`;
+  document.getElementById("kpiTeuDays").textContent = `${Math.round(teuDaysSaved).toLocaleString()} TEU-days freed`;
+
+  document.getElementById("kpiYardGain").textContent = `+${yardGainPct.toFixed(0)}%`;
+  document.getElementById("kpiYardSlots").textContent = `${peakSlotsSaved.toLocaleString()} peak TEU slots freed`;
+
   document.getElementById("kpiClear72").textContent = zest.cleared72Pct.toFixed(0) + "%";
   document.getElementById("kpiClearLeg").textContent = `vs Legacy: ${leg.cleared72Pct.toFixed(0)}%`;
 
+  // Breakeven SVG
   const distances = [];
   for (let d = 150; d <= 1000; d += 25) distances.push(d);
   const maxHrs = Math.max(
@@ -417,9 +457,17 @@ function render() {
     <span style="font-weight:600;color:#0f766e">${verdict}</span>
   `;
 
+  // Yard Queue Depth SVG with Shaded Virtual Yard Capacity Reclaimed
   const maxQ = Math.max(...leg.yardQueueHistory, 500);
-  const toQPts = (arr) => arr.map((v, i) => `${48 + (i / 167) * 625},${128 - (v / maxQ) * 108}`).join(" ");
+  const qX = (i) => 48 + (i / 167) * 625;
+  const qY = (v) => 128 - (v / maxQ) * 108;
+  const legCoords = leg.yardQueueHistory.map((v, i) => `${qX(i)},${qY(v)}`);
+  const zestCoordsRev = zest.yardQueueHistory.map((v, i) => `${qX(i)},${qY(v)}`).reverse();
+  const polyPts = [...legCoords, ...zestCoordsRev].join(" ");
+  const toQPts = (arr) => arr.map((v, i) => `${qX(i)},${qY(v)}`).join(" ");
+
   document.getElementById("curveSvg").innerHTML = `
+    <polygon fill="rgba(124, 58, 237, 0.14)" points="${polyPts}" />
     <line x1="48" y1="128" x2="675" y2="128" stroke="#cbd5e1" />
     <line x1="48" y1="20" x2="48" y2="128" stroke="#cbd5e1" />
     <polyline fill="none" stroke="#dc2626" stroke-width="2.3" points="${toQPts(leg.yardQueueHistory)}" />
@@ -457,7 +505,7 @@ PORTS.forEach((pt, idx) => {
   bar.appendChild(btn);
 });
 
-["inTeu", "inDefect", "inRailFreq", "inRailSpeed", "inDist"].forEach(id => {
+["inTeu", "inCargoVal", "inDefect", "inRailFreq", "inRailSpeed", "inDist"].forEach(id => {
   document.getElementById(id).addEventListener("input", render);
 });
 ["chkBorder", "chkOutlier"].forEach(id => {
