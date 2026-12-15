@@ -31,31 +31,16 @@ draft_docs: |
   drafts/
 
 nav:
-  - Home: index.md
-  - Corridor Simulator: simulator.md
-  - Architecture:
-      - architecture/index.md
-      - Data-Precedes-Physical Spec: architecture/data-precedes-physical.md
-  - Maps:
-      - maps/index.md
-      - Sim Breakeven & 3SI Parity: maps/breakeven-3si-parity.md
-      - Interactive TEN-T Network: maps/tent-network.md
-      - European & UK Corridor Reference: maps/corridor-reference-map.md
-  - Methodology:
-      - methodology/index.md
-      - Discrete-Event Simulation (SimPy): methodology/discrete-event-simulation.md
-  - Policy:
-      - policy/index.md
-      - EU eFTI FTI004 Submission: policy/eu-efti-fti004.md
-  - Series:
-      - Overview: series/index.md
-      - "Part 1: The Data Timing Problem": series/s01/01-data-timing-problem.md
-      - "Part 2: The Suez-to-Gibraltar Arc": series/s01/02-suez-gibraltar-arc.md
-      - "Part 3: Corridor Value Stream Map": series/s01/03-corridor-value-stream-map.md
-      - "Part 4: Concrete vs. Process": series/s01/04-corridor-error-proofing.md
-      - "Part 5: Why Container IoT Alone Doesn't Unlock Working Capital": series/s01/05-dock-to-bank-dividend.md
-      - "Part 6: The CEE & Three Seas Parity": series/s01/06-cee-3si-corridor-parity.md
-      - "Part 7: Turning Corridors into Assembly Lines": series/s01/07-corridors-as-assembly-lines.md
-      - "Series 2: Discrete Batch Process Management (In Development)": series/index.md
-extra_css:
-  - assets/stylesheets/extra.css
+  - Control Manual: index.md
+  - Blueprint & Roadmap:
+      - Zero-CapEx Blueprint: architecture/zero-capex-blueprint.md
+      - Data-Before-Physical Spec: architecture/data-precedes-physical.md
+      - Architecture Overview: architecture/index.md
+  - 1. Regulation (eFTI & TSI): policy/index.md
+  - 2. Working Capital & VTE: exhibits/zest_vte_financial_wip.html
+  - 3. Operations & Series:
+      - Series 1 & Series 2: series/index.md
+      - Discrete-Event Methodology: methodology/index.md
+  - 4. EU Network & Simulator:
+      - 168-Hour Corridor Simulator: simulator.md
+      - TEN-T Maps & 3SI Parity: maps/index.md

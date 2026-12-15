@@ -101,3 +101,12 @@ Because no single executive controls every legal entity along an intermodal corr
 * **[Methodology (SimPy DES)](methodology/index.md):** Stochastic arrival variance, queue modeling, and multi-organization process control stack.
 * **[Policy & EU eFTI (`FTI004`)](policy/index.md):** Technical regulatory submissions on intermodal identifiers and smart enforcement.
 * **[Series 1: Europe's Intermodal Reset](series/index.md):** Completed 7-part analysis covering data timing, Suez routing shifts, value stream mapping, error-proofing, working capital, CEE/Three Seas parity, and corridors as assembly lines. *(Series 2: Discrete Batch Process Management — placeholder in development.)*
+
+---
+
+## Guided Path Through the System View
+
+* **Path A — Regulation as Enabler (`9 July 2027` eFTI & `2026/253` TSI):** Start in [Policy & EU eFTI](policy/index.md) and [Section 2: Three Decoupled Planes](#2-system-boundary-three-decoupled-planes) to separate statutory B2A inspection from operational orchestration.
+* **Path B — Working Capital Velocity (`VTE` & `<10s` Settlement):** Open the [VTE Financial WIP Map](exhibits/zest_vte_financial_wip.html) and [Step 3 of the Execution Sequence](#6-practitioner-execution-sequence-precursor-action-item-payoff) to see how verified physical events cut capital dwell and accelerate cash release.
+* **Path C — Systems & Batch Operations (`Data-Before-Physical`, `uhOh` Isolation & `Mux`):** Read the [Zero-CapEx Blueprint](architecture/zero-capex-blueprint.md), [Data-Before-Physical Spec](architecture/data-precedes-physical.md), and [Series 1 & Series 2](series/index.md) for gate rules, exception isolation, and discrete batch flow.
+* **Path D — Whole-EU Network & Rationalized CapEx:** Run the [168-Hour Corridor Simulator](simulator.md) and inspect [TEN-T Maps & 3SI Parity](maps/index.md) to test dwell compression, rail-vs.-road breakeven shifts, and downstream CapEx trade-offs across the EU network.
