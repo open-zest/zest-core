@@ -36,11 +36,18 @@ nav:
       - Zero-CapEx Blueprint: architecture/zero-capex-blueprint.md
       - Data-Before-Physical Spec: architecture/data-precedes-physical.md
       - Architecture Overview: architecture/index.md
-  - 1. Regulation (eFTI & TSI): policy/index.md
-  - 2. Working Capital & VTE: exhibits/zest_vte_financial_wip.html
+  - 1. Regulation (eFTI & TSI):
+      - Overview: regulation/index.md
+      - Policy & EU eFTI: policy/index.md
+  - 2. Working Capital & VTE:
+      - Overview: working-capital/index.md
+      - VTE Financial WIP Map: exhibits/zest_vte_financial_wip.html
   - 3. Operations & Series:
+      - Overview & Series: operations/index.md
       - Series 1 & Series 2: series/index.md
+      - Data-Before-Physical Spec: architecture/data-precedes-physical.md
       - Discrete-Event Methodology: methodology/index.md
   - 4. EU Network & Simulator:
+      - Overview: network/index.md
       - 168-Hour Corridor Simulator: simulator.md
       - TEN-T Maps & 3SI Parity: maps/index.md
