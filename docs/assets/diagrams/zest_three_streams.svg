@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 460" width="1120" height="460" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, sans-serif">
+  <rect width="1120" height="460" fill="#ffffff"/>
+  <rect x="16" y="16" width="1088" height="428" rx="6" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+
+  <!-- Header -->
+  <text x="36" y="46" font-size="18" font-weight="700" fill="#0f172a">Diagram 2: Three Synchronized Streams Locking at Corridor Handoffs</text>
+  <text x="36" y="66" font-size="12" fill="#475569">Operational flow, regulatory verification, and financial settlement lock onto shared handoff milestones (M1-M7)</text>
+
+  <!-- Column Headers -->
+  <rect x="36" y="86" width="320" height="32" rx="4" fill="#f1f5f9" stroke="#94a3b8"/>
+  <text x="196" y="107" font-size="12" font-weight="700" fill="#0f172a" text-anchor="middle">1. OPERATIONAL / LOGISTICS STREAM</text>
+
+  <rect x="396" y="86" width="320" height="32" rx="4" fill="#eff6ff" stroke="#60a5fa"/>
+  <text x="556" y="107" font-size="12" font-weight="700" fill="#1e3a8a" text-anchor="middle">2. REGULATORY &amp; BORDER STREAM</text>
+
+  <rect x="756" y="86" width="324" height="32" rx="4" fill="#ecfdf5" stroke="#34d399"/>
+  <text x="918" y="107" font-size="12" font-weight="700" fill="#065f46" text-anchor="middle">3. MONEY &amp; SETTLEMENT STREAM</text>
+
+  <!-- Handoff Stage A: Pre-Arrival & Gate -->
+  <rect x="36" y="134" width="320" height="76" rx="4" fill="#ffffff" stroke="#334155" stroke-width="1.5"/>
+  <text x="50" y="155" font-size="12" font-weight="700" fill="#0f172a">Port, Border &amp; Rail Handoffs</text>
+  <text x="50" y="174" font-size="11" fill="#475569">Load-balance corridors · Suez wave buffer</text>
+  <text x="50" y="192" font-size="11" fill="#475569">Batching &amp; Mux (Series 2) · CEE parity</text>
+
+  <rect x="396" y="134" width="320" height="76" rx="4" fill="#ffffff" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="410" y="155" font-size="12" font-weight="700" fill="#1e3a8a">eFTI B2A &amp; Customs / TSI Gates</text>
+  <text x="410" y="174" font-size="11" fill="#1e40af">eFTI (9 Jul 2027) · ICS2 / NCTS T1</text>
+  <text x="410" y="192" font-size="11" fill="#1e40af">Telematics TSI (Reg. 2026/253) · eCN</text>
+
+  <rect x="756" y="134" width="324" height="76" rx="4" fill="#ffffff" stroke="#059669" stroke-width="1.5"/>
+  <text x="770" y="155" font-size="12" font-weight="700" fill="#065f46">Consignment Title &amp; Risk State</text>
+  <text x="770" y="174" font-size="11" fill="#047857">eBL / MLETR · e-CIM / eCMR continuity</text>
+  <text x="770" y="192" font-size="11" fill="#047857">Dwell &amp; demurrage exposure tracked</text>
+
+  <!-- Lock Bar 1 -->
+  <line x1="356" y1="172" x2="396" y2="172" stroke="#475569" stroke-width="2"/>
+  <line x1="716" y1="172" x2="756" y2="172" stroke="#475569" stroke-width="2"/>
+  <rect x="36" y="222" width="1044" height="26" rx="3" fill="#f8fafc" stroke="#94a3b8" stroke-dasharray="4,2"/>
+  <text x="558" y="239" font-size="11" font-weight="700" fill="#334155" text-anchor="middle">SYNCHRONIZED GATE LOCK: DATA VERIFIED BEFORE PHYSICAL ENTRY / BORDER / CONSIST COMMIT</text>
+
+  <!-- Handoff Stage B: Delivery & Settlement -->
+  <rect x="36" y="262" width="320" height="84" rx="4" fill="#ffffff" stroke="#334155" stroke-width="1.5"/>
+  <text x="50" y="283" font-size="12" font-weight="700" fill="#0f172a">Final Mile &amp; Asset Release</text>
+  <text x="50" y="302" font-size="11" fill="#475569">Consignee gate-in · Equipment unbind</text>
+  <text x="50" y="321" font-size="11" fill="#475569">PDCA exception feedback to origin</text>
+
+  <rect x="396" y="262" width="320" height="84" rx="4" fill="#ffffff" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="410" y="283" font-size="12" font-weight="700" fill="#1e3a8a">Inspection &amp; Proof Continuity</text>
+  <text x="410" y="302" font-size="11" fill="#1e40af">Authority inspection readiness maintained</text>
+  <text x="410" y="321" font-size="11" fill="#1e40af">Uncontested custody / delivery milestone</text>
+
+  <rect x="756" y="262" width="324" height="84" rx="4" fill="#ffffff" stroke="#059669" stroke-width="1.5"/>
+  <text x="770" y="283" font-size="12" font-weight="700" fill="#065f46">ePOD / VTE -&gt; Cash Settlement</text>
+  <text x="770" y="302" font-size="11" fill="#047857">Verified Trade Event (VTE) / ePOD</text>
+  <text x="770" y="321" font-size="11" fill="#047857">Peppol e-Invoice + ISO 20022 / SCF</text>
+
+  <line x1="356" y1="304" x2="396" y2="304" stroke="#475569" stroke-width="2"/>
+  <line x1="716" y1="304" x2="756" y2="304" stroke="#475569" stroke-width="2"/>
+
+  <!-- Outcome Banner -->
+  <rect x="36" y="364" width="1044" height="44" rx="4" fill="#f1f5f9" stroke="#cbd5e1"/>
+  <text x="558" y="383" font-size="12" font-weight="700" fill="#0f172a" text-anchor="middle">Payoff: Lower Dwell &amp; Border Friction · Higher Container &amp; Working-Capital Velocity · Evidence-Backed CapEx</text>
+  <text x="558" y="400" font-size="11" fill="#475569" text-anchor="middle">Corridor-by-corridor execution across TEN-T &amp; CEE/Three Seas without waiting on mega-project civil construction</text>
+
+  <text x="36" y="428" font-size="11" fill="#475569">Project ZeST Reference Control Manual · open-zest.web.app</text>
+</svg>

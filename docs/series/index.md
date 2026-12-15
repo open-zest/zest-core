@@ -15,3 +15,8 @@ A seven-part series examining how pre-arrival data synchronization (`eFTI`, EU 2
 - **[Part 6: The CEE & Three Seas Parity — Why Handicap Your Corridor with Paper?](s01/06-cee-3si-corridor-parity.md)** — Eliminating border friction via T-5 eFTI pre-clearance, legacy rail rehabilitation, and dual-use commerce, ecology, and defense returns.
 
 * **Part 7 (Finale): [Turning Corridors into Assembly Lines](s01/07-corridors-as-assembly-lines.md)** — Closing out Series 1 with Automotive Systems Engineering: treating discrete batch freight and its interleaved subprocesses like a specification-driven assembly line, and previewing the Q1 2027 Engineering, Financial, and IT Blueprint walkthroughs across selected TEN-T corridors.
+
+## Series 2: Discrete Batch Process Management
+
+
+Placeholder for **Series 2: Discrete Batch Process Management**—covering batch sizing, multiplexing (`Mux`), and flow/resilience across port, rail, and road handoffs as topics are defined.

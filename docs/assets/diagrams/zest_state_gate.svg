@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 460" width="1120" height="460" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, sans-serif">
+  <rect width="1120" height="460" fill="#ffffff"/>
+  <rect x="16" y="16" width="1088" height="428" rx="6" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+
+  <!-- Header -->
+  <text x="36" y="46" font-size="18" font-weight="700" fill="#0f172a">Diagram 1: Data-Before-Physical State Gate &amp; Exception Isolation</text>
+  <text x="36" y="66" font-size="12" fill="#475569">Upstream data validation gates physical release; exception units isolate to Hold/Rework without stalling clean consist or yard flow</text>
+
+  <!-- Track 1: Data Stream -->
+  <text x="36" y="102" font-size="11" font-weight="700" fill="#1e3a8a" letter-spacing="0.6">DATA / REGULATORY STREAM (T-5 PRE-ARRIVAL)</text>
+  <rect x="36" y="112" width="210" height="58" rx="4" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="141" y="135" font-size="12" font-weight="700" fill="#1e3a8a" text-anchor="middle">1. Pre-Arrival Payload</text>
+  <text x="141" y="153" font-size="11" fill="#1e40af" text-anchor="middle">ISO 6346 / ILU · eFTI B2A · NCTS/ICS2</text>
+
+  <line x1="246" y1="141" x2="292" y2="141" stroke="#2563eb" stroke-width="2"/>
+  <polygon points="292,136 302,141 292,146" fill="#2563eb"/>
+
+  <rect x="302" y="112" width="220" height="58" rx="4" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="412" y="135" font-size="12" font-weight="700" fill="#1e3a8a" text-anchor="middle">2. Gate Guardrail Check</text>
+  <text x="412" y="153" font-size="11" fill="#1e40af" text-anchor="middle">Pre-Cond · Event · SLA Timeout · Fallback</text>
+
+  <line x1="522" y1="141" x2="568" y2="141" stroke="#2563eb" stroke-width="2"/>
+  <polygon points="568,136 578,141 568,146" fill="#2563eb"/>
+
+  <rect x="578" y="112" width="215" height="58" rx="4" fill="#ecfdf5" stroke="#059669" stroke-width="1.5"/>
+  <text x="685" y="135" font-size="12" font-weight="700" fill="#065f46" text-anchor="middle">3. Clearance Token Issued</text>
+  <text x="685" y="153" font-size="11" fill="#047857" text-anchor="middle">Green Gate / Digital Express Ready</text>
+
+  <!-- Gate Connector Down to Physical -->
+  <line x1="685" y1="170" x2="685" y2="215" stroke="#059669" stroke-width="2" stroke-dasharray="5,3"/>
+  <polygon points="680,215 685,225 690,215" fill="#059669"/>
+  <rect x="615" y="184" width="140" height="20" rx="3" fill="#ffffff" stroke="#059669" stroke-width="1"/>
+  <text x="685" y="198" font-size="10" font-weight="700" fill="#065f46" text-anchor="middle">DATA PERMITS MOVE</text>
+
+  <!-- Track 2: Physical Unit Lifecycle -->
+  <text x="36" y="218" font-size="11" font-weight="700" fill="#0f172a" letter-spacing="0.6">PHYSICAL UNIT LIFECYCLE (BOUND -&gt; IN_TRANSIT -&gt; UNBOUND)</text>
+  <rect x="36" y="228" width="210" height="62" rx="4" fill="#f8fafc" stroke="#334155" stroke-width="1.5"/>
+  <text x="141" y="251" font-size="12" font-weight="700" fill="#0f172a" text-anchor="middle">BOUND (Stuff / Seal)</text>
+  <text x="141" y="270" font-size="11" fill="#475569" text-anchor="middle">Unit + Consignment + TTL Start</text>
+
+  <line x1="246" y1="259" x2="292" y2="259" stroke="#334155" stroke-width="2"/>
+  <polygon points="292,254 302,259 292,264" fill="#334155"/>
+
+  <rect x="302" y="228" width="220" height="62" rx="4" fill="#f8fafc" stroke="#334155" stroke-width="1.5"/>
+  <text x="412" y="251" font-size="12" font-weight="700" fill="#0f172a" text-anchor="middle">GATE &amp; CORRIDOR TRANSIT</text>
+  <text x="412" y="270" font-size="11" fill="#475569" text-anchor="middle">IN_TRANSIT · leg_sequence · TTL</text>
+
+  <line x1="522" y1="259" x2="568" y2="259" stroke="#334155" stroke-width="2"/>
+  <polygon points="568,254 578,259 568,264" fill="#334155"/>
+
+  <rect x="578" y="228" width="215" height="62" rx="4" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.5"/>
+  <text x="685" y="251" font-size="12" font-weight="700" fill="#14532d" text-anchor="middle">CLEAN FLOW (AOK / Great)</text>
+  <text x="685" y="270" font-size="11" fill="#166534" text-anchor="middle">Direct Rail/Gate · Zero Queue Hostage</text>
+
+  <line x1="793" y1="259" x2="835" y2="259" stroke="#16a34a" stroke-width="2"/>
+  <polygon points="835,254 845,259 835,264" fill="#16a34a"/>
+
+  <rect x="845" y="228" width="235" height="62" rx="4" fill="#f8fafc" stroke="#334155" stroke-width="1.5"/>
+  <text x="962" y="251" font-size="12" font-weight="700" fill="#0f172a" text-anchor="middle">UNBOUND (ePOD / VTE)</text>
+  <text x="962" y="270" font-size="11" fill="#475569" text-anchor="middle">TTL Expired · Unit Released Clean</text>
+
+  <!-- Exception Isolation Lane -->
+  <line x1="412" y1="290" x2="412" y2="348" stroke="#dc2626" stroke-width="1.8" stroke-dasharray="4,3"/>
+  <line x1="412" y1="348" x2="578" y2="348" stroke="#dc2626" stroke-width="1.8"/>
+  <polygon points="578,343 588,348 578,353" fill="#dc2626"/>
+  <text x="422" y="338" font-size="10" font-weight="700" fill="#b91c1c">Missing data / hold / timeout</text>
+
+  <rect x="588" y="318" width="492" height="60" rx="4" fill="#fef2f2" stroke="#dc2626" stroke-width="1.5"/>
+  <text x="604" y="341" font-size="12" font-weight="700" fill="#991b1b">ISOLATED EXCEPTION LANE (uhOh / Hold-Rework Spur)</text>
+  <text x="604" y="361" font-size="11" fill="#7f1d1d">Diverted off main consist/gate · Resolved via PDCA without blocking 750 m train or yard stack</text>
+
+  <!-- Footer -->
+  <text x="36" y="418" font-size="11" fill="#475569">EU eFTI authority acceptance: 9 July 2027 (Reg. (EU) 2020/1056) · Telematics TSI: Reg. (EU) 2026/253 · Project ZeST (open-zest.web.app)</text>
+</svg>

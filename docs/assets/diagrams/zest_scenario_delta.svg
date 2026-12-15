@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 460" width="1120" height="460" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, sans-serif">
+  <rect width="1120" height="460" fill="#ffffff"/>
+  <rect x="16" y="16" width="1088" height="428" rx="6" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+
+  <!-- Header -->
+  <text x="36" y="46" font-size="18" font-weight="700" fill="#0f172a">Diagram 3: Corridor Performance Delta Across Operating Regimes</text>
+  <text x="36" y="66" font-size="12" fill="#475569">Representative shift from paper/reactive handoffs to data-gated flow and 2027 synchronized corridor operations</text>
+
+  <!-- Legend -->
+  <rect x="650" y="32" width="14" height="14" rx="2" fill="#94a3b8"/>
+  <text x="670" y="44" font-size="11" fill="#334155">Legacy Paper / Reactive</text>
+  <rect x="815" y="32" width="14" height="14" rx="2" fill="#2563eb"/>
+  <text x="835" y="44" font-size="11" fill="#1e3a8a">Zero-CapEx Gate + PDCA</text>
+  <rect x="975" y="32" width="14" height="14" rx="2" fill="#059669"/>
+  <text x="995" y="44" font-size="11" fill="#065f46">2027 Synchronized</text>
+
+  <!-- Metric 1: Port & Border Dwell (hours) -->
+  <text x="36" y="112" font-size="13" font-weight="700" fill="#0f172a">1. Port &amp; Border Handoff Dwell (Hours, Lower = Better)</text>
+  <rect x="36" y="122" width="680" height="16" rx="2" fill="#94a3b8"/>
+  <text x="724" y="134" font-size="11" font-weight="700" fill="#334155">~57.4 h baseline</text>
+
+  <rect x="36" y="142" width="170" height="16" rx="2" fill="#2563eb"/>
+  <text x="214" y="154" font-size="11" font-weight="700" fill="#1e3a8a">~14 h (data gate + exception split)</text>
+
+  <rect x="36" y="162" width="56" height="16" rx="2" fill="#059669"/>
+  <text x="100" y="174" font-size="11" font-weight="700" fill="#065f46">~4.4 h target (-92.3%)</text>
+
+  <!-- Metric 2: Rail-vs-Road Breakeven Distance (km) -->
+  <text x="36" y="214" font-size="13" font-weight="700" fill="#0f172a">2. Rail-vs.-Road Breakeven Distance (km, Lower = Wider Rail Reach)</text>
+  <rect x="36" y="224" width="650" height="16" rx="2" fill="#94a3b8"/>
+  <text x="694" y="236" font-size="11" font-weight="700" fill="#334155">~550 km legacy corridor</text>
+
+  <rect x="36" y="244" width="360" height="16" rx="2" fill="#2563eb"/>
+  <text x="404" y="256" font-size="11" font-weight="700" fill="#1e3a8a">~310 km (faster terminal/border turn)</text>
+
+  <rect x="36" y="264" width="235" height="16" rx="2" fill="#059669"/>
+  <text x="279" y="276" font-size="11" font-weight="700" fill="#065f46">~195 km target corridor parity</text>
+
+  <!-- Metric 3: Working-Capital & Settlement Cycle -->
+  <text x="36" y="316" font-size="13" font-weight="700" fill="#0f172a">3. Handoff-to-Settlement Friction (Days -&gt; Near-Real-Time VTE / ISO 20022)</text>
+  <rect x="36" y="326" width="620" height="16" rx="2" fill="#94a3b8"/>
+  <text x="664" y="338" font-size="11" font-weight="700" fill="#334155">Multi-day paper / dispute lag</text>
+
+  <rect x="36" y="346" width="310" height="16" rx="2" fill="#2563eb"/>
+  <text x="354" y="358" font-size="11" font-weight="700" fill="#1e3a8a">Faster ePOD / milestone matching</text>
+
+  <rect x="36" y="366" width="140" height="16" rx="2" fill="#059669"/>
+  <text x="184" y="378" font-size="11" font-weight="700" fill="#065f46">Automated VTE + ISO 20022 / SEPA Inst</text>
+
+  <!-- Footer -->
+  <text x="36" y="424" font-size="11" fill="#475569">Illustrative corridor control targets from Project ZeST models &amp; simulator; calibrate to empirical lane telemetry via PDCA.</text>
+</svg>
