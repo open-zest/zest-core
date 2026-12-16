@@ -42,11 +42,18 @@ nav:
   - 2. Working Capital & VTE:
       - Overview: working-capital/index.md
       - VTE Financial WIP Map: exhibits/zest_vte_financial_wip.html
+      - Gap & Bottleneck Diagnostic Map: exhibits/zest_vte_diagnostic.html
+      - Digital Standards Cross-Walk Matrix: exhibits/zest_vte_schema_matrix.html
   - 3. Operations & Series:
       - Overview & Series: operations/index.md
       - Series 1 & Series 2: series/index.md
       - Data-Before-Physical Spec: architecture/data-precedes-physical.md
       - Discrete-Event Methodology: methodology/index.md
+      - Value Stream & Process Flows:
+          - 1. 4-Track Corridor VSM (Template): exhibits/zest_corridor_vsm.html
+          - 2. EU Corridor & Delivery Proof Swimlane: exhibits/zest_eu_tent_vte_corridor.html
+          - 3. Financial Flow & Cash Release Swimlane: exhibits/zest_vte_financial_wip.html
+          - 4. 12-Swimlane Process Evolution: exhibits/swimlane-process-evolution.html
   - 4. EU Network & Simulator:
       - Overview: network/index.md
       - 168-Hour Corridor Simulator: simulator.md

@@ -493,8 +493,8 @@
         const schema = {
   "metadata": {
     "title": "Project ZeST \u00d7 DigitalTrade4.EU: \"View 2\" \u2014 Financial WIP, Error-Proofing & VTE Architecture",
-    "subtitle": "Synchronized Companion to View 1 (M1\u2013M7 Spine \u00b7 FCL & Open-Account SCF Ready) | D_i = D_i^P + D_i^V + D_i^F + D_i^S & W_i = \u03b1_i c_i Q_i (D_i / 365)",
-    "draft_badge": "CORRIDOR DIAGNOSTIC — FINANCIAL WIP & VTE",
+    "subtitle": "Synchronized with View 1 (M1\u2013M7) \u2014 Tracking Cash Tied Up, Delivery Proof & Fast Bank Payout in Plain English",
+    "draft_badge": "FINANCIAL FLOW & CASH RELEASE",
     "version": "1.0.0-working-draft",
     "canvas": {
       "lane_height": 74,
@@ -506,7 +506,7 @@
   "lanes": [
     {
       "id": 0,
-      "name": "0. Corridor Sync Bus (View 1)\nPhysical Velocity (D_i^P) & Pins",
+      "name": "0. Corridor Sync (View 1)\nPhysical Moves & Gates",
       "bg": "#eff6ff",
       "label_bg": "#003399",
       "textColor": "#ffcc00",
@@ -514,7 +514,7 @@
     },
     {
       "id": 1,
-      "name": "1. Operational Sign-Off Today\nWho Touches vs. Incentive Gap",
+      "name": "1. Who Signs Today\nAction vs. Cash Incentive",
       "bg": "#fffbeb",
       "label_bg": "#78350f",
       "textColor": "#fef08a",
@@ -522,7 +522,7 @@
     },
     {
       "id": 2,
-      "name": "2. Layer 1: Source Schemas\n(Data Remains at Competent Source)",
+      "name": "2. Source Records\n(Data Stays at Source)",
       "bg": "#ffffff",
       "label_bg": "#e2e8f0",
       "textColor": "#0f172a",
@@ -530,7 +530,7 @@
     },
     {
       "id": 3,
-      "name": "3. Error-Proofing & State Gate\n(Cardinality & Exception Isolation)",
+      "name": "3. Error-Proofing Gate\n(Matching & Hold Isolation)",
       "bg": "#fef2f2",
       "label_bg": "#9f1239",
       "textColor": "#ffffff",
@@ -538,7 +538,7 @@
     },
     {
       "id": 4,
-      "name": "4. Layer 2: VTE Trust Layer (D_i^V)\n(vLEI \u00b7 eIDAS 2 \u00b7 Spread Risk s_i)",
+      "name": "4. Delivery & Proof Check\n(Trusted Sign-Off & Risk)",
       "bg": "#f5f3ff",
       "label_bg": "#4c1d95",
       "textColor": "#fde047",
@@ -546,7 +546,7 @@
     },
     {
       "id": 5,
-      "name": "5. Layer 3: Bank Control Gate (D_i^F)\n(Exposed Black Box \u00b7 KYC / Credit)",
+      "name": "5. Bank Approval Gate\n(Compliance & Credit Check)",
       "bg": "#eef2ff",
       "label_bg": "#1e1b4b",
       "textColor": "#ffffff",
@@ -555,7 +555,7 @@
     },
     {
       "id": 6,
-      "name": "6. Settlement (D_i^S) & WIP Clock\n(W_i Locked \u20ac-Days \u00b7 SEPA Inst)",
+      "name": "6. Payout & Cash Tied Up\n(Tied-Up Cash & Fast Pay)",
       "bg": "#ecfdf5",
       "label_bg": "#064e3b",
       "textColor": "#a7f3d0",
@@ -652,214 +652,212 @@
   "milestones": {
     "M1": {
       "id": "M1",
-      "name": "S1 Sync: Economic Commitment & Working-Capital Clock Start (t_i0)",
-      "state": "WIP_CLOCK_STARTED (t_i0)",
-      "riho_ts": "t_i0 \u2014 Pre-Payment Outlay (\u03b1_i c_i q_i) Enters Encumbered Financial WIP (W_i)",
-      "incentive_gap": "Origin Yard Clerk & Forwarder key booking/VGM; zero visibility or reward from exporter's bank spread.",
-      "poka_yoke": "Pre-bind Single-Buyer FCL PO/Invoice [EN 16931 BT-13] \u2194 Booking \u2194 ISO 6346 Box + Exporter vLEI.",
+      "name": "Order & Booking: Start of Cash Tied Up",
+      "state": "CASH_CLOCK_STARTED",
+      "riho_ts": "Order & Booking \u2014 Cash starts getting tied up when shipment costs begin",
+      "incentive_gap": "Origin yard staff and forwarders enter bookings and weights, but do not feel the exporter's cash cost or financing rate.",
+      "poka_yoke": "Link buyer order/invoice reference, booking, container ID, and company identity upfront for single-buyer full-container shipments.",
       "schemas": [
-        "EN 16931 Commercial Order/Invoice Ref (BT-1 / BT-13) \u2014 Lacks native ISO 6346 slot",
-        "UN/CEFACT MMT-RDM (eFTI Consignment Skeleton) + DCSA Booking 2.0",
-        "GLEIF vLEI Organizational Role Credential (Exporter & Forwarder Mandate)"
+        "Commercial Order / Invoice Reference (EN 16931 \u2014 add container ID link)",
+        "Digital Freight Consignment Record (UN/CEFACT eFTI) & Booking",
+        "Verified Company & Role Identity (vLEI / Business ID)"
       ],
       "stakeholders": {
-        "attestor": "Origin Yard / Forwarder (Signs VGM & Gate-In today without financial stake)",
-        "verifier": "Error-Proof Binding Service (Checks Entity Cross-Walk: VAT/EORI \u2194 vLEI)",
-        "relying": "Exporter Treasury (Carrying K_i = \u03b1_i c_i q_i) & Pre-Shipment Lender"
+        "attestor": "Origin Yard / Freight Forwarder (Records weight and gate-in)",
+        "verifier": "Record-Linking Check (Matches order, container ID, and company ID)",
+        "relying": "Exporter Finance Team & Pre-Shipment Lender"
       },
-      "legal_note": "Friction #2 & #3 Exposed: Most EU SMEs hold VAT + EORI but no LEI, and EN 16931 invoices lack a container field. Binding them at M1 under a Single-Buyer FCL pilot baseline prevents downstream AI/manual reconciliation exceptions (D_i^R).",
-      "payload_sample": "{\n  \"sync_pin\": \"S1_M1_COMMITMENT\",\n  \"timestamp_ti0\": \"2026-10-28T08:00:00Z\",\n  \"entity_map\": {\"eori\": \"NL882190\", \"vat\": \"NL882190B01\", \"vlei\": \"549300EXP01\"},\n  \"cardinality_bind\": {\"po_bt13\": \"PO-4491\", \"box_iso6346\": \"HLBU9284710\"},\n  \"wip_principal_eur\": 72000\n}",
+      "legal_note": "Most smaller shippers use tax/customs IDs rather than a separate bank entity code, and standard e-invoices lack a container field. Linking them at booking prevents messy manual matching later.",
+      "payload_sample": "{\n  \"milestone\": \"M1_ORDER_AND_BOOKING\",\n  \"container_id\": \"HLBU9284710\",\n  \"order_ref\": \"PO-4491\",\n  \"destination_zone\": \"ZONE_F_BUD\",\n  \"cash_clock\": \"STARTED\"\n}",
       "vsm_contrast": {
-        "baseline": "PO, booking, and box ID entered in 3 unlinked systems (SMEs lack LEI; EN 16931 lacks ISO 6346 slot); WIP clock starts blind.",
-        "target": "Error-proof FCL origin binding: Record-Group Fingerprint locks PO/Invoice hash <-> ISO 6346 <-> Exporter vLEI & dry-port zone."
+        "baseline": "Order, booking, and container ID sit in separate systems, leaving cash tied up invisible until late in the trip.",
+        "target": "Order, container ID, company identity, and inland destination are linked from day one."
       }
     },
     "M2": {
       "id": "M2",
-      "name": "S2 Sync: On-Board Title (eBL/eNCD) & Optional Early Financing Gate",
-      "state": "TITLE_CONTROL_VERIFIED (t_i1a)",
-      "riho_ts": "t_i1a \u2014 Maritime Shipment Event & Negotiable Documentary Control (Vedler Sec. 8)",
-      "incentive_gap": "Stevedore tally & carrier stowage planner confirm 'Loaded on Board' for vessel trim/safety, not trade finance.",
-      "poka_yoke": "Separate Legal Title (DCSA eBL 3.0 / Accra eNCD) from Informational Stowage/ICS2 State.",
+      "name": "Ship Loading & Digital Title Check",
+      "state": "ON_BOARD_CONFIRMED",
+      "riho_ts": "Loaded on Ship \u2014 Cargo is aboard and digital title or shipment proof is issued",
+      "incentive_gap": "Terminal and carrier stowage teams focus on ship balance and loading speed, not early payment or trade finance.",
+      "poka_yoke": "Keep legal cargo title (electronic bill of lading) separate from routine stowage and arrival security filings.",
       "schemas": [
-        "DCSA eBL 3.0.4 / UN Accra Convention eNCD (Exclusive Holder & Endorsement Control)",
-        "EU ICS2 Release 3 ENS (`MRN` Safety/Security Filing \u2014 1..K filings per box)",
-        "DCSA Track & Trace v3.0 (`shippedOnBoardDate` + Smart-Container Seal State)"
+        "Electronic Bill of Lading (DCSA eBL 3.0 / Digital Title Record)",
+        "Pre-Arrival Security Filing (EU ICS2)",
+        "Ship Loading & Stowage Plan (Container Telemetry & Weight/Zone Plan)"
       ],
       "stakeholders": {
-        "attestor": "Ocean Carrier & Origin Terminal (Issues eBL / Stowage BAPLIE)",
-        "verifier": "MLETR/Accra Title Registry + VTE Trust Layer (Verifies Exclusive Control)",
-        "relying": "L/C Issuing/Confirming Bank or In-Transit Receivables Financier (FOB/CIF Trigger)"
+        "attestor": "Origin Terminal & Ocean Carrier",
+        "verifier": "Title & Status Check (Confirms who holds title and that cargo is loaded)",
+        "relying": "Lender / Bank (For optional early advance) & Destination Port"
       },
-      "legal_note": "Vedler Section 8 Core Rule: Operational telemetry (IoT/eFTI) proves WHERE the box is; only an eBL/eNCD proves WHO holds legal delivery rights. For FOB/CIF L/Cs, clean M2 VTE can trigger early financing while at sea.",
-      "payload_sample": "{\n  \"sync_pin\": \"S2_M2_ON_BOARD_TITLE\",\n  \"encd_uri\": \"urn:dcsa:ebl:3.0:9941-2026\",\n  \"exclusive_holder_vlei\": \"549300BANK_COLLATERAL\",\n  \"ics2_ens_mrn\": \"26NL0009812345ENS0\",\n  \"legal_vs_info\": \"TITLE_ACTIVE | IOT_SEAL_INTACT\"\n}",
+      "legal_note": "Tracking where a container sits is different from proving who legally owns or can claim the cargo. Keeping those rules separate avoids legal confusion.",
+      "payload_sample": "{\n  \"milestone\": \"M2_LOADED_ON_BOARD\",\n  \"container_id\": \"HLBU9284710\",\n  \"title_status\": \"DIGITAL_RECORD_ACTIVE\",\n  \"seal_check\": \"INTACT\"\n}",
       "vsm_contrast": {
-        "baseline": "Paper/PDF B/L courier & 60\u201370% UCP 600 discrepancy holds freeze early discounting; portal screenshots cannot serve as collateral.",
-        "target": "Signed DCSA eBL 3.0 / Accra eNCD control attestation (+ zone or T-5 stowage) unlocks optional in-transit finance at lower spread."
+        "baseline": "Paper or PDF shipping documents and missing details delay early payment and cause document holds.",
+        "target": "Digital loading and title records are checked while the ship is still at sea."
       }
     },
     "M3": {
       "id": "M3",
-      "name": "S3 Sync: T-5 Pre-Clearance & ~3% Customs Hold Isolation",
-      "state": "REGULATORY_GATE_SEPARATED",
-      "riho_ts": "t_i1b \u2014 Regulatory Release (Customs T1 + eFTI UIL) Separated from Cargo & Financial Release",
-      "incentive_gap": "Customs officers & PCS operators optimize border compliance/throughput; zero link to trade-credit spreads.",
-      "poka_yoke": "Synchronize T-5 Customs T1 + Carrier Secure Chain Pin; isolate ~3% Customs Holds into offline Hold Tail.",
+      "name": "Pre-Arrival Clearance & Separating ~3% Holds",
+      "state": "PRE_CLEARED_FOR_RAIL",
+      "riho_ts": "Pre-Arrival Clearance (T-5) \u2014 Customs and carrier release checked before arrival",
+      "incentive_gap": "Customs and port systems focus on border rules and terminal flow, not invoice or cash timing.",
+      "poka_yoke": "Clear customs, carrier release, and rail slot ahead of arrival, and route the ~3% held containers to a separate hold lane.",
       "schemas": [
-        "EU eFTI Reg. 2020/1056 (`UIL`: GateID + PlatformID + DatasetUUID; Impl. Reg. 2024/1942)",
-        "UCC NCTS Phase 5/6 (`MRN` T1 Bonded Transit) + CBAM / DPP Compliance Refs",
-        "Portbase Secure Chain Token + BIC Terminal Geofence (`IN` / `OUT`)"
+        "EU Digital Freight Record (eFTI) & Customs Transit Clearance",
+        "Carrier Cargo Release & Port Community System Token",
+        "Port Gate In / Out Timestamps"
       ],
       "stakeholders": {
-        "attestor": "EU Customs Authority & Seaport PCS (Portbase)",
-        "verifier": "EU eFTI Gate + VTE Cardinality Resolver (`1 Box \u2194 K MRNs \u2194 1 UIL`)",
-        "relying": "Seaport Terminal (0.28h Direct Rail Cut-Through) & Trade-Finance Risk Engine"
+        "attestor": "Customs Authority & Port System",
+        "verifier": "Pre-Gate Readiness Check (Confirms customs + carrier release + rail slot)",
+        "relying": "Port Terminal (Direct crane-to-rail move) & Payment Workflow"
       },
-      "legal_note": "Friction #1 (Port Release & M:N Cardinality): Direct rail transfer requires BOTH Customs NCTS T1 and the Ocean Carrier's Commercial Release Token (Portbase Secure Chain) cleared at T-5. Automated error-proofing splits ~3% physical customs holds out of the block train and flags VTE status='HELD_CUSTOMS' so multi-box invoices never stall blindly.",
-      "payload_sample": "{\n  \"sync_pin\": \"S3_M3_T5_REGULATORY_AND_PIN\",\n  \"efti_uil\": \"efti://nl.nap.eu/gate/77281-a4\",\n  \"ncts_mrns\": [\"26NLROT000441928T1\"],\n  \"release_gates\": {\n    \"regulatory\": \"CLEARED_T1\",\n    \"commercial_cargo\": \"SECURE_CHAIN_PIN_CLEARED\",\n    \"financial\": \"PENDING_M6_VTE\"\n  }\n}",
+      "legal_note": "Direct rail transfer needs both customs clearance and carrier release before the container lands. Putting the ~3% of held containers into a separate hold lane stops one held box from holding up an entire train or invoice.",
+      "payload_sample": "{\n  \"milestone\": \"M3_PRE_ARRIVAL_CLEARED\",\n  \"container_id\": \"HLBU9284710\",\n  \"customs_release\": \"CLEARED\",\n  \"carrier_release\": \"CLEARED\",\n  \"hold_lane\": \"NONE (FAST PATH)\"\n}",
       "vsm_contrast": {
-        "baseline": "Async post-berth T1 filing & missing carrier commercial pins add 57.39h port dwell; single held boxes stall multi-box invoices.",
-        "target": "T-5 eFTI UIL + NCTS T1 + Carrier Secure Chain Pin pre-verified at sea; ~3% customs holds split cleanly into offline Hold Tail."
+        "baseline": "Waiting until the ship arrives to clear customs and carrier release causes ~57.4h port wait and stalls linked shipments.",
+        "target": "Pre-cleared at T-5 for ~4.4h direct transfer; rare customs holds go to a separate lane without blocking the rest."
       }
     },
     "M4": {
       "id": "M4",
-      "name": "S4 Sync: TEN-T Block Train & Dynamic Wagon-Split Re-Binding",
-      "state": "RAIL_CONSIST_BOUND",
-      "riho_ts": "t_i1c \u2014 Hinterland Custody Handover & Corridor Variance (\u03c3(D_i)) Control",
-      "incentive_gap": "Rail shunter / wagon inspector logs Train Composition (TCM) for safety; RICS code unlinked to bank LEI.",
-      "poka_yoke": "Dynamic Consist Re-Bind: If a bad-order wagon is set out at Hub 1, update Box \u2194 TrainID/UIL immediately.",
+      "name": "Rail Handover & Keeping Train/Box Links Intact",
+      "state": "ON_CORRIDOR_RAIL",
+      "riho_ts": "Rail Handover \u2014 Container moves onto scheduled rail and drops cleanly at Hub 1",
+      "incentive_gap": "Rail operators track train safety and wagon schedules, while exporters care about predictable delivery and cash turnover.",
+      "poka_yoke": "If a railcar is switched or delayed at a hub, immediately update which train or truck carries that container.",
       "schemas": [
-        "ERA TAF-TSI (`UniqueTrainID` + 12-digit EVN `WagonNumber` + 4-digit `RICS` Carrier Code)",
-        "ORFEUS e-CIM / EU eFTI Rail Consignment Dataset",
-        "eIDAS 2.0 Qualified Timestamp (QTS) + BIC Dry Port 1 Geofence (`DEDUI`)"
+        "Rail Train & Wagon Assignment Records",
+        "Digital Rail / Multimodal Consignment Data",
+        "Inland Hub 1 Arrival & Departure Times"
       ],
       "stakeholders": {
-        "attestor": "Seaport Rail Operator & Railway Undertaking 1 (Identified by RICS Code)",
-        "verifier": "Corridor Digital Twin & VTE Graph (Maps `RICS \u2194 vLEI` & `UIC Station \u2194 UN/LOCODE`)",
-        "relying": "Dry Port 1, Container Owner & Lender Monitoring Transit Dispersion \u03c3(D_i)"
+        "attestor": "Rail Operator & Inland Hub 1",
+        "verifier": "Corridor Link Check (Keeps container ID tied to active train/truck)",
+        "relying": "Inland Hub, Shipper & Lender Tracking On-Time Reliability"
       },
-      "legal_note": "Friction #1 & #4 (Rail Re-Marshalling & Location Codes): 1 train = 45 wagons = 90 boxes using UIC station codes. When a wagon is bumped, legacy EDI loses the box-to-invoice link; dynamic error-proofing re-binds the recovery train/EV dray immediately, compressing timing variance \u03c3(D_i) in Vedler Eq. 15.",
-      "payload_sample": "{\n  \"sync_pin\": \"S4_M4_RAIL_HUB1\",\n  \"taf_tsi_train\": \"TRN-RFC1-740M-019\",\n  \"evn_wagon\": \"31804952104-7\",\n  \"ru_identity\": {\"rics\": \"2180\", \"vlei\": \"549300RAILRU01\"},\n  \"error_proof_split_check\": \"CONSIST_INTACT_14.2M_DROP\"\n}",
+      "legal_note": "When a container moves from one train or truck to another, broken ID links cause lost updates and late-delivery disputes. Updating the link automatically keeps delivery timing predictable.",
+      "payload_sample": "{\n  \"milestone\": \"M4_RAIL_HUB1_HANDOVER\",\n  \"container_id\": \"HLBU9284710\",\n  \"hub1_drop\": \"15_MIN_SIDING_DROP\",\n  \"link_status\": \"SYNCED\"\n}",
       "vsm_contrast": {
-        "baseline": "18\u201324h hump-yard shunting scrambles ETAs and breaks box-to-invoice links; high transit variance sigma(D_i) inflates liquidity buffers.",
-        "target": "Green-wave 15m Hub 1 drop + dynamic wagon-split re-binding compresses sigma(D_i) and lowers lender risk spread s_i."
+        "baseline": "Slow rail yard re-sorting delays arrival and breaks container-to-order tracking.",
+        "target": "Scheduled train blocks and automatic re-linking keep arrival timing steady."
       }
     },
     "M5": {
       "id": "M5",
-      "name": "S5 Sync: Zero-Stop Cross-Border NAP Query & Hub 2 Relay",
-      "state": "CROSS_BORDER_CONTINUITY_VERIFIED",
-      "riho_ts": "t_i1d \u2014 Multi-Jurisdiction Regulatory Resolution Without Stopping Physical or Financial Flow",
-      "incentive_gap": "Border infrastructure managers & national inspectors enforce domestic rules; zero stake in GVC cash velocity.",
-      "poka_yoke": "Federated NAP-to-NAP UIL check at track speed eliminates 'warehouse on wheels' border staging holds.",
+      "name": "Non-Stop Border Check & Hub 2 Arrival",
+      "state": "BORDER_CLEARED",
+      "riho_ts": "Border Check \u2014 Cross-border rules checked digitally without stopping the train",
+      "incentive_gap": "Border agencies check cross-border compliance; exporters bear the cost of every hour a train sits waiting.",
+      "poka_yoke": "Verify cross-border digital freight and customs status ahead of the border so trains do not sit as parked warehouses.",
       "schemas": [
-        "EU eFTI Cross-Border Gate Federation (Reg. 2020/1056 Art. 9; Impl. Reg. 2024/1942)",
-        "UCC NCTS Phase 5/6 Destination/Transit Office Digital Attestation",
-        "ERA TAF-TSI Cross-Border RU Handover + BIC Hub 2 Geofence (`ATVIE` / `ROCUR`)"
+        "Cross-Border Digital Freight Check (eFTI)",
+        "Cross-Border Customs Transit Status",
+        "Hub 2 Arrival Timestamp"
       ],
       "stakeholders": {
-        "attestor": "Cross-Border Railway Undertaking & Infrastructure Manager",
-        "verifier": "Federated National eFTI Gates (DE-NAP \u2194 AT/HU/RO-NAP)",
-        "relying": "Dry Port 2, CEE Industrial Consignee & Cross-Border Trade Bank"
+        "attestor": "Rail Operator & Cross-Border Authorities",
+        "verifier": "Cross-Border Status Check",
+        "relying": "Hub 2 Terminal, Buyer & Exporter"
       },
-      "legal_note": "Vedler Table 1 (Corridor Heterogeneity): Multi-jurisdiction CEE corridors suffer the highest interface friction when paper CIM/T1 checks stall trains at borders. Track-speed NAP federation proves cross-border regulatory continuity with zero data replication.",
-      "payload_sample": "{\n  \"sync_pin\": \"S5_M5_BORDER_NAP\",\n  \"nap_federation\": \"DE_GATE -> AT_GATE -> RO_GATE [200_OK]\",\n  \"border_dwell_hours\": 0.0,\n  \"t1_bond_status\": \"ACTIVE_IN_TRANSIT\",\n  \"vte_version\": 4\n}",
+      "legal_note": "Checking digital records before or during cross-border movement avoids stopping trains for hours just to confirm routine paperwork.",
+      "payload_sample": "{\n  \"milestone\": \"M5_BORDER_CHECK_PASSED\",\n  \"container_id\": \"HLBU9284710\",\n  \"border_wait\": \"0_HOURS\",\n  \"hub2_status\": \"ARRIVED\"\n}",
       "vsm_contrast": {
-        "baseline": "Cross-border rail stalls hours/days on border sidings ('warehouses on wheels') under paper CIM/T1 checks, locking working capital.",
-        "target": "Track-speed federated NAP-to-NAP UIL + NCTS verification proves cross-border continuity with zero stop and zero data replication."
+        "baseline": "Border stops and paper checks stall cross-border trains and tie up cash longer.",
+        "target": "Digital cross-border checks clear smoothly with zero border wait."
       }
     },
     "M6": {
       "id": "M6",
-      "name": "S6 Sync: Consignee Dock QES ePOD vs. Claused Dispute Hold",
-      "state": "VTE_CRYSTALLIZED (t_i2 \u2192 t_i3)",
-      "riho_ts": "t_i2 (Source POD Recorded) \u2192 t_i3 (Purpose-Specific VTE Crystallized; D_i^V = D_i^T + D_i^A + D_i^R)",
-      "incentive_gap": "CRITICAL GAP: Buyer's dock clerk signs handheld for warehouse inventory\u2014buyer's AP team actually prefers paying LATER!",
-      "poka_yoke": "Decouple Gate-In Detention Stop-Clock from Configurable VTE Trigger (Intact-Seal ePOD vs. Unstuffing GR); isolate Claused Holds.",
+      "name": "Dock Delivery Sign-Off & Dispute Hold",
+      "state": "DELIVERY_CONFIRMED_OR_HELD",
+      "riho_ts": "Dock Delivery Sign-Off \u2014 Receiver confirms delivery (or flags damage/shortage)",
+      "incentive_gap": "Buyer dock staff sign to receive goods, while payment teams often wait longer; giving instant empty-container return credit helps drivers and receivers sign cleanly.",
+      "poka_yoke": "Stop empty-container return charges at dock arrival, and route any damaged or short delivery to a hold before payout.",
       "schemas": [
-        "UN/CEFACT e-CMR / eFTI ePOD + eIDAS 2.0 QES / EUDI Organizational Wallet (Dock Signer Mandate)",
-        "BIC Customer Gate `IN` Geofence + Smart-Container Door-Open & Empty Detention Stop-Clock",
-        "W3C Verifiable Credential v2.0 / VTE Envelope + `BitstringStatusList` (Active vs. Revoked/Claused)",
-        "Optional Open-Account 3-Way Match: EN 16931 Invoice (`BT-1`) \u2194 PO (`BT-13`) \u2194 Goods Receipt"
+        "Electronic Proof of Delivery (ePOD / eCMR) with Verified Signer",
+        "Customer Gate-In & Empty-Container Return Time",
+        "Delivery Condition Flag (Clean vs. Damaged/Short Hold)"
       ],
       "stakeholders": {
-        "attestor": "Consignee Dock Receiver (QES Wallet) + EV Drayage Driver (Incentive: Instant Empty Detention Stop-Clock!)",
-        "verifier": "Layer 2 VTE Trust Service & Governed AI Check (Vedler Sec. 11: Source-Bound Input g_i^TE \u2192 1.0)",
-        "relying": "Exporter (Receivables/Supply-Chain Finance Release), Carrier (Equipment Turn) & Buyer's Bank"
+        "attestor": "Buyer Dock Receiver & Local Delivery Driver",
+        "verifier": "Delivery Proof Check (Confirms authorized sign-off and no damage hold)",
+        "relying": "Exporter (Payout Trigger), Container Owner (Return Clock) & Bank"
       },
-      "legal_note": "Dock Incentive, Concealed Damage & AI Threshold: Stopping the carrier detention clock at QES Gate-In aligns consignee & carrier incentives immediately. To handle concealed pallet shortages, contracts choose either instant Intact-Seal QES ePOD OR a post-unstuffing / 24h silent-acceptance trigger\u2014keeping Governed AI above Vedler's g_i^TE > 0.23 threshold while Claused PODs halt payout.",
-      "payload_sample": "{\n  \"vte_id\": \"urn:vte:eu:2026:8849201\",\n  \"ti2_recorded\": \"2026-11-18T09:14:02Z\",\n  \"ti3_verified\": \"2026-11-18T09:14:04Z\",\n  \"signer_eudi_role\": \"CONSIGNEE_DOCK_RECEIVER_QES_VALID\",\n  \"geofence_match\": \"BIC_CUST_GATE_IN_CONFIRMED\",\n  \"claused_reservation\": false,\n  \"credential_status\": \"ACTIVE_UNCONTESTED\",\n  \"pacs008_hook_id\": \"VTE26-8849201-CLEAN\" \n}",
+      "legal_note": "If a shipment arrives damaged or short, payment should pause until the issue is resolved. If delivery is clean\u2014or after a short inspection window\u2014the confirmed delivery signal can move straight to the bank check.",
+      "payload_sample": "{\n  \"milestone\": \"M6_DOCK_DELIVERY_CONFIRMED\",\n  \"container_id\": \"HLBU9284710\",\n  \"signer_verified\": true,\n  \"damage_hold\": false,\n  \"empty_return_clock\": \"STOPPED\"\n}",
       "vsm_contrast": {
-        "baseline": "Unlinked PDF PODs trigger 60%+ exceptions\u2014and 'driver squiggle on glass' lacks QES org authority or unstuffing dispute rules.",
-        "target": "QES Gate-In stops detention clock immediately; intact-seal ePOD or post-unstuffing GR mints VTE in ~2s (Claused -> Dispute Hold)."
+        "baseline": "Missing or unclear paper delivery receipts delay invoicing and payment by days or weeks.",
+        "target": "Verified dock sign-off stops container return wait right away and triggers fast payment when clean."
       }
     },
     "M7": {
       "id": "M7",
-      "name": "S7 Sync: Bank Gate (D_i^F), SCF Discounting & <10s SEPA Instant (D_i^S)",
-      "state": "SETTLED_WIP_RECYCLED (t_i4 \u2192 t_i7)",
-      "riho_ts": "t_i4 (Bank Acceptance) \u2192 t_i5 (Instruction) \u2192 t_i6 (<10s Settlement) \u2192 t_i7 (camt.054 Reconciled)",
-      "incentive_gap": "Bank compliance officers are penalized for regulatory breaches, not slow approvals\u2014causing the D_i^F pass-through bottleneck.",
-      "poka_yoke": "35-Char `vteObligationId` Hook in `pacs.008` + Pre-Execution Revocation Check (`BitstringStatusList`) before finality.",
+      "name": "Bank Approval & Fast Payout (<10s)",
+      "state": "PAID_AND_CLOSED",
+      "riho_ts": "Bank Approval & Payout \u2014 Bank checks pass and funds settle in under 10 seconds",
+      "incentive_gap": "Banks must run their own compliance and credit checks before moving money\u2014fast shipping data helps, but the bank still controls the payout gate.",
+      "poka_yoke": "Send only a short, clean confirmation reference to the payment rail while keeping full shipping files in their source systems; block payout automatically if a dispute hold is active.",
       "schemas": [
-        "Bank Internal Policy Gate (D_i^F \u2014 Riho Domain: KYC/KYB, Sanctions, Credit Limit & Reliance Rulebook)",
-        "ISO 20022 `tsmt` (Baseline Match) \u2192 `pain.001.001.11` (Initiation) \u2192 `pacs.008.001.08` (Interbank SEPA Inst)",
-        "ISO 20022 `camt.054` (Automated Treasury Reconciliation) | Optional Regulated EMT / Tokenized Deposit",
-        "EU Instant Payments Reg. (EU) 2024/886 (<10s 24/7/365) & DORA ICT Audit Trail"
+        "Bank Compliance, Credit & Payment Approval Gate",
+        "Instant Payment Instruction (ISO 20022 / SEPA Instant, <10s)",
+        "Payment Confirmation & Accounting Match"
       ],
       "stakeholders": {
-        "attestor": "Layer 2 VTE Trust Layer (Delivers Minimal Verified Signal; Zero Raw Logistics Data Replicated)",
-        "verifier": "Regulated Financing / Buyer Bank (Executes Accountable Institutional Decision at t_i4)",
-        "relying": "Exporter Working-Capital Pool (W_i Freed for Next Production Batch!) & Corporate ERP"
+        "attestor": "Delivery Proof Service (Sends minimal confirmed delivery reference)",
+        "verifier": "Financing / Buyer Bank (Runs compliance, credit & dispute check)",
+        "relying": "Exporter Cash Balance & Accounting System"
       },
-      "legal_note": "Friction #6, Net 30/60 Open Account & Interface Dominance: `pacs.008` caps EndToEndId at 35 chars (`VTE26-8849201-CLEAN`), keeping full schemas at source. Crucially, ~80% of EU B2B trade runs on Net 30/60 terms: clean M6 VTE lets the bank release exporter cash in <10s via Supply-Chain / Receivables Finance at t_i4 while the corporate buyer still pays on Day 30/60.",
-      "payload_sample": "{\n  \"ti4_bank_acceptance\": \"2026-11-18T09:14:06Z [KYC_LIMIT_PASS]\",\n  \"ti5_instruction\": \"pain.001 -> pacs.008.001.08\",\n  \"pacs008_endToEndId\": \"VTE26-8849201-CLEAN\",\n  \"ti6_sepa_inst_finality\": \"2026-11-18T09:14:12Z (6.2s)\",\n  \"ti7_reconciled\": \"camt.054_ERP_AUTO_CLOSED\",\n  \"wip_capital_released_eur\": 72000\n}",
+      "legal_note": "Works for both direct payment and early invoice financing (even when the buyer pays on standard 30- or 60-day terms): once the bank approves, money can move in under 10 seconds without copying raw logistics files into bank databases.",
+      "payload_sample": "{\n  \"milestone\": \"M7_PAYOUT_COMPLETE\",\n  \"payment_ref\": \"VTE26-8849201-CLEAN\",\n  \"bank_check\": \"APPROVED\",\n  \"payout_time\": \"6.2_SECONDS\",\n  \"status\": \"PAID\"\n}",
       "vsm_contrast": {
-        "baseline": "Manual doc review (D_i^F = 5+ days) + Net 30/60 terms trap cash; fast SEPA rails sit idle behind manual bank checks.",
-        "target": "35-char pacs.008 VTE hook + auto bank policy gate releases <10s SEPA cash (DAP) OR instant SCF advance (buyer keeps Net 30/60)."
+        "baseline": "Manual document checks and slow payment steps keep exporter cash tied up for weeks after delivery.",
+        "target": "Once bank checks pass, funds arrive in under 10 seconds\u2014freeing cash for the next shipment."
       }
     },
     "WIP": {
       "id": "WIP",
-      "name": "Vedler \u00d7 ZeST Equation Synthesis: Why Physical + Financial Twins Need Each Other",
-      "state": "LITTLE'S_LAW_IN_EUROS",
-      "riho_ts": "W_i = \u03b1_i c_i Q_i (D_i / 365)  |  Q_i^FC = 365(B_i + L_i) / (\u03b1_i c_i D_i)  |  s_i = s_i^0 + \u03b3\u03c3(D_i) + \u03b7p_i + \u03bc\u03c1_i",
-      "incentive_gap": "Pre-Pilot Imperative: Map attestor incentives, 6 schema join-key gaps, and bank D_i^F pass-through in a synthetic Digital Twin BEFORE wiring live bank pilots.",
-      "poka_yoke": "ZeST Error-Proofing compresses D_i^P, \u03c3(D_i), and input defects (1 - g_i^TE); Riho's VTE Governance compresses D_i^V, D_i^F, p_i, and \u03c1_i.",
+      "name": "How Faster Flow & Faster Payment Free Up Cash",
+      "state": "CASH_TURNOVER_SUMMARY",
+      "riho_ts": "Plain-English Cash Rule \u2014 Less waiting + faster payment = less cash locked in transit",
+      "incentive_gap": "Test the data links and bank approval handoff in a safe pilot setup before connecting live bank money.",
+      "poka_yoke": "Cut physical wait times at ports and borders while confirming delivery cleanly so cash comes back sooner.",
       "schemas": [
-        "1. Cycle-Time Margin (D_i): ZeST cuts D_i^P (-53h port dwell & border holds); VTE cuts D_i^V + D_i^F (days \u2192 seconds)",
-        "2. Throughput Ceiling (Q_i^FC): Faster cash recycling lets credit-constrained SMEs fund more annual shipments on fixed credit (B_i + L_i)",
-        "3. Pricing / Spread Margin (s_i): Lower transit variance \u03c3(D_i) + strong VTE governance lowers risk spread (Sim B: 120 \u2192 60 bps)",
-        "4. Governed AI Threshold (g_i^TE): Error-proof state binding keeps input readiness >0.23 so AI speeds up verification instead of stalling on exceptions"
+        "1. Shorter Cash Cycle: Cutting port/border wait and payment delay frees up cash locked in shipments",
+        "2. More Shipments per Credit Line: Faster cash return lets a company fund more orders with the same credit limit",
+        "3. Lower Financing Cost: More predictable delivery times reduce lender risk and borrowing cost",
+        "4. Cleaner Data = Fewer Exceptions: Catching missing links early prevents false alerts and manual rework"
       ],
       "stakeholders": {
-        "attestor": "ZeST Domain: Single-Buyer FCL Corridor State, Cardinality Binding & Error-Proof Exception Isolation",
-        "verifier": "Shared Layer 2 Interface: Purpose-Limited VTE Envelope (Source Data \u2260 Verified Event \u2260 Payment)",
-        "relying": "Riho / Banking Domain: Institutional Pass-Through (D_i^F), Risk Pricing (s_i) & Regulated Settlement (D_i^S)"
+        "attestor": "Corridor & Terminal Operators (Cut physical wait and keep IDs linked)",
+        "verifier": "Delivery & Proof Layer (Confirms clean delivery without copying raw data)",
+        "relying": "Banks & Exporters (Faster approval, lower cost, quicker cash turnover)"
       },
-      "legal_note": "Pre-Pilot Scope & Layer 2 Governance: (1) Even when buyers keep Net 30/60 terms, M6 VTE unlocks instant low-spread SCF/Receivables Finance for the exporter at t_i4. (2) Scoping Pilot Phase 1 to Single-Buyer FCL avoids LCL/HBL forwarder splits while evaluating whether Layer 2 resides in an eIDAS 2.0 QTSP, PCS/eFTI B2B extension, or bank utility.",
-      "payload_sample": "// Illustrative Exporter WIP Impact (Vedler Appendix B: Q_i=10k, c_i=\u20ac120, \u03b1_i=0.60)\n// Baseline Friction (30d Cycle, 120 bps):     W_i = \u20ac59,178 locked | Q_i^FC = 10,000 units/yr\n// Interface Trap (IoT Only, Manual Bank Df):  W_i = \u20ac49,315 locked | Q_i^FC = 12,000 units/yr\n// Target ZeST + VTE (10d Cycle, 60 bps SCF):  W_i = \u20ac19,726 (-66.7%) | Q_i^FC = 30,000 units/yr (3x)",
+      "legal_note": "Start with single-buyer full containers on a clear route before adding complex multi-buyer split loads, and keep raw shipping data with its original owners.",
+      "payload_sample": "{\n  \"example_shipment\": \"Single-buyer full container pilot\",\n  \"port_wait_cut\": \"~57.4h -> ~4.4h\",\n  \"payout_after_approval\": \"<10 seconds\",\n  \"result\": \"Less cash tied up and faster cash turnover\"\n}",
       "vsm_contrast": {
-        "baseline": "30d Financed Cycle (120 bps): High D_i^P + manual D_i^F traps EUR 59,178 exporter WIP (IoT alone still leaves EUR 49.3k locked).",
-        "target": "10d Exporter Cycle (60 bps): Synchronized Physical + Financial Twins cut exporter WIP to EUR 19,726 (-66.7%) & triple capacity (3x)."
+        "baseline": "Long port/border waits and slow invoice approval keep cash locked up for weeks.",
+        "target": "Shorter waits and fast payout after delivery sign-off free cash up much sooner."
       }
     }
   },
   "phases": [
     {
       "id": "phase_4",
-      "tab_label": "Target Architecture: Full ZeST Error-Proofing + Instant Dock-to-Bank VTE (10d Exporter WIP)",
-      "wip_badge": "\u20ac19,726",
-      "wip_sub": "Avg WIP (-66.7% \u00b7 60 bps)",
-      "dwell_kpi": "4.43h Port Dwell | Single-Buyer FCL Scope | QES Dock ePOD \u2192 <10s SEPA / SCF Advance | 3x Capacity",
+      "tab_label": "Target View: Faster Physical Flow + Fast Payout After Delivery",
+      "wip_badge": "Faster Cash",
+      "wip_sub": "Less Wait \u00b7 <10s Pay",
+      "dwell_kpi": "~4.4h Port Wait | Single-Buyer Full Container | Dock Sign-Off -> <10s Payout",
       "boxes": [
         {
           "id": "s1",
           "lane": 0,
           "x": 185,
           "w": 114,
-          "text": "S1: Zone-Stow Bind",
+          "text": "S1: Link Order/Box",
           "style": "sync_box"
         },
         {
@@ -867,7 +865,7 @@
           "lane": 0,
           "x": 335,
           "w": 122,
-          "text": "S2: 4th-Tensor eNCD",
+          "text": "S2: Ship & Title",
           "style": "sync_box"
         },
         {
@@ -875,7 +873,7 @@
           "lane": 0,
           "x": 495,
           "w": 132,
-          "text": "S3: 0.28h STS-Rail",
+          "text": "S3: Pre-Clear Port",
           "style": "wip_free"
         },
         {
@@ -883,7 +881,7 @@
           "lane": 0,
           "x": 680,
           "w": 126,
-          "text": "S4: Green-Wave 15m",
+          "text": "S4: Rail & Hub 1",
           "style": "wip_free"
         },
         {
@@ -891,7 +889,7 @@
           "lane": 0,
           "x": 865,
           "w": 130,
-          "text": "S5: 0h NAP Relay",
+          "text": "S5: Border Check",
           "style": "wip_free"
         },
         {
@@ -899,7 +897,7 @@
           "lane": 0,
           "x": 1050,
           "w": 140,
-          "text": "S6: Instant QES POD",
+          "text": "S6: Dock Sign-Off",
           "style": "wip_free"
         },
         {
@@ -907,7 +905,7 @@
           "lane": 0,
           "x": 1260,
           "w": 145,
-          "text": "S7: <10s SEPA / SCF",
+          "text": "S7: <10s Payout",
           "style": "wip_free"
         },
         {
@@ -915,7 +913,7 @@
           "lane": 1,
           "x": 185,
           "w": 114,
-          "text": "Auto ERP + vLEI",
+          "text": "Linked Booking",
           "style": "py_ok"
         },
         {
@@ -923,7 +921,7 @@
           "lane": 1,
           "x": 495,
           "w": 132,
-          "text": "Zero-Touch PCS Gate",
+          "text": "Early Release",
           "style": "py_ok"
         },
         {
@@ -931,7 +929,7 @@
           "lane": 1,
           "x": 1050,
           "w": 140,
-          "text": "Wallet Tap = StopClock",
+          "text": "Return Clock Stops",
           "style": "py_ok"
         },
         {
@@ -939,7 +937,7 @@
           "lane": 2,
           "x": 185,
           "w": 114,
-          "text": "EN 16931 + MMT",
+          "text": "Order + Freight ID",
           "style": "src_box"
         },
         {
@@ -947,7 +945,7 @@
           "lane": 2,
           "x": 335,
           "w": 122,
-          "text": "Accra eNCD + ICS2",
+          "text": "Digital B/L + Sea",
           "style": "src_box"
         },
         {
@@ -955,7 +953,7 @@
           "lane": 2,
           "x": 495,
           "w": 132,
-          "text": "eFTI UIL + T1 + DPP",
+          "text": "Customs + Pin",
           "style": "src_box"
         },
         {
@@ -963,7 +961,7 @@
           "lane": 2,
           "x": 680,
           "w": 126,
-          "text": "TAF-TSI + QTS",
+          "text": "Train & Hub Link",
           "style": "src_box"
         },
         {
@@ -971,7 +969,7 @@
           "lane": 2,
           "x": 865,
           "w": 130,
-          "text": "DE->CEE NAP Proof",
+          "text": "Border Check",
           "style": "src_box"
         },
         {
@@ -979,7 +977,7 @@
           "lane": 2,
           "x": 1050,
           "w": 140,
-          "text": "QES eCMR + BIC IN",
+          "text": "Dock Sign-Off",
           "style": "src_box"
         },
         {
@@ -987,7 +985,7 @@
           "lane": 3,
           "x": 185,
           "w": 114,
-          "text": "100% Entity/Box Bind",
+          "text": "IDs Matched",
           "style": "py_ok"
         },
         {
@@ -995,7 +993,7 @@
           "lane": 3,
           "x": 495,
           "w": 132,
-          "text": "3% Hold Auto-Split",
+          "text": "~3% Holds Split",
           "style": "py_ok"
         },
         {
@@ -1003,7 +1001,7 @@
           "lane": 3,
           "x": 680,
           "w": 126,
-          "text": "Live Consist Twin",
+          "text": "Live Move Link",
           "style": "py_ok"
         },
         {
@@ -1011,7 +1009,7 @@
           "lane": 3,
           "x": 1050,
           "w": 114,
-          "text": "Zero-Defect Gate",
+          "text": "Clean Delivery",
           "style": "py_ok"
         },
         {
@@ -1019,7 +1017,7 @@
           "lane": 3,
           "x": 1174,
           "w": 102,
-          "text": "Claused Hold",
+          "text": "Damage Hold",
           "style": "py_err"
         },
         {
@@ -1027,7 +1025,7 @@
           "lane": 4,
           "x": 185,
           "w": 114,
-          "text": "VTE-1: Origin Hash",
+          "text": "Start Check",
           "style": "vte_box"
         },
         {
@@ -1035,7 +1033,7 @@
           "lane": 4,
           "x": 335,
           "w": 122,
-          "text": "VTE-2: eNCD Control",
+          "text": "Title Check",
           "style": "vte_box"
         },
         {
@@ -1043,7 +1041,7 @@
           "lane": 4,
           "x": 495,
           "w": 132,
-          "text": "VTE-3: Reg. Cleared",
+          "text": "Clearance Proof",
           "style": "vte_box"
         },
         {
@@ -1051,7 +1049,7 @@
           "lane": 4,
           "x": 865,
           "w": 130,
-          "text": "VTE-5: Border Proof",
+          "text": "Border Proof",
           "style": "vte_box"
         },
         {
@@ -1059,7 +1057,7 @@
           "lane": 4,
           "x": 1050,
           "w": 140,
-          "text": "VTE-6: Crystallized",
+          "text": "Delivery Proof",
           "style": "vte_box"
         },
         {
@@ -1067,7 +1065,7 @@
           "lane": 5,
           "x": 335,
           "w": 122,
-          "text": "Sea Collateral / L/C",
+          "text": "Early Advance",
           "style": "early_fin"
         },
         {
@@ -1075,7 +1073,7 @@
           "lane": 5,
           "x": 1250,
           "w": 122,
-          "text": "Policy Pass (Df <5s)",
+          "text": "Bank Approval",
           "style": "bank_black"
         },
         {
@@ -1083,7 +1081,7 @@
           "lane": 6,
           "x": 185,
           "w": 850,
-          "text": "EXPORTER WIP COMPRESSED TO PHYSICAL TRANSIT (~10d | 60 bps | Direct Pay or SCF on Net 30/60)",
+          "text": "LESS CASH TIED UP IN WAIT & PAYMENT \u2014 FASTER PAYOUT ONCE DELIVERY IS CONFIRMED",
           "style": "wip_free"
         },
         {
@@ -1091,7 +1089,7 @@
           "lane": 6,
           "x": 1380,
           "w": 92,
-          "text": "<10s Cash/SCF",
+          "text": "<10s Payout",
           "style": "wip_free"
         }
       ],
@@ -1278,15 +1276,15 @@
           "x": 1245,
           "y": 145,
           "w": 222,
-          "h": 142,
+          "h": 138,
           "clickable_ms": "WIP",
-          "title": "Double Dividend Unlocked \u2197",
+          "title": "Cash & Time Benefit \u2197",
           "lines": [
-            "\u2022 Physical D_i^P: -53h port dwell",
-            "\u2022 Financial D_i^V + D_i^F: <15s",
-            "\u2022 Exporter WIP: \u20ac59.2k -> \u20ac19.7k",
-            "\u2022 Works w/ Buyer Net 30/60 via SCF",
-            "\u2022 Spread s_i: 120 -> 60 bps (3x Cap)"
+            "\u2022 Cuts ~53h port wait",
+            "\u2022 Confirms clean dock delivery",
+            "\u2022 Bank checks -> <10s payout",
+            "\u2022 Works with standard terms",
+            "\u2022 Click for summary"
           ]
         }
       ]
@@ -1471,7 +1469,7 @@
             svg += `
             <g style="cursor:pointer" onclick="openMilestonePopup('WIP')" filter="url(#shadow)">
                 <rect x="1304" y="76" width="164" height="64" rx="6" fill="#1e1b4b" stroke="#ffcc00" stroke-width="1.8"/>
-                <text x="1386" y="93" text-anchor="middle" fill="#e0e7ff" font-size="9.0" font-weight="600">Locked Financial WIP (W_i)</text>
+                <text x="1386" y="93" text-anchor="middle" fill="#e0e7ff" font-size="9.0" font-weight="600">Cash Tied Up</text>
                 <text x="1386" y="115" text-anchor="middle" fill="#ffcc00" font-size="16.5" font-weight="800">${phase.wip_badge}</text>
                 <text x="1386" y="130" text-anchor="middle" fill="#a7f3d0" font-size="8.4">${phase.wip_sub}</text>
             </g>`;
@@ -1496,8 +1494,8 @@
         function buildInspectorHTML(m, includeDrawerNav) {
             const schemasHtml = m.schemas.map(s => `<li>${s}</li>`).join("");
             const pdcaHtml = `
-                <div class="vsm-row baseline"><strong>Baseline Friction (Today — 30d WIP / 120 bps):</strong><br>${m.vsm_contrast.baseline}</div>
-                <div class="vsm-row target"><strong>Target State (ZeST + VTE — 10d Exporter WIP / 60 bps):</strong><br>${m.vsm_contrast.target}</div>
+                <div class="vsm-row baseline"><strong>Before (Slower Flow &amp; Approval):</strong><br>${m.vsm_contrast.baseline}</div>
+                <div class="vsm-row target"><strong>After (Faster Flow &amp; Payout):</strong><br>${m.vsm_contrast.target}</div>
             `;
 
             let navHtml = "";
@@ -1516,25 +1514,25 @@
             return `
                 ${navHtml}
                 <div class="sub-meta-bar">
-                    <div><strong>Vedler Clock Stage:</strong> ${m.riho_ts}</div>
-                    <div><strong>Sign-Off / Incentive Asymmetry:</strong> ${m.incentive_gap}</div>
-                    <div><strong>ZeST Error-Proofing Rule:</strong> ${m.poka_yoke}</div>
+                    <div><strong>When It Happens:</strong> ${m.riho_ts}</div>
+                    <div><strong>Who Acts vs. Cash Incentive:</strong> ${m.incentive_gap}</div>
+                    <div><strong>How Mistakes Are Prevented:</strong> ${m.poka_yoke}</div>
                 </div>
                 <div class="inspector-grid">
                     <div class="insp-card">
-                        <h3>Schemas &amp; Evidentiary Boundaries</h3>
+                        <h3>Records &amp; What Each Proves</h3>
                         <ul>${schemasHtml}</ul>
-                        <div class="legal-callout"><strong>Diagnostic Friction &amp; Boundary:</strong> ${m.legal_note}</div>
+                        <div class="legal-callout"><strong>Practical Note:</strong> ${m.legal_note}</div>
                     </div>
                     <div class="insp-card">
-                        <h3>Attestation Chain &amp; VTE Bridge Payload</h3>
-                        <div class="stake-row"><span class="stake-label">Operational Attestor:</span> ${m.stakeholders.attestor}</div>
-                        <div class="stake-row"><span class="stake-label">Trust / Error-Proofing Gate:</span> ${m.stakeholders.verifier}</div>
-                        <div class="stake-row"><span class="stake-label">Financial Relying Party:</span> ${m.stakeholders.relying}</div>
+                        <h3>Who Confirms What &amp; Sample Record</h3>
+                        <div class="stake-row"><span class="stake-label">Records Event:</span> ${m.stakeholders.attestor}</div>
+                        <div class="stake-row"><span class="stake-label">Checks &amp; Links:</span> ${m.stakeholders.verifier}</div>
+                        <div class="stake-row"><span class="stake-label">Uses Result:</span> ${m.stakeholders.relying}</div>
                         <pre class="payload-box">${m.payload_sample}</pre>
                     </div>
                     <div class="insp-card">
-                        <h3>Baseline Friction → Target Financial WIP State</h3>
+                        <h3>Before vs. After</h3>
                         ${pdcaHtml}
                     </div>
                 </div>
@@ -1551,7 +1549,7 @@
                         <span class="inspector-name">${m.name}</span>
                         <span class="state-pill">${m.state}</span>
                     </div>
-                    <span class="inspector-meta">Synced with View 1 Column ${m.id}</span>
+                    <span class="inspector-meta">Matches Step ${m.id} in Corridor View</span>
                 </div>
                 ${buildInspectorHTML(m, false)}
             `;
@@ -1598,8 +1596,8 @@
                         <span class="leg-item"><span class="leg-swatch" style="background:#059669;"></span>Error-Proofed Verified Flow</span>
                         <span class="leg-item"><span class="leg-swatch" style="background:#dc2626;"></span>Join-Key / Manual Hold Friction</span>
                         <span class="leg-item"><span class="leg-swatch" style="background:#7c3aed;"></span>Minimal VTE Proof (Layer 2)</span>
-                        <span class="leg-item"><span class="leg-swatch" style="background:#312e81;"></span>Bank Gate (D_i^F) &amp; Settlement</span>
-                        <span class="leg-item" style="color:#1e1b4b; margin-left:auto;"><strong>Click M1–M7 or WIP Model</strong> to inspect attestor incentives, error-proofing &amp; Vedler equations</span>
+                        <span class="leg-item"><span class="leg-swatch" style="background:#312e81;"></span>Bank Approval &amp; Payout</span>
+                        <span class="leg-item" style="color:#1e1b4b; margin-left:auto;"><strong>Click M1–M7 or Cash Summary</strong> to inspect roles, error-proofing &amp; cash impact</span>
                     </div>
                 `;
                 root.appendChild(card);
@@ -1615,7 +1613,7 @@
             const b = document.createElement("button");
             b.className = "ms-btn" + (msId === "WIP" ? " wip-btn" : "");
             b.dataset.ms = msId;
-            b.textContent = msId === "WIP" ? "WIP & Spread Math" : msId;
+            b.textContent = msId === "WIP" ? "Cash Summary" : msId;
             b.title = schema.milestones[msId].name;
             b.onclick = () => openMilestonePopup(msId);
             msBar.appendChild(b);

@@ -206,11 +206,11 @@
     <div class="friction-grid">
         <div class="friction-card">
             <h3>Friction 1: M:N Cardinality Break on Splits</h3>
-            <p>1 PO = multiple invoices; 1 consolidated box = K customs <code>MRNs</code>; 1 block train = 45 wagons = 90 boxes. When ~3% customs holds or bad-order wagons split a shipment, static 1:1 foreign keys break and stall bank verification (<code>D_i^V</code>).</p>
+            <p>1 PO = multiple invoices; 1 consolidated box = K customs <code>MRNs</code>; 1 block train = 45 wagons = 90 boxes. When ~3% customs holds or bad-order wagons split a shipment, static 1:1 foreign keys break and slow down payment checks.</p>
         </div>
         <div class="friction-card">
             <h3>Friction 2: The Four-Way Entity Silo (10.6% Match)</h3>
-            <p>Customs uses <code>EORI</code>, tax/eFTI uses <code>VAT/EUID</code>, rail uses <code>RICS</code>, and banks want <code>LEI + IBAN</code> (confirming BIS Project Insight's 10.6% exact LEI match rate). Without an origin entity cross-walk, AI falls back to fuzzy address review (<code>D_i^R</code>).</p>
+            <p>Customs uses <code>EORI</code>, tax/eFTI uses <code>VAT/EUID</code>, rail uses <code>RICS</code>, and banks want <code>LEI + IBAN</code> (confirming BIS Project Insight's 10.6% exact LEI match rate). Without matching company IDs upfront, matching falls back to slow manual address checks.</p>
         </div>
         <div class="friction-card">
             <h3>Friction 3: EN 16931 Physical Blind Spot</h3>
@@ -218,15 +218,15 @@
         </div>
         <div class="friction-card">
             <h3>Friction 4: Operational Sign-Off Incentive Asymmetry</h3>
-            <p>Yard clerks, rail shunters, and buyer dock workers sign operational records today with zero stake in the exporter's working capital. Pairing handheld QES ePOD sign-off with an instant <strong>Empty Detention Stop-Clock</strong> gives the consignee and carrier immediate skin in the game.</p>
+            <p>Yard clerks, rail shunters, and buyer dock workers sign operational records today with zero stake in the exporter's working capital. Pairing handheld QES ePOD sign-off with an instant <strong>Empty-Container Return Stop-Clock</strong> gives the consignee and carrier immediate skin in the game.</p>
         </div>
         <div class="friction-card">
             <h3>Friction 5: Governed AI Input Threshold (g_i^TE &gt; 0.23)</h3>
-            <p>Per Vedler Simulation C, feeding un-versioned or claused operational data into AI creates more compliance exceptions than manual review (4.0d vs 3.0d). Upstream error-proof state isolation (e.g., Claused POD Hold) is required before AI adds speed.</p>
+            <p>Feeding incomplete or disputed shipment records into automated checks creates extra exceptions and rework. Isolating damaged or held shipments first keeps checks fast and reliable.</p>
         </div>
         <div class="friction-card bridge">
-            <h3>Friction 6: pacs.008 Payload Cap &amp; Bank D_i^F Gate</h3>
-            <p>SEPA Instant <code>pacs.008</code> caps <code>EndToEndId</code> at 35 chars and <code>Ustrd</code> at 140 chars—so full schemas stay at source while <code>pacs.008</code> carries a compact <code>vteObligationId</code>. Live pilots only succeed once banks confirm internal <code>D_i^F</code> reliance rules.</p>
+            <h3>Friction 6: Short Payment Reference &amp; Bank Approval Gate</h3>
+            <p>Instant payment messages only carry a short reference code—so full shipping records stay with their source systems while the payment carries a short reference ID. Pilots work best once banks confirm how they approve payouts from that reference.</p>
         </div>
     </div>
     <!-- SECTION_3_START -->
@@ -238,11 +238,11 @@
         </div>
         <div class="friction-card scope">
             <h3>Scope 2: Open-Account Net 30/60 via SCF Discounting</h3>
-            <p>Roughly 80% of EU industrial trade runs on Net 30/60 terms. Clean M6 VTE crystallization does not force early cash debit on corporate buyers: instead, it enables regulated banks to release <strong>&lt;10s Supply-Chain / Receivables Finance</strong> to the exporter via SEPA Instant while the buyer settles at Day 30/60 maturity.</p>
+            <p>Roughly 80% of EU industrial trade runs on Net 30/60 terms. Clean M6 VTE crystallization does not force early cash debit on corporate buyers: instead, it enables regulated banks to release <strong>&lt;10s early invoice payout or financing</strong> to the exporter via SEPA Instant while the buyer settles at Day 30/60 maturity.</p>
         </div>
         <div class="friction-card scope">
             <h3>Scope 3: Gate-In Stop-Clock vs. Post-Unstuffing GR</h3>
-            <p>Decouples equipment custody from concealed-damage inspection: <code>BIC Customer Gate IN</code> + QES handheld sign-off stops the carrier's <strong>Empty Detention Clock</strong> immediately, while commercial payment/SCF release supports either instant intact-seal QES ePOD or a configurable post-unstuffing / 24h silent-acceptance Goods Receipt.</p>
+            <p>Decouples equipment custody from concealed-damage inspection: <code>BIC Customer Gate IN</code> + QES handheld sign-off stops container return wait right away, while payment or early financing can trigger on clean dock sign-off or after a short receiving check.</p>
         </div>
         <div class="friction-card bridge">
             <h3>Open Governance Choice: Layer 2 Institutional Home</h3>

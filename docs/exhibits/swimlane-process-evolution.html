@@ -3,96 +3,80 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Project ZeST: 12-Swimlane End-to-End Process Evolution (PDCA Maturity Roadmap)</title>
+    <title>Project ZeST: 12-Swimlane End-to-End Process Evolution</title>
     <style>
         * { box-sizing: border-box; }
         body {
             margin: 0;
-            padding: 10px 18px;
-            background: #0f172a;
-            color: #f8fafc;
+            padding: 12px 18px 28px 18px;
+            background: #f8fafc;
+            color: #0f172a;
             font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
         }
         .top-bar {
             display: flex;
             justify-content: space-between;
             align-items: center;
-            border-bottom: 2px solid #334155;
-            padding-bottom: 8px;
+            background: #003399;
+            color: #ffffff;
+            padding: 10px 16px;
+            border-radius: 8px;
+            border-bottom: 3px solid #ffcc00;
             margin-bottom: 10px;
             flex-wrap: wrap;
             gap: 10px;
         }
-        .title-block h1 { margin: 0; font-size: 17px; color: #38bdf8; }
-        .title-block p { margin: 2px 0 0 0; font-size: 11px; color: #94a3b8; }
-        .toolbar { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
-        .style-switcher, .zoom-controls {
+        .title-block h1 { margin: 0; font-size: 17px; color: #ffffff; }
+        .title-block p { margin: 3px 0 0 0; font-size: 11px; color: #dbeafe; }
+        .toolbar { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+        .style-switcher, .zoom-controls, .controls {
             display: flex;
             align-items: center;
-            background: #1e293b;
+            background: rgba(255, 255, 255, 0.14);
             padding: 3px;
-            border-radius: 7px;
-            border: 1px solid #475569;
+            border-radius: 6px;
+            border: 1px solid rgba(255, 255, 255, 0.25);
             gap: 3px;
+            flex-wrap: wrap;
         }
-        .style-btn {
-            background: transparent;
-            color: #cbd5e1;
-            border: none;
-            padding: 5px 10px;
-            border-radius: 5px;
-            font-size: 11.5px;
-            font-weight: 700;
-            cursor: pointer;
-        }
-        .style-btn:hover { color: #ffffff; background: #334155; }
-        .style-btn.active-lean { background: #f59e0b; color: #0f172a; }
-        .style-btn.active-google { background: #1a73e8; color: #ffffff; }
-        .style-btn.active-eu { background: #003399; color: #ffcc00; border: 1px solid #ffcc00; }
-        .zoom-btn {
-            background: #334155;
+        .style-btn, .tab-btn, .zoom-btn {
+            background: rgba(255, 255, 255, 0.12);
             color: #f8fafc;
             border: none;
-            padding: 4px 8px;
+            padding: 5px 10px;
             border-radius: 4px;
-            font-size: 11.5px;
+            font-size: 11px;
             font-weight: 700;
             cursor: pointer;
         }
-        .zoom-btn:hover { background: #0284c7; }
-        .zoom-label { font-size: 11px; font-weight: 600; color: #38bdf8; min-width: 44px; text-align: center; }
-        .controls { display: flex; gap: 5px; flex-wrap: wrap; }
-        .tab-btn {
-            background: #1e293b;
-            color: #cbd5e1;
-            border: 1px solid #475569;
-            padding: 5px 10px;
-            border-radius: 6px;
-            font-size: 11px;
-            font-weight: 600;
-            cursor: pointer;
-        }
-        .tab-btn:hover { background: #334155; color: #fff; }
-        .tab-btn.active { background: #0284c7; color: #fff; border-color: #38bdf8; }
+        .style-btn:hover, .tab-btn:hover, .zoom-btn:hover { background: rgba(255, 255, 255, 0.25); }
+        .style-btn.active-lean { background: #ffcc00; color: #003399; }
+        .style-btn.active-digital { background: #38bdf8; color: #0f172a; }
+        .style-btn.active-corridor { background: #fef08a; color: #003399; }
+        .tab-btn.active { background: #ffcc00; color: #003399; }
+        .zoom-label { font-size: 11px; font-weight: 700; color: #ffcc00; min-width: 44px; text-align: center; }
+
         .stage-container {
             background: #ffffff;
             border-radius: 8px;
-            padding: 8px 10px;
-            box-shadow: 0 8px 24px rgba(0,0,0,0.45);
-            margin-bottom: 16px;
-            overflow: auto;
+            padding: 10px;
+            border: 1px solid #cbd5e1;
+            box-shadow: 0 4px 14px rgba(15, 23, 42, 0.06);
+            margin-bottom: 14px;
         }
         .stage-header {
             display: flex;
             justify-content: space-between;
             align-items: center;
             background: #0f172a;
-            color: #fff;
+            color: #ffffff;
             padding: 6px 14px;
             border-radius: 5px;
-            margin-bottom: 6px;
+            margin-bottom: 8px;
+            flex-wrap: wrap;
+            gap: 8px;
         }
-        .stage-header .phase-name { font-size: 13.5px; font-weight: 700; color: #38bdf8; }
+        .stage-header .phase-name { font-size: 13px; font-weight: 700; color: #ffcc00; }
         .stage-header .phase-kpi {
             font-size: 11px;
             font-weight: 600;
@@ -100,45 +84,40 @@
             background: #1e293b;
             padding: 3px 10px;
             border-radius: 4px;
-            border: 1px solid #334155;
         }
-        .svg-viewport { width: 100%; overflow: auto; display: flex; justify-content: center; align-items: flex-start; }
+        .svg-viewport {
+            width: 100%;
+            overflow: auto;
+            display: flex;
+            justify-content: flex-start;
+            align-items: flex-start;
+        }
         svg.swimlane-svg {
             width: 100%;
-            max-height: 78vh;
             height: auto;
             display: block;
             border: 1px solid #94a3b8;
-            transform-origin: top center;
+            background: #ffffff;
         }
         .callout-card {
             width: 100%;
             height: 100%;
-            border-radius: 7px;
-            padding: 6px 10px;
-            box-shadow: 0 3px 8px rgba(0,0,0,0.22);
+            border-radius: 6px;
+            padding: 6px 9px;
+            box-shadow: 0 2px 6px rgba(15, 23, 42, 0.14);
             overflow: hidden;
             display: flex;
             flex-direction: column;
             justify-content: center;
         }
-        .callout-lean { background: rgba(30, 64, 175, 0.94); border: 1.5px solid #1e3a8a; color: #ffffff; }
+        .callout-lean { background: rgba(30, 64, 175, 0.96); border: 1.5px solid #1e3a8a; color: #ffffff; }
         .callout-lean .callout-title { color: #fef08a; border-bottom: 1px solid rgba(254, 240, 138, 0.35); }
-        .callout-lean .callout-line { color: #f8fafc; }
-        .callout-google { background: rgba(255, 255, 255, 0.97); border: 1.5px solid #1a73e8; border-left: 5px solid #1a73e8; color: #202124; }
-        .callout-google .callout-title { color: #1a73e8; border-bottom: 1px solid #dadce0; }
-        .callout-google .callout-line { color: #3c4043; }
-        .callout-eu { background: rgba(0, 51, 153, 0.95); border: 1.5px solid #ffcc00; border-left: 5px solid #ffcc00; color: #ffffff; }
-        .callout-eu .callout-title { color: #ffcc00; border-bottom: 1px solid rgba(255, 204, 0, 0.4); }
-        .callout-eu .callout-line { color: #f1f5f9; }
-        .callout-title { font-size: 10.2px; font-weight: 700; margin-bottom: 3px; line-height: 1.2; padding-bottom: 2px; }
-        .callout-line { font-size: 9.2px; line-height: 1.26; margin: 1px 0; word-wrap: break-word; overflow-wrap: break-word; }
-        @media print {
-            body { background: #fff; color: #000; padding: 0; }
-            .toolbar { display: none; }
-            .stage-container { page-break-after: always; box-shadow: none; padding: 0; }
-            svg.swimlane-svg { max-height: none !important; width: 100% !important; }
-        }
+        .callout-digital { background: rgba(255, 255, 255, 0.98); border: 1.5px solid #1a73e8; border-left: 4px solid #1a73e8; color: #0f172a; }
+        .callout-digital .callout-title { color: #1a73e8; border-bottom: 1px solid #cbd5e1; }
+        .callout-corridor { background: rgba(0, 51, 153, 0.96); border: 1.5px solid #ffcc00; border-left: 4px solid #ffcc00; color: #ffffff; }
+        .callout-corridor .callout-title { color: #ffcc00; border-bottom: 1px solid rgba(255, 204, 0, 0.4); }
+        .callout-title { font-size: 9.8px; font-weight: 700; margin-bottom: 2px; line-height: 1.2; padding-bottom: 2px; }
+        .callout-line { font-size: 8.8px; line-height: 1.25; margin: 1px 0; }
     </style>
 </head>
 <body>
@@ -150,10 +129,10 @@
         <div class="toolbar">
             <div class="style-switcher" id="persona-controls"></div>
             <div class="zoom-controls">
-                <button class="zoom-btn" onclick="adjustZoom(-15)">−</button>
+                <button class="zoom-btn" onclick="adjustZoom(-15)">-</button>
                 <span class="zoom-label" id="zoom-readout">Fit</span>
                 <button class="zoom-btn" onclick="adjustZoom(15)">+</button>
-                <button class="zoom-btn" onclick="resetZoom()" style="font-weight:500;">Reset</button>
+                <button class="zoom-btn" onclick="resetZoom()">Reset</button>
             </div>
             <div class="controls" id="tab-controls"></div>
         </div>
@@ -165,8 +144,8 @@
         const schema = {
   "metadata": {
     "title": "Project ZeST: 12-Swimlane End-to-End Process Evolution (PDCA Maturity Roadmap)",
-    "subtitle": "Adapted from 12-Layer Industrial Batch Process Architecture to EU TEN-T (740m Block Trains) & eFTI 2020/1056",
-    "version": "0.9.1-spaced",
+    "subtitle": "From Sequential Batch Friction to T-5 Pre-Cleared 740m Rail Corridors & Digital Freight Flow",
+    "version": "1.0.0-clean",
     "canvas": {
       "lane_height": 48,
       "svg_width": 1080,
@@ -208,7 +187,7 @@
     },
     {
       "id": 5,
-      "name": "Port of Destination\n(EU Ingress BGP Port)",
+      "name": "Port of Destination\n(EU Entry Port)",
       "bg": "#CFD8DC",
       "label_bg": "#B0BEC5"
     },
@@ -220,43 +199,43 @@
     },
     {
       "id": 7,
-      "name": "RAIL Spine\n(TEN-T 740m Corridor)",
+      "name": "RAIL Spine\n(Corridor 740m Trunk)",
       "bg": "#616161",
       "label_bg": "#424242",
       "dark": true
     },
     {
       "id": 8,
-      "name": "Inland Dry Port 1\n(Core MPLS Switch / Zone A)",
+      "name": "Inland Dry Port 1\n(Core Hub / Zone A)",
       "bg": "#C8E6C9",
       "label_bg": "#A5D6A7"
     },
     {
       "id": 9,
-      "name": "Inland Dry Port 2\n(Egress Switch / Zone B)",
+      "name": "Inland Dry Port 2\n(Regional Hub / Zone B)",
       "bg": "#A5D6A7",
       "label_bg": "#81C784"
     },
     {
       "id": 10,
-      "name": "Road Transport\n(Regional / OTR Drayage)",
+      "name": "Road Transport\n(Local / Regional Drayage)",
       "bg": "#9E9D24",
       "label_bg": "#827717"
     },
     {
       "id": 11,
-      "name": "Local Customer\n(195 km Subnet Consignee)",
+      "name": "Local Customer\n(Consignee Delivery)",
       "bg": "#4CAF50",
       "label_bg": "#388E3C"
     }
   ],
   "personas": {
     "lean": {
-      "button_label": "1. Lean VSM / PDCA",
-      "title": "Project ZeST: 12-Swimlane Lean Process Evolution (Lean VSM / PDCA Style)",
-      "subtitle": "Industrial Batch Process Control: Eliminating 'Aggregate' Queueing Muda & Bringing Intermodal Flow Under Statistical Control",
+      "button_label": "1. Lean Process / PDCA",
+      "title": "Project ZeST: 12-Swimlane Process Evolution (Lean & Continuous Improvement)",
+      "subtitle": "Eliminating Yard Waiting Waste and Bringing Container Flow Under Steady Control",
       "badgeHeader1": "Rail-Borne Intermodal",
-      "badgeHeader2": "Breakeven Point is",
+      "badgeHeader2": "Breakeven Distance",
       "badgeBg": "#1d4ed8",
       "badgeBorder": "#ffffff",
       "badgeValColor": "#fef08a",
@@ -264,18 +243,18 @@
       "ctrlLinkDash": "",
       "secondaryRailColor": "#d97706",
       "laneNames": [
-        "Remote Data Services\nContainer Tracking",
-        "Remote Shipper\n(Origination)",
-        "Remote Seaport Yard\n(Origin Staging)",
-        "Port of Origin\n(Remote Port)",
-        "Ocean Transit\n(Deep-Sea Batch)",
-        "Port of Destination\n(Local Port)",
-        "Seaport Yard\n(Local Seaport Yard)",
-        "RAIL\n(Corridor Spine)",
-        "Inland Port 1\n(Dry Port 1)",
-        "Inland Port 2\n(Dry Port 2)",
-        "Road Transport\n(OTR / Drayage)",
-        "Local Customer\n(Delivery)"
+        "Digital Freight Registry\nContainer Status",
+        "Origin Shipper\n(Exporter)",
+        "Origin Yard Staging\n(Pre-Load Buffer)",
+        "Origin Port\n(Export Terminal)",
+        "Ocean Transit\n(Deep-Sea Leg)",
+        "Arrival Port\n(EU Entry Terminal)",
+        "Seaport Yard\n(Terminal Buffer)",
+        "Corridor Rail Trunk\n(740m Block Trains)",
+        "Inland Hub 1\n(Dry Port A)",
+        "Inland Hub 2\n(Dry Port B)",
+        "Road Drayage\n(Local / Regional)",
+        "Consignee\n(Final Delivery)"
       ],
       "boxStyles": {
         "std": {
@@ -366,12 +345,12 @@
       "boxTextMap": {},
       "callouts": null
     },
-    "google": {
-      "button_label": "2. Google Cloud / SDN",
-      "title": "Project ZeST: Software-Defined Freight Network (Google Cloud / SDN Architecture)",
-      "subtitle": "Decoupling the Asynchronous Control Plane (Pub/Sub + eFTI State Bus) from the Synchronous Physical Packet-Switching Plane",
-      "badgeHeader1": "SDN Cut-Through",
-      "badgeHeader2": "Packet Breakeven SLA",
+    "digital": {
+      "button_label": "2. Data Ahead of Cargo",
+      "title": "Project ZeST: Data-Before-Physical Flow Architecture",
+      "subtitle": "Separating Advance Clearance & Status Updates from Physical Container Moves",
+      "badgeHeader1": "Direct Transfer",
+      "badgeHeader2": "Rail Breakeven Target",
       "badgeBg": "#1a73e8",
       "badgeBorder": "#e8f0fe",
       "badgeValColor": "#ffffff",
@@ -411,18 +390,18 @@
         }
       },
       "laneNames": [
-        "Control Plane (Pub/Sub)\nAsync State & Token Bus",
-        "Edge Producer\n(Origin Shipper Node)",
-        "Ingress Buffer Queue\n(Origin Yard Staging)",
-        "Origin BGP Ingress\n(4th-Tensor Stowage)",
-        "Long-Haul WAN Pipe\n(120h Maritime Transit)",
-        "Destination BGP Router\n(Quayside Optical Demux)",
-        "L2/L3 Switch Buffer\n(Terminal Yard / Fast-Path)",
-        "Core Optical Backbone\n(100G MPLS Rail Trunk)",
-        "Core LSR Switch 1\n(Cut-Through Node A)",
-        "Egress Access Switch 2\n(Subnet Node B)",
-        "Last-Mile Edge Fleet\n(Auto-Scaled Drayage)",
-        "Consumer Endpoint\n(195 km Subnet SLA)"
+        "Shared Status & Clearance\nLive Event Feed",
+        "Origin Shipper\n(Shipment Start)",
+        "Origin Yard Buffer\n(Staging Queue)",
+        "Origin Port Loading\n(Zone & Weight Stow)",
+        "Deep-Sea Ship Leg\n(Ocean Transit)",
+        "Arrival Port Unload\n(Quayside Transfer)",
+        "Terminal Yard Buffer\n(Fast-Path / Hold)",
+        "Corridor Rail Spine\n(740m Scheduled Slots)",
+        "Inland Hub 1\n(Coupling / Split A)",
+        "Inland Hub 2\n(Regional Hub B)",
+        "Local Truck Fleet\n(Pre-Staged Drayage)",
+        "Final Customer Dock\n(Delivery Sign-Off)"
       ],
       "boxStyles": {
         "std": {
@@ -430,277 +409,275 @@
           "stroke": "#5f6368",
           "text": "#202124",
           "weight": "600",
-          "rx": 12
+          "rx": 10
         },
         "red_text": {
           "fill": "#fce8e6",
           "stroke": "#d93025",
           "text": "#c5221f",
           "weight": "700",
-          "rx": 12
+          "rx": 10
         },
         "light_red": {
           "fill": "#fad2cf",
           "stroke": "#d93025",
           "text": "#a50e0e",
           "weight": "700",
-          "rx": 12
+          "rx": 10
         },
         "grey_box": {
           "fill": "#f1f3f4",
           "stroke": "#5f6368",
           "text": "#202124",
           "weight": "600",
-          "rx": 12
+          "rx": 10
         },
         "blue_box": {
           "fill": "#1a73e8",
           "stroke": "#174ea6",
           "text": "#ffffff",
           "weight": "700",
-          "rx": 12
+          "rx": 10
         },
         "dark_box": {
           "fill": "#0369a1",
           "stroke": "#075985",
           "text": "#ffffff",
           "weight": "700",
-          "rx": 12
+          "rx": 10
         },
         "green_box": {
           "fill": "#e6f4ea",
           "stroke": "#1e8e3e",
           "text": "#137333",
           "weight": "700",
-          "rx": 12
+          "rx": 10
         },
         "green_solid": {
           "fill": "#1e8e3e",
           "stroke": "#0d652d",
           "text": "#ffffff",
           "weight": "800",
-          "rx": 12
+          "rx": 10
         },
         "db_box": {
           "fill": "#e8f0fe",
           "stroke": "#1a73e8",
           "text": "#174ea6",
           "weight": "800",
-          "rx": 12
+          "rx": 10
         },
         "sort_box": {
           "fill": "#f3e8fd",
           "stroke": "#9334e6",
           "text": "#681da8",
           "weight": "800",
-          "rx": 12
+          "rx": 10
         },
         "pool_box": {
           "fill": "#fef7e0",
           "stroke": "#f29900",
           "text": "#b06000",
           "weight": "700",
-          "rx": 12
+          "rx": 10
         },
         "warn_box": {
           "fill": "#fef7e0",
           "stroke": "#ea8600",
           "text": "#b06000",
           "weight": "700",
-          "rx": 12
+          "rx": 10
         }
       },
       "boxTextMap": {
-        "Register": "Pub/Sub Ingest",
-        "Update": "State Commit",
-        "eFTI Database": "State Twin DB",
-        "eFTI Token DB": "T-5 Token Bus",
-        "Origin eFTI DB": "Origin State DB",
-        "EU SDN Token DB": "SDN Routing DB",
-        "Origination": "Packet Init",
-        "Aggregate": "Blocking Queue",
-        "Exception Tail": "Exception Queue",
-        "SORT": "O(1) Hash Demux",
-        "Load": "Frame Mux",
-        "Batch Load": "Tensor Mux",
-        "Ocean Transit": "WAN Frame Pipe",
-        "Zone-Stowed Ship": "Pre-Hashed Frame",
-        "UnLoad": "Ingress Demux",
-        "Batch UnLoad": "O(1) Cut-Through",
-        "Make": "Consist Build",
-        "Direct Make": "Zero-Copy Mux",
-        "Rail Transit": "MPLS Wavelength",
-        "Transition": "LSR Switch",
-        "Pass-Thru": "Zero-Shunt Pass",
-        "Truck Pool": "Auto-Scale Pool",
-        "OTR Trucking": "Edge Routing",
-        "195km Drayage": "195km Edge LAN",
-        "Delivery": "ACK / Delivered"
+        "Register": "Live Status Feed",
+        "Update": "Status Closeout",
+        "eFTI Database": "Shared Status Hub",
+        "eFTI Token DB": "T-5 Clearance Hub",
+        "Origin eFTI DB": "Origin Status Hub",
+        "EU SDN Token DB": "EU Clearance Hub",
+        "Origination": "Shipment Start",
+        "Aggregate": "Yard Queue",
+        "Exception Tail": "Hold Queue",
+        "SORT": "Group by Zone",
+        "Load": "Ship Load",
+        "Batch Load": "Zone-Sorted Load",
+        "Ocean Transit": "Ocean Leg",
+        "Zone-Stowed Ship": "Zone-Stowed Ship",
+        "UnLoad": "Crane Unload",
+        "Batch UnLoad": "Direct Crane-Rail",
+        "Make": "Build Train",
+        "Direct Make": "Direct Train Build",
+        "Rail Transit": "Scheduled Rail",
+        "Transition": "Hub Switch",
+        "Pass-Thru": "Direct Pass",
+        "Truck Pool": "Truck Pool",
+        "OTR Trucking": "Highway Trucking",
+        "195km Drayage": "195km Local Dray",
+        "Delivery": "Delivered"
       },
       "callouts": {
         "phase_1": [
           {
-            "x": 585,
-            "y": 50,
-            "w": 285,
-            "h": 165,
-            "title": "SDN Telemetry Audit: Coupled Store-and-Forward",
+            "x": 815,
+            "y": 152,
+            "w": 240,
+            "h": 175,
+            "title": "Baseline Check: Data Chasing Cargo",
             "lines": [
-              "1. Control Plane & Physical Plane are tightly coupled at T+0",
-              "2. Missing header metadata (customs/release) forces packet grounding",
-              "3. Seaport Yard acts as an O(N\u00b2) blocking buffer (57.39h mean dwell)",
-              "4. Each yard re-handle (2.4x) introduces stochastic jitter",
-              "5. Ad-hoc train assembly causes head-of-line blocking downstream"
+              "1. Clearance & status updates happen late at arrival",
+              "2. Missing paperwork stops containers at the gate",
+              "3. Port yard absorbs ~57.4h average wait",
+              "4. Repeated yard lifts (~2.4x) add delay",
+              "5. Unsorted trains slow inland rail hubs"
             ]
           },
           {
-            "x": 585,
-            "y": 235,
-            "w": 285,
-            "h": 95,
-            "title": "Queueing Theory Diagnosis",
+            "x": 815,
+            "y": 342,
+            "w": 240,
+            "h": 105,
+            "title": "Where Delays Build Up",
             "lines": [
-              "\u2022 Red 'Blocking Queue' nodes = unbounded tail latency (p99 > 96h).",
-              "\u2022 Unsorted consists require O(N) marshalling re-classification at LSR 1."
+              "\u2022 Red 'Yard Queue' steps = idle waiting.",
+              "\u2022 Mixed rail blocks need re-sorting at Hub 1."
             ]
           },
           {
             "x": 455,
-            "y": 540,
-            "w": 235,
-            "h": 44,
-            "title": "Edge Egress Starvation",
+            "y": 532,
+            "w": 230,
+            "h": 48,
+            "title": "Local Truck Availability",
             "lines": [
-              "Uncoordinated edge drayage causes chassis starvation & gate congestion."
+              "Truck, chassis & driver supply affects every leg."
             ]
           }
         ],
         "phase_2": [
           {
-            "x": 585,
-            "y": 50,
-            "w": 285,
-            "h": 165,
-            "title": "Control Plane Activation: Federated State Twin",
+            "x": 815,
+            "y": 152,
+            "w": 240,
+            "h": 175,
+            "title": "Phase 2: Shared Status & Truck Pools",
             "lines": [
-              "1. Deploy always-on Pub/Sub Event Bus across all corridor nodes",
-              "2. Ingest container state vectors into federated Graph/Twin DB",
-              "3. Expose low-latency state webhooks to Inland LSR Switches",
-              "4. Pre-provision auto-scaled Chassis & Tractor pools at Egress nodes",
-              "5. Bound dry-port egress turn latency to <30 minutes"
+              "1. Track real wait times at every terminal",
+              "2. Share one live container status record",
+              "3. Connect seaport & inland hubs early",
+              "4. Pre-stage truck & chassis pools at inland hubs",
+              "5. Keep inland truck turnarounds under 30 min"
             ]
           },
           {
             "x": 455,
-            "y": 540,
-            "w": 235,
+            "y": 532,
+            "w": 230,
             "h": 48,
-            "title": "Warm-Pool Edge Orchestration",
+            "title": "Fast Inland Turnaround",
             "lines": [
-              "Pre-allocated Tractor & Chassis pools eliminate cold-start drayage latency at Egress Switches."
+              "Dedicated inland truck pools support <30 min turns."
             ]
           }
         ],
         "phase_3": [
           {
-            "x": 140,
-            "y": 165,
-            "w": 125,
-            "h": 75,
-            "title": "Ingress Frame Payload",
+            "x": 142,
+            "y": 162,
+            "w": 116,
+            "h": 78,
+            "title": "Ship Rail Cohort",
             "lines": [
-              "2,792 TEU Burst",
-              "1,500 Packet Boxes",
-              "33x 740m Wavelengths"
+              "2,792 TEU Cohort",
+              "1,500 Containers",
+              "33x 740m Trains"
             ]
           },
           {
-            "x": 140,
-            "y": 350,
-            "w": 220,
-            "h": 115,
-            "title": "T-5 Pre-Computed Routing Table",
+            "x": 142,
+            "y": 352,
+            "w": 215,
+            "h": 118,
+            "title": "T-5 Pre-Arrival Plan",
             "lines": [
-              "\u2022 Routing token crystallized at T-120h on WAN pipe",
-              "\u2022 O(1) Hash Demux binds each box to a fixed wagon pin",
-              "\u2022 Consist framed into pure Zone-A & Zone-B blocks",
-              "\u2022 Eliminates marshalling table lookups at Core LSR"
+              "\u2022 Customs & release cleared 5 days ahead (T-5)",
+              "\u2022 Boxes matched to rail slots before unloading",
+              "\u2022 Trains grouped by Hub 1 & Hub 2 blocks",
+              "\u2022 Cuts re-sorting at Inland Hub 1"
             ]
           },
           {
-            "x": 585,
-            "y": 50,
-            "w": 285,
-            "h": 165,
-            "title": "Deterministic TDM Slotting & Cut-Through",
+            "x": 815,
+            "y": 152,
+            "w": 240,
+            "h": 175,
+            "title": "Scheduled Rail Slots & Direct Move",
             "lines": [
-              "1. T-120h at Sea: Crystallize eFTI + NCTS cryptographic token",
-              "2. Ingress Demux: 4 STS cranes @ 32 moves/hr (11.72h burst)",
-              "3. Dispatch 33 deterministic 740m MPLS wavelength slots",
-              "4. T-2h Geofence webhook triggers edge truck pool dispatch",
-              "5. End-to-end jitter collapsed; rail breakeven drops to 320 km"
+              "1. T-5 at Sea: Clear digital freight & customs",
+              "2. Unload: 4 cranes @ 32 moves/hr (11.7h cohort)",
+              "3. Run 33 scheduled 740m corridor trains",
+              "4. Alert inland trucks 2h before arrival",
+              "5. Rail breakeven improves to 320 km"
             ]
           },
           {
-            "x": 675,
-            "y": 230,
-            "w": 255,
-            "h": 95,
-            "title": "Zero-Shunt Cut-Through at Core LSR 1",
+            "x": 815,
+            "y": 342,
+            "w": 240,
+            "h": 110,
+            "title": "Fast Hub Switch at Dry Port 1",
             "lines": [
-              "\u2022 Pre-grouped packet blocks decouple in <20 minutes",
-              "\u2022 Zero marshalling re-classification (O(1) pass-through)",
-              "\u2022 Node B wavelength segment bypasses yard stack completely"
+              "\u2022 Blocks arrive grouped by destination",
+              "\u2022 Quick uncouple/couple (<20 min)",
+              "\u2022 Hub 2 cars roll straight through"
             ]
           }
         ],
         "phase_4": [
           {
-            "x": 575,
-            "y": 50,
-            "w": 295,
-            "h": 155,
-            "title": "Full SDN Cut-Through: Origin Tensor Pre-Hashing",
+            "x": 815,
+            "y": 152,
+            "w": 240,
+            "h": 175,
+            "title": "Full Flow: Origin Zone Stowage",
             "lines": [
-              "1. Push O(1) Hash Demux upstream to Origin BGP Ingress",
-              "   via 4th-Tensor Weight-Zone Equivalence Classes",
-              "2. Maritime frame arrives pre-segmented by Egress Subnet",
-              "3. Zero-copy cut-through from Quayside STS straight to Rail",
-              "   (57.39h buffer eliminated -> 4.43h cut-through latency)",
-              "4. Uncrystallized packets routed to isolated Exception Queue"
+              "1. Group boxes at origin by zone & weight",
+              "2. Ship arrives sorted by inland destination",
+              "3. Direct crane-to-rail move (~57.4h cut to ~4.4h)",
+              "4. Exceptions go to a separate hold lane"
             ]
           },
           {
-            "x": 140,
-            "y": 350,
-            "w": 220,
-            "h": 115,
-            "title": "Optical Cut-Through Metrics",
+            "x": 142,
+            "y": 352,
+            "w": 215,
+            "h": 118,
+            "title": "Direct Transfer Impact",
             "lines": [
-              "\u2022 0.28h control-plane token verification buffer",
-              "\u2022 20\u201330% reduction in vessel ingress port occupancy",
-              "\u2022 0 physical yard re-handles on fast-path packets",
-              "\u2022 100% isolation of dirty-data / customs-hold tail"
+              "\u2022 ~17 min (0.28h) digital gate check",
+              "\u2022 20\u201330% shorter ship berth stay",
+              "\u2022 Zero yard re-handles on cleared boxes",
+              "\u2022 Exceptions isolated from main flow"
             ]
           },
           {
-            "x": 140,
-            "y": 500,
+            "x": 142,
+            "y": 498,
             "w": 265,
-            "h": 52,
-            "title": "WAN Offload Complete",
+            "h": 54,
+            "title": "Long-Haul Port Trucking Cut",
             "lines": [
-              "Long-haul road traffic offloaded to MPLS rail spine; Seaport road egress restricted to local subnet & exception tail."
+              "Port trucks focus on local deliveries & exceptions only."
             ]
           }
         ]
       }
     },
-    "eu": {
-      "button_label": "3. EU TEN-T / Fraunhofer",
-      "title": "Project ZeST: TEN-T Multimodal Digital Corridor Architecture (EU / Fraunhofer Style)",
-      "subtitle": "Operationalizing Regulation (EU) 2020/1056 (eFTI), UCC NCTS Phase 5 & TEN-T (EU) 2024/1679 for CEF III Modal Shift",
-      "badgeHeader1": "TEN-T Modal Shift",
+    "corridor": {
+      "button_label": "3. EU Rail Corridor",
+      "title": "Project ZeST: Rail Corridor Digital Flow & Modal Shift",
+      "subtitle": "Using Digital Freight Data (eFTI) & Scheduled 740m Block Trains to Shift Freight from Road to Rail",
+      "badgeHeader1": "Corridor Modal Shift",
       "badgeHeader2": "Rail-vs-Road Breakeven",
       "badgeBg": "#003399",
       "badgeBorder": "#ffcc00",
@@ -741,18 +718,18 @@
         }
       },
       "laneNames": [
-        "EU eFTI / PCS Federation\n(Reg. EU 2020/1056 Gate)",
-        "Third-Country Consignor\n(Origin Exporter)",
-        "Origin Port Staging\n(Pre-Loading Consolidation)",
-        "Third-Country Port\n(CSPP Stability Stowage)",
-        "Maritime Deep-Sea Leg\n(T-5 ICS2 / NCTS Window)",
-        "EU Core Maritime Port\n(Maasvlakte II / Antwerp)",
+        "Digital Freight & Customs\n(eFTI / Port System)",
+        "Origin Exporter\n(Shipper)",
+        "Origin Yard Staging\n(Pre-Load Buffer)",
+        "Origin Port\n(Stability & Zone Stow)",
+        "Deep-Sea Voyage\n(T-5 Pre-Arrival Window)",
+        "EU Core Port\n(Arrival Terminal)",
         "Port Terminal Buffer\n(Customs & Rail Transfer)",
-        "TEN-T Core Rail Spine\n(740m ERTMS / P400 Trunk)",
-        "Core Trimodal Megahub\n(Duisburg / Mannheim Node)",
-        "Central/East Dry Port\n(Vienna / Prague / Budapest)",
-        "Regional Zero-Emission\n(195 km Catchment Drayage)",
-        "EU Industrial Consignee\n(Final Multimodal Delivery)"
+        "Corridor Rail Spine\n(740m Block Trains)",
+        "Core Inland Hub\n(Hub 1 / Zone A)",
+        "Regional Dry Port\n(Hub 2 / Zone B)",
+        "Regional Drayage\n(Local / Short-Haul)",
+        "Final Consignee\n(Delivery)"
       ],
       "boxStyles": {
         "std": {
@@ -841,185 +818,184 @@
         }
       },
       "boxTextMap": {
-        "Register": "ICS2 / B/L Filing",
-        "Update": "eFTI Archive",
-        "eFTI Database": "NAP / PCS Node",
-        "eFTI Token DB": "eFTI + NCTS Token",
-        "Origin eFTI DB": "Origin PCS Gate",
-        "EU SDN Token DB": "EU eFTI Gate",
-        "Origination": "Export Consignment",
-        "Aggregate": "Stacking Dwell",
+        "Register": "Pre-Arrival Filing",
+        "Update": "Arrival & POD Log",
+        "eFTI Database": "Digital Freight Hub",
+        "eFTI Token DB": "T-5 Clearance Pass",
+        "Origin eFTI DB": "Origin Data Hub",
+        "EU SDN Token DB": "EU Clearance Hub",
+        "Origination": "Export Order",
+        "Aggregate": "Yard Dwell",
         "Exception Tail": "Customs Hold Tail",
         "SORT": "Zone-Weight Sort",
-        "Load": "Vessel Stowage",
+        "Load": "Ship Stowage",
         "Batch Load": "Zone Bay Stow",
-        "Ocean Transit": "Deep-Sea Voyage",
-        "Zone-Stowed Ship": "Zone-Stowed ULCV",
-        "UnLoad": "STS Discharge",
-        "Batch UnLoad": "Direct STS-to-Rail",
-        "Make": "740m Formation",
-        "Direct Make": "Green-Wave Consist",
-        "Rail Transit": "RFC Corridor Slot",
-        "Transition": "Marshalling Stop",
-        "Pass-Thru": "Zero-Shunt Relay",
-        "Truck Pool": "Clean Dray Pool",
-        "OTR Trucking": "Long-Haul HGV",
-        "195km Drayage": "195km EV Drayage",
+        "Ocean Transit": "Ocean Voyage",
+        "Zone-Stowed Ship": "Zone-Stowed Ship",
+        "UnLoad": "Crane Unload",
+        "Batch UnLoad": "Direct Crane-Rail",
+        "Make": "740m Train Build",
+        "Direct Make": "Direct Train Build",
+        "Rail Transit": "Corridor Rail Slot",
+        "Transition": "Hub Switch",
+        "Pass-Thru": "Direct Pass-Thru",
+        "Truck Pool": "Local Dray Pool",
+        "OTR Trucking": "Long-Haul Truck",
+        "195km Drayage": "195km Local Dray",
         "Delivery": "Consignee POD"
       },
       "callouts": {
         "phase_1": [
           {
-            "x": 585,
-            "y": 50,
-            "w": 285,
-            "h": 165,
-            "title": "Baseline TEN-T Assessment: Administrative & Yard Friction",
+            "x": 815,
+            "y": 152,
+            "w": 240,
+            "h": 175,
+            "title": "Baseline Corridor Friction",
             "lines": [
-              "1. Sequential paper/PDF workflows delay customs & PCS release until T+0",
-              "2. Deep-sea terminals absorb 57.39h mean dwell & 2.4 crane re-handles",
-              "3. Ad-hoc rail path requests under-utilize bottlenecked TEN-T tracks",
-              "4. Cross-border marshalling stops erode rail competitiveness vs. HGV",
-              "5. Rail only competes above 750 km, missing EU Green Deal targets"
+              "1. Paper/PDF checks wait until ship arrival",
+              "2. Port terminals average ~57.4h dwell & 2.4 lifts",
+              "3. Unscheduled rail paths leave capacity unused",
+              "4. Border & yard stops slow rail vs. road",
+              "5. Rail breakeven stays near 750 km"
             ]
           },
           {
-            "x": 585,
-            "y": 235,
-            "w": 285,
-            "h": 95,
-            "title": "Structural Corridor Bottlenecks",
+            "x": 815,
+            "y": 342,
+            "w": 240,
+            "h": 105,
+            "title": "Main Corridor Bottlenecks",
             "lines": [
-              "\u2022 Red 'Stacking Dwell' consumes scarce port land & berth capacity.",
-              "\u2022 Mixed consists require 18\u201324h reclassification at inland marshalling yards."
+              "\u2022 Red 'Yard Dwell' ties up port space & cash.",
+              "\u2022 Mixed trains lose 18\u201324h at inland yards."
             ]
           },
           {
             "x": 455,
-            "y": 540,
-            "w": 235,
-            "h": 44,
-            "title": "Driver Shortage Exposure",
+            "y": 532,
+            "w": 230,
+            "h": 48,
+            "title": "Driver & Truck Pressure",
             "lines": [
-              "Long-haul HGV drayage from seaports exacerbates EU driver shortage & highway congestion."
+              "Long port truck runs worsen driver shortages."
             ]
           }
         ],
         "phase_2": [
           {
-            "x": 585,
-            "y": 50,
-            "w": 285,
-            "h": 165,
-            "title": "Phase 2: Federated PCS & Regional Drayage Pools",
+            "x": 815,
+            "y": 152,
+            "w": 240,
+            "h": 175,
+            "title": "Phase 2: Shared Data & Inland Pools",
             "lines": [
-              "1. Interconnect Port Community Systems (Portbase) with Inland Hubs",
-              "2. Standardize electronic freight data exchange ahead of Jul 2027 eFTI mandate",
-              "3. Establish dedicated chassis & zero-emission tractor pools at dry ports",
-              "4. Guarantee <30 min gate turnaround at inland trimodal terminals",
-              "5. Shift medium-distance corridor volumes from HGV to rail (550 km breakeven)"
+              "1. Link port systems with inland dry ports",
+              "2. Align digital freight data ahead of July 2027",
+              "3. Set up local truck & chassis pools at hubs",
+              "4. Target <30 min inland gate turnaround",
+              "5. Rail breakeven drops toward 550 km"
             ]
           },
           {
             "x": 455,
-            "y": 540,
-            "w": 235,
+            "y": 532,
+            "w": 230,
             "h": 48,
-            "title": "Regional Driver Retention",
+            "title": "Predictable Local Shifts",
             "lines": [
-              "Dedicated inland drayage pools enable predictable regional shuttle shifts (<195 km radius)."
+              "Inland truck pools keep short-haul runs local."
             ]
           }
         ],
         "phase_3": [
           {
-            "x": 140,
-            "y": 165,
-            "w": 125,
-            "h": 75,
-            "title": "ULCV Rail Call Benchmark",
+            "x": 142,
+            "y": 162,
+            "w": 116,
+            "h": 78,
+            "title": "Ship Rail Cohort",
             "lines": [
-              "2,792 TEU Rail Call",
+              "2,792 TEU Cohort",
               "1,500 Containers",
-              "33x 740m Block Trains"
+              "33x 740m Trains"
             ]
           },
           {
-            "x": 140,
-            "y": 350,
-            "w": 220,
-            "h": 115,
-            "title": "T-5 eFTI & NCTS Pre-Clearance",
+            "x": 142,
+            "y": 352,
+            "w": 215,
+            "h": 118,
+            "title": "T-5 Pre-Clearance",
             "lines": [
-              "\u2022 EU 2020/1056 eFTI token validated 120h before berth",
-              "\u2022 UCC NCTS Phase 5 T1 transit customs pre-cleared at sea",
-              "\u2022 TAF-TSI wagon allocation locked prior to STS discharge",
-              "\u2022 Pure single-zone consists formed for Duisburg, Vienna & Budapest"
+              "\u2022 Digital freight & customs cleared at T-5",
+              "\u2022 Rail slots locked before unloading starts",
+              "\u2022 Pure destination blocks for inland hubs",
+              "\u2022 Cuts re-sorting at Core Inland Hub"
             ]
           },
           {
-            "x": 585,
-            "y": 50,
-            "w": 285,
-            "h": 165,
-            "title": "CEF III Software Multiplier on Existing Steel",
+            "x": 815,
+            "y": 152,
+            "w": 240,
+            "h": 175,
+            "title": "Scheduled Trains on Existing Track",
             "lines": [
-              "1. T-5 Days at Sea: Crystallize eFTI, ICS2, NCTS T1 & rail slot token",
-              "2. Quayside Discharge: 4 STS cranes @ 32 moves/hr (11.72h cohort)",
-              "3. Dispatch 33 synchronized 740m block trains on ERTMS green-wave slots",
-              "4. Extract +24% effective capacity on Emmerich\u2013Oberhausen & Karlsruhe\u2013Basel",
-              "5. Decades ahead of 2035+ civil works completion"
+              "1. T-5 at Sea: Clear freight & customs early",
+              "2. Unload: 4 cranes @ 32 moves/hr (11.7h cohort)",
+              "3. Run 33 scheduled 740m corridor trains",
+              "4. Boost effective capacity on busy routes",
+              "5. Works ahead of new track construction"
             ]
           },
           {
-            "x": 675,
-            "y": 230,
-            "w": 255,
-            "h": 95,
-            "title": "Zero-Shunt Corridor Relay (TEN-T Article 19)",
+            "x": 815,
+            "y": 342,
+            "w": 240,
+            "h": 110,
+            "title": "Fast Hub Switch",
             "lines": [
-              "\u2022 Block trains bypass intermediate marshalling humps completely",
-              "\u2022 20-minute block decouple at Core Hub; downstream block passes through",
-              "\u2022 Eliminates border administrative dwell across DE/AT/CZ/PL/HU/RO"
+              "\u2022 Trains arrive sorted by destination block",
+              "\u2022 Quick uncouple/couple (<20 min)",
+              "\u2022 Downstream cars pass straight through"
             ]
           }
         ],
         "phase_4": [
           {
-            "x": 575,
-            "y": 50,
-            "w": 295,
-            "h": 155,
-            "title": "Phase 4: Full ZeST \u2014 Origin Zone-Stowage & Direct Transfer",
+            "x": 815,
+            "y": 152,
+            "w": 240,
+            "h": 175,
+            "title": "Phase 4: Origin Zone Stowage",
             "lines": [
-              "1. Origin stowage grouped by EU Inland Zone + Weight Class",
-              "   (4th-Tensor CSPP preserves full vessel hydrostatic stability)",
-              "2. ULCV unloads BY BATCH directly onto on-dock 740m rail consists",
-              "3. Seaport dwell collapses from 57.39h to 4.43h (0 yard re-handles)",
-              "4. Non-compliant / customs-flagged tail isolated to Exception Buffer"
+              "1. Group containers at origin by zone & weight",
+              "2. Unload by batch straight onto 740m trains",
+              "3. Port dwell drops from ~57.4h to ~4.4h",
+              "4. Exceptions route to separate hold lane"
             ]
           },
           {
-            "x": 140,
-            "y": 350,
-            "w": 220,
-            "h": 115,
-            "title": "Port & Climate Impact (EU Green Deal)",
+            "x": 142,
+            "y": 352,
+            "w": 215,
+            "h": 118,
+            "title": "Corridor & Emissions Gain",
             "lines": [
-              "\u2022 20\u201330% reduction in gross mega-ship berth time",
-              "\u2022 Rail-over-road breakeven collapses to 195 km",
-              "\u2022 Displaces long-haul HGV & short-haul intra-EU air freight",
-              "\u2022 Immediately deployable under CEF III Digital Transport priorities"
+              "\u2022 20\u201330% shorter ship berth turnaround",
+              "\u2022 Rail breakeven reaches ~195 km",
+              "\u2022 Shifts long-haul road freight onto rail",
+              "\u2022 Zero new concrete required"
             ]
           },
           {
-            "x": 140,
-            "y": 500,
+            "x": 142,
+            "y": 498,
             "w": 265,
-            "h": 52,
-            "title": "Port Hinterland De-Congestion",
+            "h": 54,
+            "title": "Cleaner Port Gates",
             "lines": [
-              "Seaport HGV gate traffic restricted to local port-city zone & expedited exceptions only."
+              "Port trucking is limited to local deliveries & exceptions."
             ]
           }
         ]
@@ -1029,10 +1005,10 @@
   "phases": [
     {
       "id": "phase_1",
-      "tab_label": "Phase 1: Legacy Baseline (750 km)",
+      "tab_label": "Phase 1: Baseline (750 km)",
       "breakeven": "750 km",
-      "breakeven_sub": "(~465 mi Legacy EU Baseline)",
-      "dwell_kpi": "57.39h Seaport Dwell | 2.4 Re-Handles",
+      "breakeven_sub": "(Legacy Baseline)",
+      "dwell_kpi": "~57.4h Port Dwell | ~2.4 Re-Handles",
       "boxes": [
         {
           "id": "reg",
@@ -1253,7 +1229,9 @@
           "to": "otr",
           "type": "phys_heavy",
           "orth": "vh",
-          "label": "Heavy Long-Haul Seaport OTR", "labelX": 355, "labelY": 498
+          "label": "Long-Haul Port Trucking",
+          "labelX": 355,
+          "labelY": 498
         },
         {
           "from": "make1",
@@ -1306,49 +1284,48 @@
       ],
       "callouts": [
         {
-          "x": 605,
-          "y": 55,
-          "w": 265,
-          "h": 170,
-          "title": "Phase 1: Baseline Site Survey & Batch Audit",
+          "x": 815,
+          "y": 152,
+          "w": 240,
+          "h": 175,
+          "title": "Phase 1: Baseline Audit & Friction Map",
           "lines": [
-            "1. Map existing End-to-End Intermodal process",
-            "2. Confirm access to container registry at each step",
-            "3. Focus on areas where we control our own destiny",
-            "4. Compare Intermodal to sequential industrial batch flow",
-            "5. Formulate vision of decoupled cut-through process",
-            "6. Target Low- / No-Capital process improvements first"
+            "1. Map existing end-to-end intermodal flow",
+            "2. Check container status access at every step",
+            "3. Focus on bottlenecks within operational control",
+            "4. Treat intermodal flow like batch manufacturing",
+            "5. Target zero- and low-cost process fixes first"
           ]
         },
         {
-          "x": 605,
-          "y": 240,
-          "w": 265,
-          "h": 95,
+          "x": 815,
+          "y": 342,
+          "w": 240,
+          "h": 105,
           "title": "Key Bottleneck Diagnosis",
           "lines": [
-            "1. Red 'Aggregate' points = pure queueing latency (57.39h dwell & 2.4 yard re-handles at Seaport).",
-            "2. 'Transition' points require marshalling & re-sorting."
+            "\u2022 Red 'Aggregate' steps = pure yard waiting (~57.4h dwell & ~2.4 re-handles).",
+            "\u2022 'Transition' steps require slow railcar re-sorting."
           ]
         },
         {
-          "x": 465,
-          "y": 545,
-          "w": 225,
-          "h": 42,
+          "x": 455,
+          "y": 532,
+          "w": 230,
+          "h": 48,
           "title": "Drayage Constraint",
           "lines": [
-            "The pool of trucks, chassis & drivers matters in all cases."
+            "Available trucks, chassis & drivers limit throughput in every phase."
           ]
         }
       ]
     },
     {
       "id": "phase_2",
-      "tab_label": "Phase 2: Control Plane & Truck Pools (550 km)",
+      "tab_label": "Phase 2: Live Status & Truck Pools (550 km)",
       "breakeven": "550 km",
       "breakeven_sub": "(Inland Quick-Turn Enabled)",
-      "dwell_kpi": "Data Link Works: Always | Managed Dry-Port Drayage",
+      "dwell_kpi": "Live Status Connected | Managed Inland Truck Pools",
       "boxes": [
         {
           "id": "reg",
@@ -1363,7 +1340,7 @@
           "lane": 0,
           "x": 415,
           "w": 105,
-          "text": "eFTI Database",
+          "text": "Status Hub",
           "style": "db_box"
         },
         {
@@ -1675,37 +1652,37 @@
       ],
       "callouts": [
         {
-          "x": 605,
-          "y": 55,
-          "w": 270,
-          "h": 165,
-          "title": "Phase 2: Statistical Control & Registry Database",
+          "x": 815,
+          "y": 152,
+          "w": 240,
+          "h": 175,
+          "title": "Phase 2: Live Status & Inland Truck Pools",
           "lines": [
-            "1. Measure system timing & variability across all nodes",
-            "2. Establish federated eFTI / PCS Registry Database",
-            "3. Confirm Seaport & Dry Port real-time database access",
-            "4. Deploy dedicated Truck, Chassis & Driver Pools at Inland Ports 1 & 2",
-            "5. Execute PDCA cycles on dry-port gate turnaround"
+            "1. Measure timing & variability at every hub",
+            "2. Connect shared digital freight status hub",
+            "3. Give seaport & dry ports live status access",
+            "4. Pre-stage truck, chassis & driver pools",
+            "5. Cut inland gate turnaround under 30 min"
           ]
         },
         {
-          "x": 465,
-          "y": 540,
+          "x": 455,
+          "y": 532,
           "w": 230,
           "h": 48,
           "title": "Inland Quick-Turn Enabled",
           "lines": [
-            "Truck, Chassis & Driver Pool is adequate for <30 min quick-turn processing at the inland dry ports."
+            "Dedicated truck & chassis pools enable <30 min turns at inland hubs."
           ]
         }
       ]
     },
     {
       "id": "phase_3",
-      "tab_label": "Phase 3: Seaport T-5 Sort & Scheduled Consists (320 km)",
+      "tab_label": "Phase 3: T-5 Sort & Scheduled Trains (320 km)",
       "breakeven": "320 km",
-      "breakeven_sub": "(PoD Batch Sort + Pass-Through)",
-      "dwell_kpi": "T-5 Pre-Cleared Sort | Zero-Shunt Dry Port Pass-Through",
+      "breakeven_sub": "(Arrival Batch Sort + Pass-Through)",
+      "dwell_kpi": "T-5 Pre-Cleared Sort | Fast Inland Hub Pass-Through",
       "boxes": [
         {
           "id": "reg",
@@ -1719,8 +1696,8 @@
           "id": "db",
           "lane": 0,
           "x": 395,
-          "w": 110,
-          "text": "eFTI Token DB",
+          "w": 115,
+          "text": "T-5 Clearance Hub",
           "style": "db_box"
         },
         {
@@ -1928,7 +1905,7 @@
           "to": "agg2",
           "type": "pink_ctrl",
           "orth": "d",
-          "label": "T-5 Token"
+          "label": "T-5 Ready"
         },
         {
           "from": "db",
@@ -2059,67 +2036,65 @@
       ],
       "callouts": [
         {
-          "x": 140,
-          "y": 165,
-          "w": 115,
-          "h": 75,
-          "title": "EU Mega-Ship Cohort",
+          "x": 142,
+          "y": 162,
+          "w": 116,
+          "h": 78,
+          "title": "Mega-Ship Cohort",
           "lines": [
-            "2,792 TEU Rail Cohort",
+            "2,792 TEU Cohort",
             "1,500 Containers",
             "33 Block Trains (740m)"
           ]
         },
         {
-          "x": 140,
-          "y": 350,
-          "w": 220,
-          "h": 115,
-          "title": "PoD Sort & Batch \u2014 Go Live",
+          "x": 142,
+          "y": 352,
+          "w": 215,
+          "h": 118,
+          "title": "Arrival Sort & Batch \u2014 Live",
           "lines": [
-            "\u2022 Yard configured for T-5 pre-cleared batching",
-            "\u2022 740m train loaded by Zone batch allocation",
-            "\u2022 Partial loads separated by railcar block",
-            "\u2022 All Zone A (Duisburg) boxes together",
-            "\u2022 All Zone B (Mannheim/Vienna) boxes together"
+            "\u2022 Yard groups T-5 cleared boxes by zone",
+            "\u2022 740m trains built in destination blocks",
+            "\u2022 Zone A boxes grouped together",
+            "\u2022 Zone B boxes pass straight through"
           ]
         },
         {
-          "x": 595,
-          "y": 50,
-          "w": 275,
-          "h": 165,
-          "title": "Phase 3: Master Cadence & Scheduling",
+          "x": 815,
+          "y": 152,
+          "w": 240,
+          "h": 175,
+          "title": "Phase 3: Master Schedule",
           "lines": [
-            "1. T-5 Days at Sea: Crystallize eFTI + NCTS T1 tokens",
-            "2. Vessel Discharge: 4 STS cranes @ 32 moves/hr",
-            "   = 11.72h per 1,500-box rail cohort",
-            "3. Schedule 33 fixed-slot 740m train departures",
-            "4. Synchronize corridor transit & T-2h geofence",
-            "5. Lock inland distribution & customer arrival window"
+            "1. T-5 at Sea: Clear freight & customs early",
+            "2. Unload: 4 cranes @ 32 moves/hr (11.7h cohort)",
+            "3. Run 33 fixed-clock 740m train departures",
+            "4. Alert inland trucks 2h pre-arrival",
+            "5. Lock reliable customer delivery windows"
           ]
         },
         {
-          "x": 675,
-          "y": 230,
-          "w": 255,
-          "h": 95,
-          "title": "Cut-Through Switch at Inland Port 1",
+          "x": 815,
+          "y": 342,
+          "w": 240,
+          "h": 110,
+          "title": "Fast Hub Switch at Dry Port 1",
           "lines": [
-            "\u2022 Train arrives sorted by destination block",
-            "\u2022 Simple decouple\u2013couple step (<20 min)",
-            "\u2022 Marshalling / shunting activity eliminated",
-            "\u2022 Zone B railcar segment is pure pass-through"
+            "\u2022 Trains arrive grouped by destination block",
+            "\u2022 Quick uncouple/couple (<20 min)",
+            "\u2022 Slow yard re-sorting eliminated",
+            "\u2022 Zone B cars pass through untouched"
           ]
         }
       ]
     },
     {
       "id": "phase_4",
-      "tab_label": "Phase 4: Full ZeST \u2014 Origin Pre-Sorted (195 km)",
+      "tab_label": "Phase 4: Full Flow \u2014 Origin Sorted (195 km)",
       "breakeven": "195 km",
-      "breakeven_sub": "(~120 mi ZeST Cut-Through Target)",
-      "dwell_kpi": "4.43h Seaport Dwell | 0 Re-Handles | 20\u201330% Berth Reduction",
+      "breakeven_sub": "(Target Direct Flow)",
+      "dwell_kpi": "~4.4h Port Dwell | 0 Re-Handles | 20\u201330% Shorter Berth Stay",
       "boxes": [
         {
           "id": "reg",
@@ -2134,15 +2109,15 @@
           "lane": 0,
           "x": 275,
           "w": 95,
-          "text": "Origin eFTI DB",
+          "text": "Origin Hub",
           "style": "db_box"
         },
         {
           "id": "db2",
           "lane": 0,
           "x": 425,
-          "w": 100,
-          "text": "EU SDN Token DB",
+          "w": 105,
+          "text": "EU Clearance Hub",
           "style": "db_box"
         },
         {
@@ -2370,7 +2345,7 @@
           "to": "sort1",
           "type": "pink_ctrl",
           "orth": "d",
-          "label": "4th-Tensor Stow"
+          "label": "Zone Stow"
         },
         {
           "from": "db2",
@@ -2438,7 +2413,7 @@
           "to": "sort2",
           "type": "phys_fast",
           "orth": "vh",
-          "label": "Quay-to-Rail (4.43h)"
+          "label": "Quay-to-Rail (~4.4h)"
         },
         {
           "from": "unload",
@@ -2503,47 +2478,46 @@
       ],
       "callouts": [
         {
-          "x": 575,
-          "y": 50,
-          "w": 295,
-          "h": 150,
-          "title": "Phase 4: Full ZeST (Port of Origin Pre-Sorted)",
+          "x": 815,
+          "y": 152,
+          "w": 240,
+          "h": 175,
+          "title": "Phase 4: Full Flow (Origin Sorted)",
           "lines": [
-            "1. Ship load sorted & batched at Port of Origin (SORT)",
-            "   using 4th-Tensor Weight-Zone Equivalence Classes",
-            "2. Vessel arrives segmented by EU Inland Destination Zone",
-            "3. Unloaded BY BATCH directly onto 740m Block Trains",
-            "   (57.39h stack eliminated -> 4.43h direct transfer)",
-            "4. Uncrystallized tail isolated to Exception Buffer"
+            "1. Group containers at origin by zone & weight",
+            "2. Vessel arrives sorted by inland destination",
+            "3. Unload by batch straight onto 740m trains (~57.4h cut to ~4.4h)",
+            "4. Route exceptions to separate hold lane"
           ]
         },
         {
-          "x": 140,
-          "y": 350,
-          "w": 220,
-          "h": 115,
-          "title": "Zero-Stack Direct Transfer",
+          "x": 142,
+          "y": 352,
+          "w": 215,
+          "h": 118,
+          "title": "Direct Batch Transfer",
           "lines": [
-            "\u2022 Ship unloaded BY BATCH to designated trains",
-            "\u2022 20\u201330% reduction in gross vessel berth time",
-            "\u2022 0 yard re-handles on pre-cleared containers",
-            "\u2022 Zone A & Zone B blocks depart on green-wave slots"
+            "\u2022 Ship unloads by batch to waiting trains",
+            "\u2022 20\u201330% shorter ship berth stay",
+            "\u2022 Zero yard re-handles on cleared boxes",
+            "\u2022 Zone A & B blocks depart on schedule"
           ]
         },
         {
-          "x": 140,
-          "y": 500,
+          "x": 142,
+          "y": 498,
           "w": 265,
-          "h": 52,
-          "title": "Long-Haul Seaport OTR Eliminated",
+          "h": 54,
+          "title": "Long-Haul Port Trucking Cut",
           "lines": [
-            "Trucking out of the Seaport is for Local port-city delivery and Expedited Exception Tail ONLY."
+            "Trucks leaving the port serve local deliveries & exceptions only."
           ]
         }
       ]
     }
   ]
 };
+
         const canvasCfg = schema.metadata.canvas;
         const LANE_H = canvasCfg.lane_height;
         const SVG_W = canvasCfg.svg_width;
@@ -2556,7 +2530,7 @@
         let currentZoom = 100;
 
         function adjustZoom(delta) {
-            currentZoom = Math.min(220, Math.max(55, currentZoom + delta));
+            currentZoom = Math.min(200, Math.max(60, currentZoom + delta));
             applyZoom();
         }
 
@@ -2568,17 +2542,9 @@
         function applyZoom() {
             document.getElementById("zoom-readout").textContent = currentZoom === 100 ? "Fit" : currentZoom + "%";
             document.querySelectorAll("svg.swimlane-svg").forEach(svg => {
-                svg.style.maxHeight = currentZoom === 100 ? "78vh" : "none";
-                svg.style.width = currentZoom + "%";
+                svg.style.width = currentZoom === 100 ? "100%" : currentZoom + "%";
             });
         }
-
-        window.addEventListener("wheel", (e) => {
-            if (e.ctrlKey || e.metaKey) {
-                e.preventDefault();
-                adjustZoom(e.deltaY < 0 ? 10 : -10);
-            }
-        }, { passive: false });
 
         function getLaneTheme(laneIdx, defaultLane, pCfg) {
             if (!pCfg.laneThemes) {
@@ -2610,45 +2576,22 @@
             const pCfg = schema.personas[currentStyle];
             let svg = `<svg class="swimlane-svg" viewBox="0 0 ${SVG_W} ${SVG_H}" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg">`;
 
-            svg += `
-            <defs>
-                <filter id="shadow" x="-5%" y="-5%" width="110%" height="115%">
-                    <feDropShadow dx="1" dy="2" stdDeviation="2" flood-opacity="0.22"/>
-                </filter>
-                <marker id="arrow-data" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-                    <path d="M 0 1 L 10 5 L 0 9 z" fill="#2563eb"/>
-                </marker>
-                <marker id="arrow-pink_ctrl" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-                    <path d="M 0 1 L 10 5 L 0 9 z" fill="${pCfg.ctrlLinkColor}"/>
-                </marker>
-                <marker id="arrow-phys" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-                    <path d="M 0 1 L 10 5 L 0 9 z" fill="#1e3a8a"/>
-                </marker>
-                <marker id="arrow-phys_heavy" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-                    <path d="M 0 1 L 10 5 L 0 9 z" fill="#dc2626"/>
-                </marker>
-                <marker id="arrow-phys_fast" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-                    <path d="M 0 1 L 10 5 L 0 9 z" fill="#059669"/>
-                </marker>
-                <marker id="arrow-phys_yellow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-                    <path d="M 0 1 L 10 5 L 0 9 z" fill="${pCfg.secondaryRailColor}"/>
-                </marker>
-                <marker id="arrow-phys_dashed" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-                    <path d="M 0 1 L 10 5 L 0 9 z" fill="#d97706"/>
-                </marker>
-            </defs>`;
+            svg += `<defs>`;
+            ["data", "pink_ctrl", "phys", "phys_heavy", "phys_fast", "phys_yellow", "phys_dashed"].forEach(t => {
+                const col = getLinkStyle(t, pCfg).color;
+                svg += `<marker id="arrow-${t}" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="${col}"/></marker>`;
+            });
+            svg += `</defs>`;
 
             schema.lanes.forEach((lane, i) => {
                 const y = i * LANE_H;
                 const theme = getLaneTheme(i, lane, pCfg);
                 const lines = (pCfg.laneNames[i] || lane.name).split("\n");
-
                 svg += `<rect x="0" y="${y}" width="${LABEL_COL_W}" height="${LANE_H}" fill="${theme.label_bg}" stroke="#64748b" stroke-width="0.8"/>`;
                 svg += `<rect x="${LABEL_COL_W}" y="${y}" width="${SVG_W - LABEL_COL_W}" height="${LANE_H}" fill="${theme.bg}" stroke="${theme.borderColor}" stroke-width="0.7"/>`;
-
                 lines.forEach((lineText, idx) => {
                     const ty = y + (lines.length === 1 ? 28 : (idx === 0 ? 20 : 34));
-                    svg += `<text x="${LABEL_COL_W - 8}" y="${ty}" text-anchor="end" fill="${theme.textColor}" font-size="9.6" font-weight="${idx === 0 ? '700' : '500'}">${lineText}</text>`;
+                    svg += `<text x="${LABEL_COL_W - 8}" y="${ty}" text-anchor="end" fill="${theme.textColor}" font-size="9.5" font-weight="${idx === 0 ? '700' : '500'}">${lineText}</text>`;
                 });
             });
 
@@ -2672,10 +2615,8 @@
                 const src = boxMap[lk.from];
                 const dst = boxMap[lk.to];
                 if (!src || !dst) return;
-
                 const st = getLinkStyle(lk.type, pCfg);
                 let d = "";
-
                 if (lk.orth === "h") {
                     const x1 = src.cx < dst.cx ? src.x + src.w : src.x;
                     const x2 = src.cx < dst.cx ? dst.x : dst.x + dst.w;
@@ -2699,44 +2640,34 @@
                     const y2 = src.cy < dst.cy ? dst.y : dst.y + dst.h;
                     d = `M ${src.cx} ${y1} L ${dst.cx} ${y2}`;
                 }
-
                 const dashAttr = st.dash ? `stroke-dasharray="${st.dash}"` : "";
                 svg += `<path d="${d}" fill="none" stroke="${st.color}" stroke-width="${st.width}" ${dashAttr} marker-end="url(#arrow-${lk.type})"/>`;
-
                 if (lk.label) {
                     const mx = lk.labelX !== undefined ? lk.labelX : (src.cx + dst.cx) / 2 + 5;
                     const my = lk.labelY !== undefined ? lk.labelY : (src.cy + dst.cy) / 2;
-                    svg += `<rect x="${mx - 4}" y="${my - 9}" width="${lk.label.length * 5.4 + 8}" height="13" rx="3" fill="rgba(255,255,255,0.94)" stroke="${st.color}" stroke-width="0.8"/>`;
-                    svg += `<text x="${mx}" y="${my}" fill="${st.color}" font-size="8.8" font-weight="700">${lk.label}</text>`;
+                    svg += `<rect x="${mx - 4}" y="${my - 9}" width="${lk.label.length * 5.3 + 8}" height="13" rx="3" fill="rgba(255,255,255,0.95)" stroke="${st.color}" stroke-width="0.8"/>`;
+                    svg += `<text x="${mx}" y="${my}" fill="${st.color}" font-size="8.6" font-weight="700">${lk.label}</text>`;
                 }
             });
 
             Object.values(boxMap).forEach(b => {
                 const st = pCfg.boxStyles[b.style] || pCfg.boxStyles["std"];
-                svg += `<rect x="${b.x}" y="${b.y}" width="${b.w}" height="${b.h}" rx="${st.rx}" fill="${st.fill}" stroke="${st.stroke}" stroke-width="1.5" filter="url(#shadow)"/>`;
-                svg += `<text x="${b.cx}" y="${b.cy + 3.5}" text-anchor="middle" fill="${st.text}" font-size="10.2" font-weight="${st.weight}">${b.displayText}</text>`;
+                svg += `<rect x="${b.x}" y="${b.y}" width="${b.w}" height="${b.h}" rx="${st.rx}" fill="${st.fill}" stroke="${st.stroke}" stroke-width="1.5"/>`;
+                svg += `<text x="${b.cx}" y="${b.cy + 3.5}" text-anchor="middle" fill="${st.text}" font-size="10" font-weight="${st.weight}">${b.displayText}</text>`;
             });
 
             const activeCallouts = (pCfg.callouts && pCfg.callouts[phase.id]) ? pCfg.callouts[phase.id] : (phase.callouts || []);
             activeCallouts.forEach(c => {
                 const linesHtml = c.lines.map(ln => `<div class="callout-line">${ln}</div>`).join("");
-                svg += `
-                <foreignObject x="${c.x}" y="${c.y * (LANE_H / 50)}" width="${c.w + 18}" height="${c.h + 14}">
-                    <div xmlns="http://www.w3.org/1999/xhtml" class="callout-card callout-${currentStyle}">
-                        <div class="callout-title">${c.title}</div>
-                        ${linesHtml}
-                    </div>
-                </foreignObject>`;
+                svg += `<foreignObject x="${c.x}" y="${c.y}" width="${c.w}" height="${c.h}"><div xmlns="http://www.w3.org/1999/xhtml" class="callout-card callout-${currentStyle}"><div class="callout-title">${c.title}</div>${linesHtml}</div></foreignObject>`;
             });
 
-            svg += `
-            <g filter="url(#shadow)">
-                <rect x="922" y="60" width="146" height="72" rx="6" fill="${pCfg.badgeBg}" stroke="${pCfg.badgeBorder}" stroke-width="1.8"/>
-                <text x="995" y="79" text-anchor="middle" fill="#e2e8f0" font-size="9.5" font-weight="600">${pCfg.badgeHeader1}</text>
-                <text x="995" y="92" text-anchor="middle" fill="#e2e8f0" font-size="9.5" font-weight="600">${pCfg.badgeHeader2}</text>
-                <text x="995" y="113" text-anchor="middle" fill="${pCfg.badgeValColor}" font-size="15.5" font-weight="800">${phase.breakeven}</text>
-                <text x="995" y="125" text-anchor="middle" fill="#cbd5e1" font-size="8.2">${phase.breakeven_sub}</text>
-            </g></svg>`;
+            svg += `<rect x="922" y="56" width="146" height="74" rx="6" fill="${pCfg.badgeBg}" stroke="${pCfg.badgeBorder}" stroke-width="1.8"/>`;
+            svg += `<text x="995" y="75" text-anchor="middle" fill="#e2e8f0" font-size="9.2" font-weight="600">${pCfg.badgeHeader1}</text>`;
+            svg += `<text x="995" y="88" text-anchor="middle" fill="#e2e8f0" font-size="9.2" font-weight="600">${pCfg.badgeHeader2}</text>`;
+            svg += `<text x="995" y="109" text-anchor="middle" fill="${pCfg.badgeValColor}" font-size="15" font-weight="800">${phase.breakeven}</text>`;
+            svg += `<text x="995" y="122" text-anchor="middle" fill="#cbd5e1" font-size="8.2">${phase.breakeven_sub}</text>`;
+            svg += `</svg>`;
             return svg;
         }
 
@@ -2745,7 +2676,6 @@
             const pCfg = schema.personas[currentStyle];
             document.getElementById("main-title").textContent = pCfg.title;
             document.getElementById("main-subtitle").textContent = pCfg.subtitle;
-
             Object.keys(schema.personas).forEach(k => {
                 const btn = document.getElementById("btn-style-" + k);
                 btn.className = "style-btn" + (k === styleKey ? " active-" + k : "");
@@ -2757,22 +2687,14 @@
             currentMode = mode;
             const root = document.getElementById("diagrams-root");
             root.innerHTML = "";
-
             document.querySelectorAll(".tab-btn").forEach(btn => {
                 btn.classList.toggle("active", btn.dataset.mode === mode);
             });
-
             const phasesToRender = mode === "all" ? schema.phases : schema.phases.filter(p => p.id === mode);
             phasesToRender.forEach(p => {
                 const card = document.createElement("div");
                 card.className = "stage-container";
-                card.innerHTML = `
-                    <div class="stage-header">
-                        <div class="phase-name">${p.tab_label} — [${currentStyle.toUpperCase()} VIEW]</div>
-                        <div class="phase-kpi">${p.dwell_kpi}</div>
-                    </div>
-                    <div class="svg-viewport">${renderPhaseSVG(p)}</div>
-                `;
+                card.innerHTML = `<div class="stage-header"><div class="phase-name">${p.tab_label}</div><div class="phase-kpi">${p.dwell_kpi}</div></div><div class="svg-viewport">${renderPhaseSVG(p)}</div>`;
                 root.appendChild(card);
             });
             applyZoom();
@@ -2801,7 +2723,7 @@
         const allBtn = document.createElement("button");
         allBtn.className = "tab-btn";
         allBtn.dataset.mode = "all";
-        allBtn.textContent = "Show All 4 Phases";
+        allBtn.textContent = "All 4 Phases";
         allBtn.onclick = () => selectView("all");
         ctrlBar.appendChild(allBtn);
 

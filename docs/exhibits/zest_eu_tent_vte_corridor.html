@@ -710,7 +710,7 @@
       "id": "M1",
       "name": "Export Registration, Fleet Binding & Origin Custody",
       "state": "CONSIGNMENT_REGISTERED",
-      "riho_ts": "t_i0 \u2014 Economic Commitment & Start of Working-Capital Exposure (D_i)",
+      "riho_ts": "Order & Booking — Start of Cash Tied Up in Shipment & Payment",
       "release_type": "Commercial Commitment + Container-Owner Telemetry Subscription",
       "transition": "Export Consignment (L1) \u2192 ICS2 / DCSA eBL (L0) & Origin Staging (L2)",
       "cardinality": "1 Sales/Transport Contract \u2194 1..N eFTI Consignments \u2194 1..M ISO 6346 Containers (BIC BoxTech + vLEI Bound)",
@@ -736,7 +736,7 @@
       "id": "M2",
       "name": "Vessel Stowage & On-Board Attestation",
       "state": "ON_BOARD_VERIFIED",
-      "riho_ts": "t_i1a \u2014 Origin Physical Event & Transferable Title Issuance",
+      "riho_ts": "Origin Load & Digital Title — Container Loaded & Title Record Issued",
       "release_type": "Documentary Title Control (eBL/eNCD) + EU Pre-Arrival Security",
       "transition": "Zone Bay Stow (L3) \u2192 Deep-Sea Voyage (L4) \u2192 Origin PCS (L0)",
       "cardinality": "1 ULCV Voyage \u2194 N Master/House eBLs (eNCDs) \u2194 M ISO 6346 Containers \u2194 K EU ICS2 ENS Filings",
@@ -762,7 +762,7 @@
       "id": "M3",
       "name": "T-5 Pre-Clearance & EU Port Ingress",
       "state": "REGULATORY_RELEASE_VERIFIED",
-      "riho_ts": "t_i1b \u2192 t_i2 \u2014 Pre-Arrival Regulatory Release & Marine Terminal IN/OUT",
+      "riho_ts": "Pre-Arrival Clearance & Port Turnaround — Customs Release & Port Gate In/Out",
       "release_type": "Synchronized T-5 Gate: Regulatory (Customs T1) + Commercial (Carrier Pin) + Rail Slot",
       "transition": "EU eFTI Gate (L0) \u2192 Direct STS-to-Rail (L5) \u2192 0.28h Gate (L6)",
       "cardinality": "1 ISO 6346 Container \u2194 1..K Customs NCTS T1 MRNs \u2194 1 eFTI UIL (B2A + Selective B2B) \u2194 1 Portbase Token",
@@ -788,7 +788,7 @@
       "id": "M4",
       "name": "TEN-T Block Train Handover & Dry Port 1",
       "state": "CUSTODY_TRANSFERRED_HUB_1",
-      "riho_ts": "t_i1c \u2014 Corridor Custody Handover & Dry Port 1 Set-Out",
+      "riho_ts": "Rail Handover & First Inland Hub — Train Custody Transfer & Hub 1 Drop",
       "release_type": "Intermodal Rail Custody & Hub 1 Siding Set-Out",
       "transition": "Green-Wave Consist (L6) \u2192 RFC Slot Leg 1 (L7) \u2192 15m Siding Drop (L8: Dry Port 1)",
       "cardinality": "1 TAF-TSI 740m Train Path \u2194 35\u201355 Wagons \u2194 70\u2013108 TEU (Zone A Drop Block + Zone B Pass-Through Block)",
@@ -814,7 +814,7 @@
       "id": "M5",
       "name": "Border Crossing & Multi-Hub Rail Relay",
       "state": "BORDER_CLEARED_HUB_2_ARRIVED",
-      "riho_ts": "t_i1d \u2014 Non-Stop Cross-Border NAP Verification & Dry Port 2 Arrival",
+      "riho_ts": "Border Check & Second Inland Hub — Cross-Border Check & Hub 2 Arrival",
       "release_type": "Cross-Border Regulatory Continuity & Multi-Hub Relay",
       "transition": "Dry Port 1 Pass-Thru (L8) \u2192 eFTI Border Gate (L7) \u2192 15m Siding Drop (L9: Dry Port 2)",
       "cardinality": "1 Cross-Border Train Consist \u2194 Multi-State eFTI NAP Federated Query (DE\u2192AT/CZ/PL/HU/RO) \u2194 N Active NCTS T1 Bonds",
@@ -840,7 +840,7 @@
       "id": "M6",
       "name": "Dock Handheld ePOD, Fleet Stop-Clock & VTE Trigger",
       "state": "DELIVERY_VTE_CRYSTALLIZED (OR DISPUTE_HOLD)",
-      "riho_ts": "t_i2 \u2192 t_i3 \u2014 Dock Sign-Off Recorded (t_i2) \u2192 Verified Trade Event Crystallized (t_i3)",
+      "riho_ts": "Dock Sign-Off Recorded → Delivery Proof Confirmed (or Dispute Hold)",
       "release_type": "Configurable Contract Trigger: Intact-Seal Dock QES ePOD OR Post-Unstuffing Goods Receipt",
       "transition": "\u226450km EV Dray (L10) \u2192 Dock Handheld ePOD (L11) \u2192 VTE Bridge (L0) [or Claused Dispute Hold]",
       "cardinality": "1 Container Geofence IN + 1 QES Handheld eCMR Sign-Off (+ Optional EN 16931 Match) \u2192 1 VTE Proof + Empty Stop-Clock",
@@ -866,7 +866,7 @@
       "id": "M7",
       "name": "Bank Controls, SCF Discounting & Event-Contingent Settlement",
       "state": "SETTLED_AND_RECONCILED",
-      "riho_ts": "t_i4 \u2192 t_i6 (t_i7) \u2014 Financial Acceptance (D_i^F) \u2192 Settlement (D_i^S) \u2192 Reconciled",
+      "riho_ts": "Bank Approval Gate → Fast Payout Transfer → Account Reconciled",
       "release_type": "Regulated Bank Gate: Direct DAP Payout OR Early SCF Advance (Buyer Keeps Net 30/60)",
       "transition": "VTE Bridge (L0) + Clean Dock ePOD (L11) \u2192 Bank KYC/AML Gate \u2192 SEPA Instant (L12)",
       "cardinality": "1 Active Uncontested VTE Proof \u2192 1 Bank Compliance Decision (D_i^F) \u2192 1 ISO 20022 pain.001 (Init) \u2192 1 pacs.008 (Interbank SEPA Inst) \u2192 1 camt.054 Close",
@@ -877,8 +877,8 @@
         "DORA (Reg. (EU) 2022/2554) ICT Resilience Logs & Optional MiCA EMT Settlement"
       ],
       "stakeholders": {
-        "attestor": "VTE Trust Orchestrator (Supplies Minimal Verified Signal at t_i3)",
-        "verifier": "Buyer's Bank / Trade Lender (Independent KYC/KYB, Sanctions, Credit & Limit Gate at t_i4)",
+        "attestor": "Delivery Proof Service (Shares Minimal Verified Delivery Signal Once Confirmed)",
+        "verifier": "Buyer's Bank / Trade Lender (Independent Compliance, Credit & Limit Check Before Payout)",
         "relying": "Exporter's Bank, Corporate Treasury & Working-Capital Facility"
       },
       "legal_note": "Source Data \u2260 Verified Event \u2260 Financial Instruction: VTE never bypasses regulated bank controls. Supports BOTH direct DAP settlement AND bank-funded Supply-Chain / Receivables Finance\u2014releasing exporter cash in <10s via SEPA Instant while corporate buyers retain Net 30/60 payment terms. Claused M6 signals auto-block payout.",
@@ -892,7 +892,7 @@
       "id": "L12",
       "name": "Lane 12 Architecture: Data Separation & Regulated Bank Execution",
       "state": "SOURCE_DATA != VERIFIED_EVENT != FINANCIAL_INSTRUCTION",
-      "riho_ts": "Decomposition: D_i = D_i^P (Physical) + D_i^V (Verification) + D_i^F (Bank Control) + D_i^S (Settlement)",
+      "riho_ts": "Total Cash Tied Up = Physical Transit & Wait + Document & Delivery Check + Bank Approval + Payout Transfer",
       "release_type": "Brownfield Trade-Finance Interoperability Layer (Vedler Framework)",
       "transition": "Authoritative Source Systems (L1\u2013L11) \u2192 Trust/VTE Layer (L0) \u2192 Regulated Financial Layer (L12)",
       "cardinality": "Zero Raw Dataset Replication: Full shipping/IoT/commercial logs stay at source; only minimal proofs enter Lane 12",
@@ -905,13 +905,13 @@
       "stakeholders": {
         "attestor": "Competent Operational & Regulatory Sources (Carriers, Terminals, Customs, Consignees)",
         "verifier": "Federated VTE Trust Layer (Evidentiary Proof) + Regulated Bank (Financial Acceptance)",
-        "relying": "Exporters (Working-Capital Recycling W_i), Container Owners & Lenders (Lower Spread s_i)"
+        "relying": "Exporters (Faster Cash Turnover), Container Owners & Lenders (Lower Financing Cost)"
       },
-      "legal_note": "Pilot Scope & Institutional Boundary: Scoped initially to Single-Buyer FCL consignments (deferring LCL/HBL forwarder deconsolidation). Layer 2 VTE orchestration can reside in an eIDAS 2.0 QTSP, PCS/eFTI B2B extension, or regulated bank utility\u2014pulling 53h out of D_i^P and days out of D_i^V + D_i^F with zero raw data replication.",
-      "payload_sample": "// End-to-End Latency & Working-Capital Pull\n// W_i = alpha_i * c_i * Q_i * (D_i / 365)\n// 1. ZeST cuts D_i^P (57.4h -> 4.4h port dwell)\n// 2. Handheld eCMR + VTE cuts D_i^V + D_i^F (days -> secs)\n// 3. Claused POD branch isolates dispute risk p_i",
+      "legal_note": "Pilot Scope & Institutional Boundary: Scoped initially to Single-Buyer FCL consignments (deferring LCL/HBL forwarder deconsolidation). Layer 2 VTE orchestration can reside in an eIDAS 2.0 QTSP, PCS/eFTI B2B extension, or regulated bank utility\u2014cutting 53h of physical wait and days of document and bank approval delay with zero raw data copying.",
+      "payload_sample": "{\n  \"plain_english_summary\": \"Faster physical flow + verified dock sign-off releases tied-up cash sooner\",\n  \"port_wait_cut\": \"57.4h -> 4.4h\",\n  \"payout_speed\": \"<10s once bank checks pass\",\n  \"dispute_handling\": \"Damaged/short delivery pauses payout until resolved\"\n}",
       "vsm_contrast": {
-        "baseline": "Async EDI bloats physical dwell (D_i^P), while portal screenshots without bank pass-through leave D_i^F locked (Interface Dominance).",
-        "target": "Source data stays at source: Single-Buyer FCL pilot cuts 53h of D_i^P and unlocks <10s regulated ISO 20022 cash/SCF release."
+        "baseline": "Delayed messages inflate port and yard wait, while disconnected portal receipts leave bank approval stalled.",
+        "target": "Source data stays at source: Single-buyer full-container pilot cuts 53h of port wait and unlocks <10s bank payout or early advance."
       }
     }
   },
@@ -1136,7 +1136,7 @@
           "lane": 12,
           "x": 1252,
           "w": 106,
-          "text": "KYC/AML Gate (Df)",
+          "text": "Bank Approval Gate",
           "style": "bank_box"
         },
         {
@@ -1423,7 +1423,7 @@
             "2. T-5 eFTI + Customs T1 + Carrier Pin: 57.39h \u2192 4.43h dwell (0 digs)",
             "3. Live DCSA v3.0 + eFTI B2B status across FCL port, rail & border",
             "4. Handheld QES eCMR fires VTE + stops empty container detention clock",
-            "5. Bank Gate (D_i^F): <10s SEPA Instant OR early SCF advance (Net 30/60)"
+            "5. Bank Approval Gate: <10s instant payout OR early invoice advance (buyer keeps Net 30/60)"
           ]
         },
         {
@@ -1433,10 +1433,10 @@
           "h": 124,
           "title": "The Double Dividend (ZeST \u00d7 DigitalTrade4.EU)",
           "lines": [
-            "\u2022 Physical D_i^P: -92.3% port dwell; 195 km rail parity",
-            "\u2022 Verification D_i^V: QES dock ePOD or post-unstuffing GR",
-            "\u2022 Financial D_i^F + D_i^S: <10s SEPA / SCF advance frees",
-            "  exporter cash W_i while preserving buyer Net 30/60 terms"
+            "\u2022 Physical Transit & Wait: -92.3% port dwell; 195 km rail-vs-road parity",
+            "\u2022 Delivery Check: Signed dock delivery proof (or post-unstuffing goods receipt)",
+            "\u2022 Bank Approval & Payout: <10s instant payment or early advance frees",
+            "  tied-up cash while keeping buyer Net 30/60 terms"
           ]
         },
         {
@@ -1722,7 +1722,7 @@
                 ${navHtml}
                 <div class="sub-meta-bar">
                     <div><strong>Swimlane Transition:</strong> ${m.transition}</div>
-                    <div><strong>Riho Vedler Mapping:</strong> ${m.riho_ts}</div>
+                    <div><strong>Timeline Checkpoint:</strong> ${m.riho_ts}</div>
                     <div><strong>Identifier Cardinality:</strong> ${m.cardinality}</div>
                 </div>
                 <div class="inspector-grid">
