@@ -51,3 +51,6 @@ nav:
       - Overview: network/index.md
       - 168-Hour Corridor Simulator: simulator.md
       - TEN-T Maps & 3SI Parity: maps/index.md
+
+extra_css:
+  - stylesheets/extra.css

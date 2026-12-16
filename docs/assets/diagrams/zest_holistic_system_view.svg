@@ -106,5 +106,5 @@
     <text x="836" y="462" font-size="10.5" fill="#334155">breakeven inward (~550 → ~195 km).</text>
   </a>
 
-  <text x="560" y="512" font-size="11" font-weight="700" fill="#334155" text-anchor="middle">Click any pillar or payoff card above to open the Engineering Manual, Zero-CapEx Blueprint, Execution Roadmap, or Simulator</text>
+  <text x="560" y="512" font-size="11" font-weight="700" fill="#334155" text-anchor="middle">Use the Outcome links directly below to open the Engineering Manual, Zero-CapEx Blueprint, Roadmap, or Simulator</text>
 </svg>

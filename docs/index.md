@@ -2,11 +2,11 @@
 
 **Reference Architecture for European Intermodal Freight — Process Stabilization First, Architected CapEx Downstream.**
 
-<object type="image/svg+xml" data="assets/diagrams/zest_holistic_system_view.svg" style="width:100%; max-width:1120px; height:auto; display:block; margin: 1rem auto;">
-  <img src="assets/diagrams/zest_holistic_system_view.svg" alt="Project ZeST Holistic EU Intermodal System View">
-</object>
+![Project ZeST: Holistic EU Intermodal System View](assets/diagrams/zest_holistic_system_view.svg)
 
-**Start Here:** [Engineering Control Manual](#1-control-thesis-regulatory-baseline-20262027) · [Zero-CapEx Blueprint & Execution Roadmap](architecture/zero-capex-blueprint.md) · [168-Hour Corridor Simulator](simulator.md) · [TEN-T & VTE Corridor Swimlane](exhibits/zest_eu_tent_vte_corridor.html)
+**Explore by Path:** [1. Regulation](regulation/index.md) · [2. Working Capital](working-capital/index.md) · [3. Systems & Batch Ops](operations/index.md) · [4. EU Network & CapEx](network/index.md)
+
+**Core Documents:** [Zero-CapEx Blueprint & Roadmap](architecture/zero-capex-blueprint.md) · [Data-Before-Physical Spec](architecture/data-precedes-physical.md) · [168-Hour Simulator](simulator.md) · [TEN-T & VTE Swimlane](exhibits/zest_eu_tent_vte_corridor.html)
 
 ---
 
@@ -20,9 +20,7 @@ In 2026, paper manifests and unlinked PDF workflows are commercially non-viable.
 * **In Force — Telematics Applications TSI (Commission Implementing Regulation (EU) 2026/253):** Establishes harmonized rail and multimodal terminal telematics data exchange, including electronic consignment notes (`eCN`) aligned with eFTI data structures.
 * **Engineering Rule — Process First, Concrete Downstream:** Process control (upstream data gating, exception isolation, batch multiplexing) requires near-zero CapEx and yields immediate dwell compression. Civil CapEx—dry-port placement, siding extensions, crane additions—belongs *downstream* as an architected response to proven corridor flow parameters rather than a patch for uncoordinated handoffs.
 
-[Launch 168-Hour Corridor Simulator](simulator.md)
-[Inspect Zero-CapEx Blueprint](architecture/zero-capex-blueprint.md)
-[Data-Before-Physical Spec](architecture/data-precedes-physical.md)
+[Launch 168-Hour Corridor Simulator](simulator.md) · [Inspect Zero-CapEx Blueprint](architecture/zero-capex-blueprint.md) · [Data-Before-Physical Spec](architecture/data-precedes-physical.md)
 
 ---
 
