@@ -1,6 +1,8 @@
 @media screen and (min-width: 76.25em) {
-  .md-nav--primary > .md-nav__list > .md-nav__item:first-child > a[href="./"],
-  .md-nav--primary > .md-nav__list > .md-nav__item:first-child > a[href="index.html"] {
+  .md-sidebar--primary .md-nav__item--active > a.md-nav__link[href="."],
+  .md-sidebar--primary .md-nav__item > a.md-nav__link[href="."],
+  .md-sidebar--primary .md-nav__item > a.md-nav__link[href="./"],
+  .md-sidebar--primary .md-nav__item > a.md-nav__link[href="index.html"] {
     display: none;
   }
 }
