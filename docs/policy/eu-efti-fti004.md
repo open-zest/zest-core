@@ -25,6 +25,19 @@ However, indexing FTI004 exclusively around road vehicle registration numbers ri
 
 ---
 
+## Standards Exist; The Seam Is the Bottleneck
+
+Maritime stowage (`BAPLIE`/`COPRAR`, `VERMAS`, `IFTDGN`), customs pre-arrival (`ICS2 ENS`, `NCTS`), commercial title/release (`DCSA eBL`/`MLETR`, `UN/CEFACT CII`), and EU inland regulatory transport (`eFTI` for `eCIM`/`eCMNI`/`eCMR`/`eDGD`) already have defined standards anchored in **UN/CEFACT MMT-RDM**. Delays happen at the berth and gate seam when keys drop or upstream records revert to PDFs and paper—forcing manual re-keying that feeds preventable paperwork delays and missed rail batches. Pre-arrival FTI004 registration (`upstreamRefPointer` + `intermodalUnitId` + `transferTerminalLocode` + `transportModeChain`) binds those existing domains before discharge.
+
+| Gate / Leg | Standard(s) | Paper-to-Digital Gap |
+| :--- | :--- | :--- |
+| **Pre-Berth Stowage & Hazmat** | `VERMAS`, `IFTDGN` / DCSA DGD, `BAPLIE`/`COPRAR` | Mostly digital; occasional manual DGD PDFs on feeder relays. |
+| **Pre-Berth Customs & Title** | `ICS2` (EU UCC CDM), `DCSA eBL` / `MLETR`, `CII` | ~35%–40% paper B/Ls; PDF invoices/packing lists re-keyed by brokers. |
+| **Berth / Gate Release** | `NCTS` T1 (`MRN`), `EMSWe`, PCS / `COREOR` | NCTS is digital; wet-ink health/origin certs or PDF DOs still stall release. |
+| **Inland Corridor & Handoff** | `eFTI` (Reg. 2020/1056), `TAF/TAP TSI`, `CODECO`/`COARRI` | Voluntary eFTI until July 2027; paper CMRs/EIRs & missing berth-to-rail keys. |
+
+---
+
 ## Case Study: Port of Constanța & the Black Sea / Orient–East-Med Corridor
 
 The highest marginal return on an intermodal FTI004 registry lies at high-growth Eastern European gateways where physical rail infrastructure cannot expand fast enough to absorb geopolitical and Middle Corridor volume shifts:
@@ -48,5 +61,4 @@ Discrete-event terminal and rail-corridor simulations in [`open-zest/zest-core`]
 
 * **[eFTI & UN/CEFACT MMT-RDM Data Integration Matrix](../exhibits/zest_efti_mmt_rdm_matrix.html)** — Four-layer alignment mapping EU eFTI (Reg. 2020/1056 & 2024/2024), FTI004 Registry extensions, UN/CEFACT MMT-RDM semantics, and GEFEG.FX subset governance across Milestones M1–M7.
 * **[Verified Trade Events (VTE) & Financial Settlement Schema Matrix](../exhibits/zest_vte_schema_matrix.html)** — Cross-reference of Layer 2 VTE attestations, eIDAS 2.0 / MLETR compliance, and ISO 20022 settlement triggers.
-
 * **[Decoupling Intermodal Container Flow from Road Enforcement (DigitalTrade4.EU Technical Brief)](../exhibits/zest_digitaltrade4eu_brief.html)** — Split-stack architecture separating mode-agnostic container bindings (`eFTI448` / ISO 6346, `MRN`/`UIL`, `BOUND`/`UNBOUND` + TTL) from road-specific compliance.
