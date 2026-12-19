@@ -1,9 +1,12 @@
-# Value Stream Mapping (VSM)
+# Value Stream Map (VSM)
 
-**Status:** Architecture stub — content migrating in Q4 2026 / Q1 2027.
+The VSM view stacks four synchronized flows—**Logistical Data**, **Regulatory/Customs Data**, **Financial**, and **Physical**—to expose **value-add vs. non-value-add timing** across the intermodal corridor.
+
+* **Focus:** Dwell compression, waiting/queue waste, and working-capital drag (not actor swimlanes).
+* **Template (Upcoming):** `zest_corridor_vsm.html` (forkable for containers, shiploads, and TEN-T corridors).
 
 ---
 
-* **Up:** [Toolkit](index.md)
-* **Next:** [Process Flow](process-flow.md)
-* **Repository:** [open-zest/zest-core](https://github.com/open-zest/zest-core)
+* **Up:** [Process Management Toolkit](index.md)
+* **Companion View:** [Process Flow (Swimlane)](process-flow.md)
+* **Simulator:** [168-Hour Corridor Simulator](batch-analysis.md#168-hour-interactive-corridor-simulator)
