@@ -1,22 +1,29 @@
+# LinkedIn Series — Systems Engineering for IM FR EU
+
+Applied essays translating **Project ZeST** systems engineering into European intermodal freight practice, cross-linked to the **4 Domains** architecture and interactive exhibits.
+
 ---
-title: "Series 1: Europe's Intermodal Reset"
-description: "Seven-part field series on eFTI data synchronization, right-sized Suez loops, corridor error-proofing, Dock-to-Bank VTE velocity, CEE/3SI parity, and self-managing rail corridors."
+
+## Series 1: Europe's Intermodal Reset (Published)
+
+1. **[Part 1: The Data Timing Problem](s01/01-data-timing-problem.md)** → [Conceptual Model](../conceptual-model/index.md)
+2. **[Part 2: The Suez–Gibraltar Arc](s01/02-suez-gibraltar-arc.md)** → [TEN-T Corridors](../domains/geography/tent-corridors.md)
+3. **[Part 3: Upstream State Gating](s01/03-upstream-state-gating.md)** → [Synch Points](../conceptual-model/synch-points.md)
+4. **[Part 4: Error-Proofing the Corridor](s01/04-error-proofing-corridor.md)** → [Continuity & Gaps Analysis](../domains/regulatory-admin/continuity-gaps-analysis.md)
+5. **[Part 5: The Dock-to-Bank Dividend](s01/05-dock-to-bank-dividend.md)** → [Velocity of Money](../domains/financial/velocity-of-money.md)
+6. **[Part 6: CEE & 3SI Corridor Parity](s01/06-cee-3si-corridor-parity.md)** → [Dry Ports & 3SI Map](../domains/geography/dry-ports.md)
+7. **[Part 7: Corridors as Assembly Lines](s01/07-corridors-as-assembly-lines.md)** → [168-Hour Corridor Simulator](../process-management/batch-analysis.md#168-hour-interactive-corridor-simulator)
+
 ---
 
-# Series 1: Europe's Intermodal Reset
+## Series 2: Demurrage, 740m Siding Constraints & Corridor Velocity (Upcoming)
 
-A seven-part series examining how pre-arrival data synchronization (`eFTI`, EU 2020/1056), upstream error-proofing, and Verified Trade Events (`VTE`) unlock existing European port, rail, and working-capital capacity without waiting a decade for new concrete.
+Planned ahead of the **July 9, 2027** EU eFTI Regulation (`(EU) 2020/1056`) compliance window:
+* Demurrage vs. detention fee mechanics and working-capital drag
+* 740-meter train siding constraints and batch multiplexing
+* Corridor velocity and Virtual Yard Capacity metrics
 
-- **[Part 1: The Data Timing Problem](s01/01-data-timing-problem.md)** — Why 50+ hours of coastal container dwell is an information-timing failure, not a track-capacity problem.
-- **[Part 2: The Suez-to-Gibraltar Arc](s01/02-suez-gibraltar-arc.md)** — Pairing right-sized 11k–15.6k TEU Suez loops with T-5 pre-arrival synchronization across Europe's Southern, Adriatic, and Black Sea gateways.
-- **[Part 3: Separating Transport Time from Transition Dwell](s01/03-corridor-value-stream-map.md)** — Using smart-container IN/OUT timestamps and BIC facility geofences to baseline intermodal corridor variance.
-- **[Part 4: Concrete Costs Billions; Process Improvement Is Near-Free](s01/04-corridor-error-proofing.md)** — Compressing seaport dwell from 57.4h to 4.4h (-92.3%) and pulling the rail-vs-HGV breakeven inward from 550 km to 195 km via T-5 upstream error-proofing.
-- **[Part 5: Why Container IoT Alone Doesn't Unlock Working Capital](s01/05-dock-to-bank-dividend.md)** — Connecting error-proofed corridor milestones to Layer 2 Verified Trade Events (VTE) and <10s ISO 20022 SEPA Instant / SCF settlement.
-- **[Part 6: The CEE & Three Seas Parity — Why Handicap Your Corridor with Paper?](s01/06-cee-3si-corridor-parity.md)** — Eliminating border friction via T-5 eFTI pre-clearance, legacy rail rehabilitation, and dual-use commerce, ecology, and defense returns.
+---
 
-* **Part 7 (Finale): [Turning Corridors into Assembly Lines](s01/07-corridors-as-assembly-lines.md)** — Closing out Series 1 with Automotive Systems Engineering: treating discrete batch freight and its interleaved subprocesses like a specification-driven assembly line, and previewing the Q1 2027 Engineering, Financial, and IT Blueprint walkthroughs across selected TEN-T corridors.
-
-## Series 2: Discrete Batch Process Management
-
-
-Placeholder for **Series 2: Discrete Batch Process Management**—covering batch sizing, multiplexing (`Mux`), and flow/resilience across port, rail, and road handoffs as topics are defined.
+* **Up:** [Home](../index.md)
+* **Toolkit:** [Process Management](../process-management/index.md)
