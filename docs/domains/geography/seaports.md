@@ -19,6 +19,6 @@ Each corridor entry maps directly to parameter profiles in `zest-core` (`solvers
 
 ## EU TEN-T Regions Reference
 
-![EU TEN-T Regions](../../../assets/images/ZeST_EU_TEN-T_Regions.png)
+![EU TEN-T Regions](../../assets/images/ZeST_EU_TEN-T_Regions.png)
 
 * **Interactive Network Map:** [TEN-T Corridors](tent-corridors.md)

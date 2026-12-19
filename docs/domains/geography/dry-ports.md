@@ -7,11 +7,3 @@ Use the **three mode buttons in the top bar** to toggle between **ZeST T-5 Targe
 <iframe src="../../../assets/maps/zest_breakeven_3si_map.html" width="100%" height="740" style="border: 1px solid #cbd5e1; border-radius: 8px; background: #ffffff;"></iframe>
 
 <p><a href="../../../assets/maps/zest_breakeven_3si_map.html" target="_blank" rel="noopener"><strong>Open Full-Screen Breakeven &amp; 3SI Parity Map &rarr;</strong></a></p>
-
----
-
-## Interactive 3SI Breakeven Map
-
-<iframe src="../../../assets/maps/zest_breakeven_3si_map.html" width="100%" height="720" style="border: 1px solid #cbd5e1; border-radius: 8px; background: #ffffff;"></iframe>
-
-<p><a href="../../../assets/maps/zest_breakeven_3si_map.html" target="_blank" rel="noopener"><strong>Open Full-Screen 3SI Breakeven Map &rarr;</strong></a></p>
