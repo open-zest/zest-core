@@ -4,6 +4,6 @@ Interactive overlay of Europe's **17 major container gateways**, **18 TEN-T seap
 
 Use the layer panel in the top-right corner of the map to toggle overlays.
 
-<iframe src="../../assets/maps/zest_tent_network.html" width="100%" height="720" style="border: 1px solid #cbd5e1; border-radius: 8px; background: #ffffff;"></iframe>
+<iframe src="../../../assets/maps/zest_tent_network.html" width="100%" height="720" style="border: 1px solid #cbd5e1; border-radius: 8px; background: #ffffff;"></iframe>
 
-<p><a href="../../assets/maps/zest_tent_network.html" target="_blank" rel="noopener"><strong>Open Full-Screen Interactive Map &rarr;</strong></a></p>
+<p><a href="../../../assets/maps/zest_tent_network.html" target="_blank" rel="noopener"><strong>Open Full-Screen Interactive Map &rarr;</strong></a></p>

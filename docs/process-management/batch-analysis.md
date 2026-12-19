@@ -37,6 +37,6 @@ streamlit run app.py
 
 ## 168-Hour Interactive Corridor Simulator
 
-<iframe src="../assets/simulators/zest_corridor_sim.html" width="100%" height="780" style="border: 1px solid #cbd5e1; border-radius: 8px; background: #ffffff;"></iframe>
+<iframe src="../../assets/simulators/zest_corridor_sim.html" width="100%" height="780" style="border: 1px solid #cbd5e1; border-radius: 8px; background: #ffffff;"></iframe>
 
-<p><a href="../assets/simulators/zest_corridor_sim.html" target="_blank" rel="noopener"><strong>Open Full-Screen Corridor Simulator &rarr;</strong></a></p>
+<p><a href="../../assets/simulators/zest_corridor_sim.html" target="_blank" rel="noopener"><strong>Open Full-Screen Corridor Simulator &rarr;</strong></a></p>
