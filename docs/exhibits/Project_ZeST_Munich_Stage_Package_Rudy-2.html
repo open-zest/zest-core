@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Project ZeST | Munich Stage Proposal Package for Rudy Hemeleers (transport logistic 2027)</title>
+<style>
+  @page {
+    size: A4 portrait;
+    margin: 12mm 13mm;
+  }
+  :root {
+    --bg: #ffffff;
+    --surface: #f8fafc;
+    --border: #cbd5e1;
+    --text: #0f172a;
+    --muted: #475569;
+    --primary: #0f2942;
+    --accent: #0369a1;
+    --accent-soft: #e0f2fe;
+    --teal: #0f766e;
+    --teal-soft: #ccfbf1;
+    --emerald: #047857;
+    --emerald-soft: #d1fae5;
+    --amber: #b45309;
+    --amber-soft: #fef3c7;
+    --crimson: #991b1b;
+    --crimson-soft: #fee2e2;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    padding: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    line-height: 1.44;
+    font-size: 13px;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  .page {
+    max-width: 980px;
+    margin: 0 auto;
+    padding: 20px 20px 32px;
+  }
+  header {
+    border-bottom: 3px solid var(--primary);
+    padding-bottom: 11px;
+    margin-bottom: 14px;
+  }
+  .eyebrow {
+    font-size: 10.5px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 4px;
+  }
+  h1 {
+    margin: 0 0 5px;
+    font-size: 21.5px;
+    line-height: 1.2;
+    color: var(--primary);
+  }
+  .subtitle {
+    margin: 0 0 8px;
+    font-size: 13.8px;
+    color: var(--muted);
+  }
+  .meta-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px 16px;
+    font-size: 11.5px;
+    color: var(--muted);
+  }
+  .meta-bar span strong { color: var(--text); }
+  a {
+    color: var(--accent);
+    text-decoration: none;
+    font-weight: 600;
+  }
+  a:hover { text-decoration: underline; }
+  h2 {
+    margin: 18px 0 7px;
+    font-size: 15.5px;
+    color: var(--primary);
+    border-left: 4px solid var(--accent);
+    padding-left: 9px;
+    break-after: avoid;
+  }
+  p { margin: 0 0 8px; }
+  .pitch-banner {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--primary);
+    border-radius: 5px;
+    padding: 10px 14px;
+    margin: 10px 0 14px;
+    break-inside: avoid;
+  }
+  .pitch-title {
+    font-weight: 700;
+    color: var(--primary);
+    font-size: 11.5px;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    margin-bottom: 3px;
+  }
+  .graphics-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+    margin: 8px 0 12px;
+    break-inside: avoid;
+  }
+  .graphic-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 10px 12px;
+    break-inside: avoid;
+  }
+  .graphic-wide {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 10px 12px;
+    margin: 0 0 14px;
+    break-inside: avoid;
+  }
+  .graphic-label {
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--primary);
+    margin-bottom: 5px;
+  }
+  .graphic-note {
+    font-size: 11.2px;
+    color: var(--muted);
+    margin-top: 5px;
+  }
+  .grid-2 {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 11px;
+    margin: 8px 0 14px;
+    break-inside: avoid;
+  }
+  .card {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 5px;
+    padding: 10px 12px;
+    break-inside: avoid;
+  }
+  .card-tag {
+    display: inline-block;
+    font-size: 10px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    padding: 2px 6px;
+    border-radius: 3px;
+    margin-bottom: 5px;
+  }
+  .tag-crimson { background: var(--crimson-soft); color: var(--crimson); }
+  .tag-blue { background: var(--accent-soft); color: var(--accent); }
+  .tag-teal { background: var(--teal-soft); color: var(--teal); }
+  .tag-emerald { background: var(--emerald-soft); color: var(--emerald); }
+  .card h4 {
+    margin: 0 0 4px;
+    font-size: 13.5px;
+    color: var(--primary);
+  }
+  .card p {
+    margin: 0;
+    font-size: 12px;
+    color: var(--muted);
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 8px 0 14px;
+    font-size: 12px;
+    break-inside: avoid;
+  }
+  th, td {
+    border: 1px solid var(--border);
+    padding: 6px 8px;
+    text-align: left;
+    vertical-align: top;
+  }
+  th {
+    background: var(--primary);
+    color: #ffffff;
+    font-weight: 600;
+    font-size: 11.5px;
+  }
+  tr:nth-child(even) td { background: var(--surface); }
+  .abstract-box {
+    background: #f0f9ff;
+    border: 1px solid #bae6fd;
+    border-left: 4px solid var(--accent);
+    border-radius: 5px;
+    padding: 10px 14px;
+    margin: 10px 0 14px;
+    break-inside: avoid;
+  }
+  .abstract-title {
+    font-weight: 700;
+    color: var(--accent);
+    font-size: 11.5px;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    margin-bottom: 4px;
+  }
+  footer {
+    margin-top: 16px;
+    padding-top: 8px;
+    border-top: 1px solid var(--border);
+    font-size: 11px;
+    color: var(--muted);
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  @media print {
+    .page { padding: 0; max-width: 100%; }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+<header>
+  <div class="eyebrow">Speaker &amp; Session Proposal Package for Rudy Hemeleers &bull; transport logistic 2027 (Munich, Apr 26–29, 2027)</div>
+  <h1>Surgical Points to Change the Room: From Panel Talk to Corridor Execution</h1>
+  <p class="subtitle">Visualizing the monetary delta, virtual capacity freed, and why 100% EU Member State eFTI compliance by July 9, 2027 is an absolute operational imperative.</p>
+  <div class="meta-bar">
+    <span><strong>Proposed By:</strong> James P. Reefe (Jim), Lead Architect — Project ZeST</span>
+    <span><strong>Target Host / Co-Sponsor:</strong> Rudy Hemeleers &amp; Data Model / eFTI4LIVE Network</span>
+    <span><strong>Live Simulator:</strong> <a href="https://open-zest.web.app/simulator/">open-zest.web.app/simulator/</a></span>
+  </div>
+</header>
+
+<div class="pitch-banner">
+  <div class="pitch-title">Why Put This on Stage in Munich (Ten Weeks Before July 9, 2027)</div>
+  <p style="margin:0;">Most logistics panels repeat the same symptoms: dwell is high, rail is hard, and data is fragmented. On a Munich stage, three concise visual arguments cut straight through polite consensus—showing the <strong>monetary delta</strong> of enthusiastic EU digital adoption, the <strong>virtual capacity freed</strong> without pouring concrete, and why <strong>every EU Member State</strong> must be eFTI-compliant on July 9, 2027 so cross-border corridors do not break at the weakest border.</p>
+</div>
+
+<h2>1. The Three Stage Visuals (State-of-the-Art Evidence)</h2>
+
+<div class="graphics-grid">
+  <!-- GRAPHIC 1: Monetary Delta -->
+  <div class="graphic-card">
+    <div class="graphic-label">Visual 1 &bull; Monetary Delta: BAU vs. Enthusiastic EU Digital Adoption</div>
+    <svg viewBox="0 0 430 205" width="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Monetary Delta Between Business As Usual and Enthusiastic EU Digital Adoption">
+      <!-- Axes -->
+      <line x1="52" y1="162" x2="412" y2="162" stroke="#64748b" stroke-width="1.2"/>
+      <line x1="52" y1="20" x2="52" y2="162" stroke="#64748b" stroke-width="1.2"/>
+      <line x1="52" y1="115" x2="412" y2="115" stroke="#e2e8f0" stroke-dasharray="3,3"/>
+      <line x1="52" y1="68" x2="412" y2="68" stroke="#e2e8f0" stroke-dasharray="3,3"/>
+
+      <text x="12" y="95" font-size="9.5" fill="#475569" transform="rotate(-90 12 95)" text-anchor="middle">Friction Cost + Tied Cash (€ / TEU)</text>
+
+      <!-- BAU Stacked Bar -->
+      <rect x="86" y="34" width="66" height="44" fill="#fca5a5" stroke="#dc2626" stroke-width="1"/>
+      <text x="119" y="54" font-size="8.5" font-weight="700" fill="#7f1d1d" text-anchor="middle">Working Cap.</text>
+      <text x="119" y="65" font-size="8.5" fill="#7f1d1d" text-anchor="middle">30d WIP Drag</text>
+
+      <rect x="86" y="78" width="66" height="42" fill="#fdba74" stroke="#d97706" stroke-width="1"/>
+      <text x="119" y="97" font-size="8.5" font-weight="700" fill="#78350f" text-anchor="middle">Dwell &amp; Yard</text>
+      <text x="119" y="108" font-size="8.5" fill="#78350f" text-anchor="middle">Re-Handles</text>
+
+      <rect x="86" y="120" width="66" height="42" fill="#cbd5e1" stroke="#475569" stroke-width="1"/>
+      <text x="119" y="139" font-size="8.5" font-weight="700" fill="#1e293b" text-anchor="middle">Paper &amp; Re-Key</text>
+      <text x="119" y="150" font-size="8.5" fill="#1e293b" text-anchor="middle">Exceptions</text>
+      <text x="119" y="177" font-size="10" font-weight="700" fill="#991b1b" text-anchor="middle">BAU (Paper/Late)</text>
+      <text x="119" y="190" font-size="9" fill="#475569" text-anchor="middle">100% Drag Baseline</text>
+
+      <!-- Enthusiastic Digital Stacked Bar -->
+      <rect x="266" y="106" width="66" height="20" fill="#6ee7b7" stroke="#059669" stroke-width="1"/>
+      <text x="299" y="119" font-size="8" font-weight="700" fill="#064e3b" text-anchor="middle">10d Cash Cycle</text>
+
+      <rect x="266" y="126" width="66" height="22" fill="#7dd3fc" stroke="#0284c7" stroke-width="1"/>
+      <text x="299" y="140" font-size="8" font-weight="700" fill="#0c4a6e" text-anchor="middle">&lt;12h Dwell</text>
+
+      <rect x="266" y="148" width="66" height="14" fill="#99f6e4" stroke="#0f766e" stroke-width="1"/>
+      <text x="299" y="158" font-size="7.5" font-weight="700" fill="#134e4a" text-anchor="middle">Auto-Gate</text>
+      <text x="299" y="177" font-size="10" font-weight="700" fill="#047857" text-anchor="middle">Enthusiastic Digital</text>
+      <text x="299" y="190" font-size="9" fill="#475569" text-anchor="middle">eFTI + VTE + SMED</text>
+
+      <!-- Monetary Delta Bracket / Callout -->
+      <line x1="158" y1="34" x2="260" y2="106" stroke="#047857" stroke-width="1.5" stroke-dasharray="4,2"/>
+      <rect x="164" y="42" width="94" height="44" rx="4" fill="#ecfdf5" stroke="#047857" stroke-width="1.3"/>
+      <text x="211" y="57" font-size="9.5" font-weight="700" fill="#047857" text-anchor="middle">MONETARY DELTA</text>
+      <text x="211" y="70" font-size="8.5" fill="#065f46" text-anchor="middle">-60% to -75% (Illustrative Cohort)</text>
+      <text x="211" y="81" font-size="8.5" fill="#065f46" text-anchor="middle">+20 Days Cash Freed</text>
+    </svg>
+    <div class="graphic-note"><strong>Takeaway:</strong> Digital adoption does not add cost—it collapses demurrage, yard re-handles, manual rework, and 30-day WIP lock-up into direct margin and working-capital velocity.</div>
+  </div>
+
+  <!-- GRAPHIC 2: Shaded Region Virtual Capacity Freed -->
+  <div class="graphic-card">
+    <div class="graphic-label">Visual 2 &bull; Shaded Region: Typical Virtual Capacity Freed</div>
+    <svg viewBox="0 0 430 205" width="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Shaded Region of Typical Virtual Capacity Freed">
+      <defs>
+        <pattern id="diagHatch" width="6" height="6" patternTransform="rotate(45 0 0)" patternUnits="userSpaceOnUse">
+          <line x1="0" y1="0" x2="0" y2="6" stroke="#0284c7" stroke-width="1.5" stroke-opacity="0.45"/>
+        </pattern>
+      </defs>
+      <!-- Axes -->
+      <line x1="50" y1="162" x2="412" y2="162" stroke="#64748b" stroke-width="1.2"/>
+      <line x1="50" y1="20" x2="50" y2="162" stroke="#64748b" stroke-width="1.2"/>
+      <text x="12" y="92" font-size="9.5" fill="#475569" transform="rotate(-90 12 92)" text-anchor="middle">Yard / Rail Slot Occupancy (%)</text>
+
+      <!-- Physical Concrete Cap Line -->
+      <line x1="50" y1="36" x2="412" y2="36" stroke="#dc2626" stroke-width="1.4" stroke-dasharray="5,3"/>
+      <text x="408" y="31" font-size="8.5" font-weight="700" fill="#dc2626" text-anchor="end">100% Physical Yard / Rail Cap (No New Concrete)</text>
+
+      <!-- Shaded Region Between BAU Curve and Digital Curve -->
+      <polygon points="62,64 130,52 200,46 270,48 340,56 398,62 398,118 340,114 270,108 200,106 130,110 62,118" fill="#bae6fd" fill-opacity="0.55"/>
+      <polygon points="62,64 130,52 200,46 270,48 340,56 398,62 398,118 340,114 270,108 200,106 130,110 62,118" fill="url(#diagHatch)"/>
+
+      <!-- BAU Occupancy Curve -->
+      <polyline points="62,64 130,52 200,46 270,48 340,56 398,62" fill="none" stroke="#b45309" stroke-width="2.2"/>
+      <text x="200" y="42" font-size="8.5" font-weight="700" fill="#b45309" text-anchor="middle">BAU Occupancy (48–72h Dwell + Re-Handles)</text>
+
+      <!-- ZeST Digital Occupancy Curve -->
+      <polyline points="62,118 130,110 200,106 270,108 340,114 398,118" fill="none" stroke="#0f766e" stroke-width="2.2"/>
+      <text x="230" y="133" font-size="8.5" font-weight="700" fill="#0f766e" text-anchor="middle">Pre-Synchronized Digital Flow (&lt;12h Dwell, 0 Re-Handles)</text>
+
+      <!-- Label Inside Shaded Region -->
+      <rect x="132" y="68" width="196" height="28" rx="4" fill="#ffffff" fill-opacity="0.92" stroke="#0369a1" stroke-width="1"/>
+      <text x="230" y="80" font-size="9.5" font-weight="700" fill="#0369a1" text-anchor="middle">SHADED REGION: VIRTUAL CAPACITY FREED</text>
+      <text x="230" y="91" font-size="8.2" fill="#0f2942" text-anchor="middle">+30% to +45% (Illustrative; 10-15% Floor)</text>
+
+      <!-- X-axis ticks -->
+      <text x="62" y="176" font-size="8.5" fill="#475569" text-anchor="middle">0h</text>
+      <text x="146" y="176" font-size="8.5" fill="#475569" text-anchor="middle">36h</text>
+      <text x="230" y="176" font-size="8.5" fill="#475569" text-anchor="middle">84h</text>
+      <text x="314" y="176" font-size="8.5" fill="#475569" text-anchor="middle">126h</text>
+      <text x="398" y="176" font-size="8.5" fill="#475569" text-anchor="middle">168h</text>
+      <text x="230" y="190" font-size="9" fill="#475569" text-anchor="middle">168-Hour Terminal &amp; Corridor Operating Window (open-zest.web.app/simulator/)</text>
+    </svg>
+    <div class="graphic-note"><strong>Takeaway:</strong> Cutting dwell and crane digging releases the shaded capacity band immediately—turning congested terminals and rail ramps into high-velocity throughput engines at zero civil CapEx.</div>
+  </div>
+</div>
+
+<!-- GRAPHIC 3: Why ALL EU Member States Must Be eFTI-Compliant on July 9, 2027 -->
+<div class="graphic-wide">
+  <div class="graphic-label">Visual 3 &bull; Why 100% EU Member State eFTI Compliance by July 9, 2027 Is Non-Negotiable</div>
+  <svg viewBox="0 0 910 138" width="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Why All EU Member States Must Be eFTI Compliant by July 9 2027">
+    <!-- Top Row: Partial Compliance Failure -->
+    <rect x="8" y="8" width="894" height="56" rx="5" fill="#fef2f2" stroke="#fecaca"/>
+    <text x="18" y="24" font-size="9.5" font-weight="700" fill="#991b1b">PARTIAL COMPLIANCE (25 of 27 READY) = CORRIDOR REVERTS TO PAPER AT THE WEAKEST BORDER</text>
+
+    <rect x="18" y="30" width="155" height="26" rx="3" fill="#dcfce7" stroke="#16a34a"/>
+    <text x="95" y="46" font-size="9" font-weight="700" fill="#14532d" text-anchor="middle">Gateway (e.g., Gda&#324;sk) Digital</text>
+
+    <line x1="173" y1="43" x2="205" y2="43" stroke="#16a34a" stroke-width="1.5"/>
+
+    <rect x="205" y="30" width="165" height="26" rx="3" fill="#dcfce7" stroke="#16a34a"/>
+    <text x="287" y="46" font-size="9" font-weight="700" fill="#14532d" text-anchor="middle">Transit State A: eFTI Ready</text>
+
+    <line x1="370" y1="43" x2="402" y2="43" stroke="#dc2626" stroke-width="1.8"/>
+
+    <rect x="402" y="30" width="215" height="26" rx="3" fill="#fee2e2" stroke="#dc2626" stroke-width="1.5"/>
+    <text x="509" y="46" font-size="9" font-weight="700" fill="#991b1b" text-anchor="middle">Laggard Border State: NOT READY (Paper Stop)</text>
+
+    <line x1="617" y1="43" x2="649" y2="43" stroke="#dc2626" stroke-width="1.8"/>
+
+    <rect x="649" y="30" width="242" height="26" rx="3" fill="#fff" stroke="#dc2626"/>
+    <text x="770" y="46" font-size="9" font-weight="700" fill="#991b1b" text-anchor="middle">Result: Carrier Prints Paper for Whole Corridor</text>
+
+    <!-- Bottom Row: 100% Compliance via COTS -->
+    <rect x="8" y="72" width="894" height="58" rx="5" fill="#ecfdf5" stroke="#a7f3d0"/>
+    <text x="18" y="88" font-size="9.5" font-weight="700" fill="#047857">100% EU COMPLIANCE ON JULY 9, 2027 (COTS AI / DETERMINISTIC WRAPPERS) = CONTINUOUS DIGITAL CORRIDOR</text>
+
+    <rect x="18" y="95" width="195" height="26" rx="3" fill="#ffffff" stroke="#0f766e" stroke-width="1.3"/>
+    <text x="115" y="111" font-size="9" font-weight="700" fill="#0f2942" text-anchor="middle">Late Member States Use COTS Wrappers</text>
+
+    <line x1="213" y1="108" x2="245" y2="108" stroke="#047857" stroke-width="1.5"/>
+
+    <rect x="245" y="95" width="215" height="26" rx="3" fill="#ffffff" stroke="#0f766e" stroke-width="1.3"/>
+    <text x="352" y="111" font-size="9" font-weight="700" fill="#0f2942" text-anchor="middle">All 27 eFTI Gates Live on July 9, 2027</text>
+
+    <line x1="460" y1="108" x2="492" y2="108" stroke="#047857" stroke-width="1.5"/>
+
+    <rect x="492" y="95" width="195" height="26" rx="3" fill="#ffffff" stroke="#0f766e" stroke-width="1.3"/>
+    <text x="589" y="111" font-size="9" font-weight="700" fill="#0f2942" text-anchor="middle">Zero Paper Fallback; SMED Rail Flow</text>
+
+    <line x1="687" y1="108" x2="719" y2="108" stroke="#047857" stroke-width="1.5"/>
+
+    <rect x="719" y="95" width="172" height="26" rx="3" fill="#d1fae5" stroke="#047857" stroke-width="1.4"/>
+    <text x="805" y="111" font-size="9" font-weight="700" fill="#064e3b" text-anchor="middle">Landlocked CEE Connected</text>
+  </svg>
+  <div class="graphic-note"><strong>Why All 27 Matter:</strong> Intermodal freight is a chain, not an island. If even one transit or destination Member State misses July 9, 2027, carriers and shippers are forced back onto paper for the entire multi-country trip—isolating landlocked neighbors and destroying network ROI. Because COTS vendors supply ready AI or deterministic eFTI Gate adapters, 100% Member State readiness on Day 1 is achievable and mandatory.</div>
+</div>
+
+<h2>2. Four Surgical Stage Points &amp; Turnkey Session Blueprint</h2>
+
+<div class="grid-2">
+  <div class="card">
+    <span class="card-tag tag-crimson">Point 1 &bull; Kill the Late-Start Excuse</span>
+    <h4>100% EU Readiness Is Achievable via COTS Wrappers</h4>
+    <p>COTS eFTI-compliant vendors can wrap legacy systems using AI-assisted or deterministic software—so no Member State or operator has a technical excuse to miss July 9, 2027 and force cross-border corridors back onto paper.</p>
+  </div>
+  <div class="card">
+    <span class="card-tag tag-emerald">Point 2 &bull; Dangle the Money &amp; Capacity Carrot</span>
+    <h4>Prove the Cohort Delta &amp; Virtual Capacity Freed</h4>
+    <p>Segment Gdańsk or Koper inflows into digital vs. legacy cohorts to show the exact monetary delta (Visual 1) and shaded <strong>virtual capacity freed</strong> (Visual 2)—turning intermodal into e-Commerce where the container follows the data.</p>
+  </div>
+  <div class="card">
+    <span class="card-tag tag-blue">Point 3 &bull; Spark Competitive Urgency</span>
+    <h4>One Challenger Gateway Makes Legacy Hubs Move</h4>
+    <p>Proving velocity on one challenger corridor (Gdańsk or Koper) paired with <strong>one-minute exchange of dies (SMED)</strong> cross-border rail discipline forces larger hubs to match pace without waiting for committee unanimity.</p>
+  </div>
+  <div class="card">
+    <span class="card-tag tag-teal">Point 4 &bull; Honor the Strategic Stakes</span>
+    <h4>Landlocked Isolation Is Not an Option</h4>
+    <p>With war next door in Ukraine, seamless cross-border eFTI and rail execution is how Europe honors the <strong>democracy dividend</strong>, protects landlocked CEE neighbors, and builds a resilient <strong>Eastern Firewall</strong>.</p>
+  </div>
+</div>
+
+<table>
+  <thead>
+    <tr>
+      <th style="width:22%;">Stage Role</th>
+      <th style="width:28%;">Speaker / Anchor</th>
+      <th style="width:50%;">Surgical Contribution (20-, 40-, or 60-Min Session)</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><strong>Data &amp; eFTI Anchor</strong></td>
+      <td>Rudy Hemeleers (eFTI4LIVE / Data Model Lead)</td>
+      <td>Frames eFTI4LIVE data model readiness, identifier continuity, and why full Member State participation on July 9, 2027 unlocks network-wide interoperability.</td>
+    </tr>
+    <tr>
+      <td><strong>Architect / Provocateur</strong></td>
+      <td>James P. Reefe (Project ZeST)</td>
+      <td>Presents Visuals 1–3, runs the live <strong>Virtual Capacity Freed</strong> simulator (<a href="https://open-zest.web.app/simulator/">open-zest.web.app/simulator/</a>), and challenges operators to run a digital-vs.-legacy cohort test.</td>
+    </tr>
+    <tr>
+      <td><strong>Corridor / Shipper Voice</strong></td>
+      <td>Corridor, Shipper, or Standards Partner</td>
+      <td>Grounds cross-border rail SMED handoffs, shipper working capital, and CEE/Ukraine corridor resilience in concrete operational commitments.</td>
+    </tr>
+  </tbody>
+</table>
+
+<footer>
+  <span><strong>Project ZeST</strong> &bull; <a href="https://open-zest.web.app/">https://open-zest.web.app/</a></span>
+  <span>Munich Stage Proposal (transport logistic 2027) &bull; Save to PDF via Browser Print (Ctrl/Cmd + P)</span>
+</footer>
+
+</div>
+</body>
+</html>

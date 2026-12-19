@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Project ZeST | Critical-Path Package: Gda&#324;sk Leadership, Landlocked Corridors &amp; SMED Rail Handoffs</title>
+<style>
+  @page {
+    size: A4 portrait;
+    margin: 13mm 14mm;
+  }
+  :root {
+    --bg: #ffffff;
+    --surface: #f8fafc;
+    --border: #cbd5e1;
+    --text: #0f172a;
+    --muted: #475569;
+    --primary: #0f2942;
+    --accent: #0369a1;
+    --accent-soft: #e0f2fe;
+    --teal: #0f766e;
+    --teal-soft: #ccfbf1;
+    --emerald: #047857;
+    --emerald-soft: #d1fae5;
+    --amber: #b45309;
+    --amber-soft: #fef3c7;
+    --crimson: #991b1b;
+    --crimson-soft: #fee2e2;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    padding: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    line-height: 1.48;
+    font-size: 13.5px;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  .page {
+    max-width: 980px;
+    margin: 0 auto;
+    padding: 24px 22px 38px;
+  }
+  header {
+    border-bottom: 3px solid var(--primary);
+    padding-bottom: 13px;
+    margin-bottom: 18px;
+  }
+  .eyebrow {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--crimson);
+    margin-bottom: 5px;
+  }
+  h1 {
+    margin: 0 0 6px;
+    font-size: 23px;
+    line-height: 1.2;
+    color: var(--primary);
+  }
+  .subtitle {
+    margin: 0 0 10px;
+    font-size: 14.5px;
+    color: var(--muted);
+  }
+  .meta-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 18px;
+    font-size: 12px;
+    color: var(--muted);
+  }
+  .meta-bar span strong { color: var(--text); }
+  a {
+    color: var(--accent);
+    text-decoration: none;
+    font-weight: 600;
+  }
+  a:hover { text-decoration: underline; }
+  h2 {
+    margin: 22px 0 8px;
+    font-size: 16.5px;
+    color: var(--primary);
+    border-left: 4px solid var(--accent);
+    padding-left: 10px;
+    break-after: avoid;
+  }
+  p { margin: 0 0 10px; }
+  .stakes-box {
+    background: #fffbeb;
+    border: 1px solid #fcd34d;
+    border-left: 4px solid var(--amber);
+    border-radius: 6px;
+    padding: 13px 16px;
+    margin: 12px 0 18px;
+    break-inside: avoid;
+  }
+  .stakes-title {
+    font-weight: 700;
+    color: var(--amber);
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    margin-bottom: 5px;
+  }
+  .cadence-box {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--primary);
+    border-radius: 6px;
+    padding: 12px 15px;
+    margin: 0 0 18px;
+    break-inside: avoid;
+  }
+  .cadence-title {
+    font-weight: 700;
+    color: var(--primary);
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    margin-bottom: 4px;
+  }
+  .grid-2 {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 13px;
+    margin: 10px 0 16px;
+    break-inside: avoid;
+  }
+  .card {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 13px 15px;
+    break-inside: avoid;
+  }
+  .card-tag {
+    display: inline-block;
+    font-size: 10.5px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    padding: 2px 7px;
+    border-radius: 3px;
+    margin-bottom: 6px;
+  }
+  .tag-crimson { background: var(--crimson-soft); color: var(--crimson); }
+  .tag-blue { background: var(--accent-soft); color: var(--accent); }
+  .tag-teal { background: var(--teal-soft); color: var(--teal); }
+  .tag-emerald { background: var(--emerald-soft); color: var(--emerald); }
+  .card h4 {
+    margin: 0 0 6px;
+    font-size: 14.5px;
+    color: var(--primary);
+  }
+  .card p {
+    margin: 0;
+    font-size: 12.8px;
+    color: var(--muted);
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 10px 0 16px;
+    font-size: 12.5px;
+    break-inside: avoid;
+  }
+  th, td {
+    border: 1px solid var(--border);
+    padding: 8px 10px;
+    text-align: left;
+    vertical-align: top;
+  }
+  th {
+    background: var(--primary);
+    color: #ffffff;
+    font-weight: 600;
+    font-size: 12px;
+  }
+  tr:nth-child(even) td { background: var(--surface); }
+  code {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 11.5px;
+    background: #f1f5f9;
+    padding: 1px 4px;
+    border-radius: 3px;
+    color: #0f2942;
+  }
+  .milestone-strip {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 11px;
+    margin: 10px 0 18px;
+    break-inside: avoid;
+  }
+  .step {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-top: 3px solid var(--teal);
+    border-radius: 5px;
+    padding: 11px 13px;
+  }
+  .step-num {
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--teal);
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+  }
+  .step h4 {
+    margin: 3px 0 5px;
+    font-size: 13.8px;
+    color: var(--primary);
+  }
+  .step p {
+    margin: 0;
+    font-size: 12.2px;
+    color: var(--muted);
+  }
+  footer {
+    margin-top: 22px;
+    padding-top: 10px;
+    border-top: 1px solid var(--border);
+    font-size: 11.5px;
+    color: var(--muted);
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  @media print {
+    .page { padding: 0; max-width: 100%; }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+<header>
+  <div class="eyebrow">Critical-Path Alignment Package &bull; Target Window: Clarity &amp; Alignment Before End of April 2027</div>
+  <h1>Gda&#324;sk on Leadership: Bolstering Eastern Europe Through Intermodal Velocity</h1>
+  <p class="subtitle">Pairing container, data, and money-velocity economics with landlocked neighbor connectivity, rail SMED changeover discipline, and frontline resilience.</p>
+  <div class="meta-bar">
+    <span><strong>From:</strong> James P. Reefe (Jim), Lead Architect — Project ZeST</span>
+    <span><strong>Audience:</strong> eFTI4LIVE Data Model &amp; Interfaces Group</span>
+    <span><strong>Portal &amp; Simulator:</strong> <a href="https://open-zest.web.app/">https://open-zest.web.app/</a> &bull; <a href="https://open-zest.web.app/simulator/">/simulator/</a></span>
+  </div>
+</header>
+
+<div class="stakes-box">
+  <div class="stakes-title">Why This Is Not Boilerplate — The Rational &amp; Human Stakes</div>
+  <p style="margin:0;">Achieving industry clarity and alignment <strong>before the end of April 2027</strong> requires more than schema tables or compliance checklists. Isolation of landlocked neighbors is not an option—and frontline reality in Ukraine and sustained strategic pressure on Poland and Central &amp; Eastern Europe make fast, dependable intermodal rail and gateway corridors an urgent matter of economic strength, security, and European cohesion. When verified data precedes physical movement, intermodal freight works as e-Commerce: faster container flow unlocks faster money flow, and proving that advantage on a decisive gateway gives Eastern Europe real leadership leverage.</p>
+</div>
+
+<div class="cadence-box">
+  <div class="cadence-title">Operating Discipline: Why Deliberate Action Beats Endless Iteration</div>
+  <p style="margin:0;">In mass-production automotive systems engineering, programs run on a fixed one-, two-, or three-year development cycle—and then you ship. Delay is not a practical option. Bringing that deliberate cadence into intermodal freight means working openly with domain insiders, testing assumptions fast against real corridor physics, locking in clean gate criteria, and delivering measurable proof on schedule rather than debating endlessly while freight sits idle.</p>
+</div>
+
+<h2>1. The Rational &amp; Strategic Case for Gda&#324;sk Leadership</h2>
+
+<div class="grid-2">
+  <div class="card">
+    <span class="card-tag tag-crimson">Landlocked Neighbors &amp; Eastern Resilience</span>
+    <h4>Isolation Is Not an Option; Democracy Dividend &amp; Firewall</h4>
+    <p>Landlocked neighbors and Central &amp; Eastern European economies—alongside partners under war pressure in Ukraine—cannot be left on slow, fragmented fringes. High-velocity intermodal corridors make good on the <strong>democracy dividend</strong> and reinforce a resilient logistical <strong>Eastern Firewall</strong> by connecting coastal gateways smoothly to inland hubs.</p>
+  </div>
+  <div class="card">
+    <span class="card-tag tag-blue">The Competitive Wedge</span>
+    <h4>Why Gda&#324;sk, Not Waiting for All 27 States</h4>
+    <p>Momentum does not require waiting for 27 Member States to move at once. With Baltic Hub crossing 3M+ TEU and serving Poland, CEE, and overland routes toward Ukraine, <strong>Gda&#324;sk</strong> has the scale and position to step into a leadership proof role—setting a benchmark that forces legacy gateways across Europe to respond.</p>
+  </div>
+  <div class="card">
+    <span class="card-tag tag-teal">Rail SMED &amp; Data Precedes Physical</span>
+    <h4>One-Minute Exchange of Dies &amp; COTS Middleware</h4>
+    <p>Existing rail infrastructure across corridors holds major latent capacity if cross-border handoffs and configuration changes stop burning hours. Applying a <strong>Single-Minute Exchange of Die (SMED / "one-minute exchange of dies")</strong> mindset—separating internal setup prep from external changeover while data precedes physical movement—rationalizes cross-border action, while COTS middleware (AI or non-AI) removes late-start IT excuses.</p>
+  </div>
+  <div class="card">
+    <span class="card-tag tag-emerald">The Financial Proof</span>
+    <h4>Show the Money Benefit — Don't "Sell" Digital</h4>
+    <p>Segmenting Gdańsk's container inflow into <strong>all-digital / pre-synchronized</strong> versus <strong>legacy / exception</strong> cohorts isolates the money benefit on advantaged units: less dwell, fewer crane re-handles, fewer exceptions, and faster working-capital / settlement velocity—and unlocks <strong>virtual capacity freed</strong> without pouring new concrete.</p>
+  </div>
+</div>
+
+<h2>2. Critical-Path Sequence to Clarity &amp; Alignment Before End of April 2027</h2>
+
+<div class="milestone-strip">
+  <div class="step">
+    <div class="step-num">Phase 1 &bull; Dec 2026 – Jan 2027</div>
+    <h4>Shared Thesis &amp; Data Alignment</h4>
+    <p>Align eFTI4LIVE data model / identifier continuity (<code>intermodalUnitId</code>, <code>transportModeChain</code>, <code>transferTerminalLocode</code>, <code>upstreamRefPointer</code>) with the three-velocities, SMED rail handoff discipline, and Gdańsk cohort framing.</p>
+  </div>
+  <div class="step">
+    <div class="step-num">Phase 2 &bull; Feb – Mar 2027</div>
+    <h4>Corridor &amp; Cohort Proof Design</h4>
+    <p>Define the Gdańsk digital-vs.-legacy measurement lens (dwell, cross-border changeover/exception drag, working-capital / settlement timing, and virtual capacity freed) with corridor and standards stakeholders.</p>
+  </div>
+  <div class="step">
+    <div class="step-num">Phase 3 &bull; By End of April 2027</div>
+    <h4>Industry Clarity &amp; Alignment</h4>
+    <p>Converge shippers, carriers, rail/terminal operators, and digital/eFTI stakeholders on a clear, action-oriented operating thesis before the end of April—ahead of the July 9, 2027 eFTI operational transition.</p>
+  </div>
+</div>
+
+<h2>3. What We Are Aligning On (At a Glance)</h2>
+
+<table>
+  <thead>
+    <tr>
+      <th style="width:24%;">Dimension</th>
+      <th style="width:36%;">Old Pattern (Paper / Fragmented)</th>
+      <th style="width:40%;">ZeST Target (Pre-End of April Alignment)</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><strong>Rail &amp; Cross-Border Handoffs</strong></td>
+      <td>Long dwell/changeover stops at borders and terminals; reactive re-handling.</td>
+      <td>Rationalized cross-border action using <strong>one-minute exchange of dies (SMED)</strong> discipline and pre-arrival data readiness on existing rail lines.</td>
+    </tr>
+    <tr>
+      <td><strong>Financial Impact</strong></td>
+      <td>Dwell, re-handles, and verification lag trap cargo and working capital.</td>
+      <td>Segmenting digital vs. legacy cohorts proves the money benefit—accelerating cash/settlement and <strong>virtual capacity freed</strong>.</td>
+    </tr>
+    <tr>
+      <td><strong>Landlocked &amp; Eastern Stakes</strong></td>
+      <td>Landlocked neighbors face high friction; endless talk without hard proof.</td>
+      <td>Isolation of landlocked neighbors is not an option; <strong>Gda&#324;sk</strong> steps up to bolster Eastern Europe, honor the democracy dividend, and strengthen the Eastern Firewall.</td>
+    </tr>
+  </tbody>
+</table>
+
+<footer>
+  <span><strong>Project ZeST</strong> &bull; <a href="https://open-zest.web.app/">https://open-zest.web.app/</a></span>
+  <span>Critical-Path Package (Pre-End of April 2027) &bull; Save to PDF via Browser Print (Ctrl/Cmd + P)</span>
+</footer>
+
+</div>
+</body>
+</html>
