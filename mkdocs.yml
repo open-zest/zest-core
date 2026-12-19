@@ -28,44 +28,53 @@ draft_docs: |
   drafts/
 
 nav:
-  - Overview: index.md
-  - Blueprint:
-      - architecture/index.md
-      - Zero-CapEx Blueprint: architecture/zero-capex-blueprint.md
-      - Data-Before-Physical Spec: architecture/data-precedes-physical.md
-  - Policy:
-      - regulation/index.md
-      - Policy Index: policy/index.md
-      - EU eFTI & FTI004: policy/eu-efti-fti004.md
-      - 2027 AI Blueprint Submission: submissions/industrial-ai-blueprint-2027.md
-  - Capital & VTE:
-      - working-capital/index.md
-      - VTE Financial WIP Map: exhibits/zest_vte_financial_wip.html
-      - Gap & Bottleneck Diagnostic: exhibits/zest_vte_diagnostic.html
-      - Schema Cross-Walk: exhibits/zest_vte_schema_matrix.html
-  - Operations & Series:
-      - operations/index.md
-      - Discrete-Event Methodology:
-          - methodology/index.md
-          - Discrete-Event Simulation: methodology/discrete-event-simulation.md
-      - Series 1:
-          - series/index.md
+  - Home: index.md
+  - Conceptual Model:
+      - Stacked Process Flows: conceptual-model/index.md
+      - Synch Points: conceptual-model/synch-points.md
+  - Domains:
+      - Overview: domains/index.md
+      - Geography:
+          - Seaports: domains/geography/seaports.md
+          - TEN-T Corridors: domains/geography/tent-corridors.md
+          - Dry Ports: domains/geography/dry-ports.md
+      - Self-Management:
+          - Existing Orgs (incl. EU): domains/self-management/existing-orgs.md
+          - Analogous Industries: domains/self-management/analogous-industries.md
+      - Regulatory & Admin:
+          - Data Standards Glossary (End-to-End): domains/regulatory-admin/data-standards-glossary.md
+          - Continuity, Gaps & Omissions: domains/regulatory-admin/continuity-gaps-analysis.md
+      - Financial:
+          - Velocity of Money: domains/financial/velocity-of-money.md
+          - Contract Lifecycle: domains/financial/contract-lifecycle.md
+      - Data:
+          - Definition: domains/data/definition.md
+          - eCommerce: domains/data/ecommerce.md
+          - Process Flow: domains/data/process-flow.md
+      - Physical Internet:
+          - Process Flow: domains/physical-internet/process-flow.md
+  - Process Management:
+      - Toolkit Overview: process-management/index.md
+      - Value Stream Mapping (VSM): process-management/vsm.md
+      - Process Flow: process-management/process-flow.md
+      - Theory of Constraints (ToC): process-management/theory-of-constraints.md
+      - SMED: process-management/smed.md
+      - Load Balance: process-management/load-balance.md
+      - Batch Analysis: process-management/batch-analysis.md
+  - Primer: primer/index.md
+  - LinkedIn Series:
+      - Series Index: series/index.md
+      - S1 — Europe's Intermodal Reset:
           - 01 Data Timing Problem: series/s01/01-data-timing-problem.md
           - 02 Suez-Gibraltar Arc: series/s01/02-suez-gibraltar-arc.md
           - 03 Corridor Value Stream Map: series/s01/03-corridor-value-stream-map.md
           - 04 Corridor Error-Proofing: series/s01/04-corridor-error-proofing.md
           - 05 Dock-to-Bank Dividend: series/s01/05-dock-to-bank-dividend.md
-          - 06 CEE & 3SI Corridor Parity: series/s01/06-cee-3si-corridor-parity.md
+          - 06 CEE 3SI Corridor Parity: series/s01/06-cee-3si-corridor-parity.md
           - 07 Corridors as Assembly Lines: series/s01/07-corridors-as-assembly-lines.md
-      - EU Corridor Swimlane: exhibits/zest_eu_tent_vte_corridor.html
-  - Network & Sim:
-      - network/index.md
-      - 168-Hour Corridor Simulator: simulator.md
-      - TEN-T Maps:
-          - maps/index.md
-          - Corridor Reference Map: maps/corridor-reference-map.md
-          - TEN-T Network: maps/tent-network.md
-          - Breakeven & 3SI Parity: maps/breakeven-3si-parity.md
-
-extra_css:
-  - stylesheets/extra.css
+      - S2 — Sidings & Demurrage: series/s2.md
+      - Sq: series/sq.md
+      - Sx: series/sx.md
+      - Sy: series/sy.md
+      - Sz: series/sz.md
+  - About: about/index.md
