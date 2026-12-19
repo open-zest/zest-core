@@ -38,3 +38,12 @@ Intermodal freight does not move as a single line—it runs as three synchronize
 * **Up:** [Home](../index.md)
 * **Next:** [Synch Points](synch-points.md)
 * **Toolkit:** [Process Management](../process-management/index.md)
+
+---
+
+## Supporting Diagrams & Interactive Exhibits
+
+![Three Decoupled Streams](../assets/diagrams/zest_three_streams.svg)
+
+* **Full Swimlane Evolution:** [Swimlane Process Evolution](../exhibits/swimlane-process-evolution.html)
+* **DigitalTrade4.EU Brief:** [Open Exhibit](../exhibits/zest_digitaltrade4eu_brief.html)

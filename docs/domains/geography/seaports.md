@@ -14,3 +14,11 @@ All European rail corridors modeled in Project ZeST operate **single-stack** con
 ## Modeling Scope
 
 Each corridor entry maps directly to parameter profiles in `zest-core` (`solvers/dwell_sim.py` and `solvers/milkrun_sim.py`), allowing terminal operators and policy teams to stress-test pre-arrival clearance against local rail-slot scarcity.
+
+---
+
+## EU TEN-T Regions Reference
+
+![EU TEN-T Regions](../../assets/images/ZeST_EU_TEN-T_Regions.png)
+
+* **Interactive Network Map:** [TEN-T Corridors](tent-corridors.md)

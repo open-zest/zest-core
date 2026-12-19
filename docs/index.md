@@ -2,6 +2,8 @@
 
 An open-source (Apache 2.0) systems engineering advocacy and reference architecture for European intermodal freight (`IM FR EU`).
 
+![Project ZeST: Holistic EU Intermodal System View](assets/diagrams/zest_holistic_system_view.svg)
+
 **Core Principle:** Data precedes physical movement. Before adding physical CapEx, stabilize the information, regulatory, and financial synchronization points across the corridor.
 
 ---
