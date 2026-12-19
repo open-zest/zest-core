@@ -41,7 +41,7 @@ We don't need a decade for new quay walls—we need better infrastructure utiliz
 
 ### Supporting Resources
 
-* **Interactive 17-Gateway Map:** [European Corridor Reference Map](../../maps/corridor-reference-map.md)
+* **Interactive 17-Gateway Map:** [European Corridor Reference Map](../../domains/geography/tent-corridors.md)
 * **Open-Source Simulation & Solvers:** [open-zest/zest-core (Apache 2.0)](https://github.com/open-zest/zest-core)
 
 ---

@@ -50,7 +50,7 @@ Across seven parts, Series 1 mapped the network-wide architecture required to st
 
 ## What Comes Next: The Q1 2027 Blueprint Series
 
-In **Q1 2027**, Project ZeST will release a follow-on series that selects specific corridors directly off the [European TEN-T Corridor Map](../../maps/tent-network.md) and walks each one end-to-end as a **dedicated assembly line**.
+In **Q1 2027**, Project ZeST will release a follow-on series that selects specific corridors directly off the [European TEN-T Corridor Map](../../domains/geography/tent-corridors.md) and walks each one end-to-end as a **dedicated assembly line**.
 
 Each corridor walkthrough will align the **three core data streams** required to run European intermodal freight in a deterministic, measurable way:
 
@@ -62,6 +62,6 @@ Each corridor walkthrough will align the **three core data streams** required to
 
 ## Explore the Working Architecture
 
-* [Interactive TEN-T Corridor Map](../../maps/tent-network.md)
+* [Interactive TEN-T Corridor Map](../../domains/geography/tent-corridors.md)
 * [Series 1 Overview & Index](../index.md)
 * [Project ZeST Repository (`open-zest/zest-core`)](https://github.com/open-zest/zest-core)

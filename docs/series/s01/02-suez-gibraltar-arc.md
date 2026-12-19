@@ -38,7 +38,7 @@ Charter markets reward hull turn-time, and factory supply chains reward predicta
 
 ### Supporting Resources
 
-* **Interactive 17-Gateway Map:** [European Corridor Reference Map](../../maps/corridor-reference-map.md) — Carrier terminal equity stakes across Piraeus (COSCO), Trieste (MSC/HHLA), Koper (Luka Koper), Rijeka (APM Terminals/ENNA), Constanța (DP World), La Spezia, Marseille-Fos, Valencia, Algeciras, and Sines.
+* **Interactive 17-Gateway Map:** [European Corridor Reference Map](../../domains/geography/tent-corridors.md) — Carrier terminal equity stakes across Piraeus (COSCO), Trieste (MSC/HHLA), Koper (Luka Koper), Rijeka (APM Terminals/ENNA), Constanța (DP World), La Spezia, Marseille-Fos, Valencia, Algeciras, and Sines.
 * **Open-Source Simulation & Solvers:** [open-zest/zest-core (Apache 2.0)](https://github.com/open-zest/zest-core) — Discrete-event simulation and zone-stowage solvers.
 
 ---
