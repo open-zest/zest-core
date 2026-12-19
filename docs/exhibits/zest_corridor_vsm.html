@@ -1,0 +1,772 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Project ZeST: Forkable 4-Track Corridor Value Stream Map (VA vs. NVA)</title>
+    <style>
+        * { box-sizing: border-box; }
+        body {
+            margin: 0;
+            padding: 14px 20px 32px 20px;
+            background: #f8fafc;
+            color: #0f172a;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+        }
+        .top-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: #003399;
+            color: #ffffff;
+            padding: 12px 18px;
+            border-radius: 8px;
+            border-bottom: 3px solid #ffcc00;
+            margin-bottom: 12px;
+            flex-wrap: wrap;
+            gap: 12px;
+            box-shadow: 0 3px 10px rgba(0, 51, 153, 0.14);
+        }
+        .title-row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+        .title-block h1 { margin: 0; font-size: 17px; color: #ffffff; }
+        .template-pill {
+            background: #fef08a;
+            color: #78350f;
+            border: 1.5px solid #f59e0b;
+            font-size: 10.5px;
+            font-weight: 800;
+            padding: 3px 9px;
+            border-radius: 12px;
+            letter-spacing: 0.3px;
+        }
+        .title-block p { margin: 4px 0 0 0; font-size: 11.5px; color: #dbeafe; }
+
+        .controls-panel {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+            background: #ffffff;
+            padding: 10px 14px;
+            border-radius: 8px;
+            border: 1px solid #cbd5e1;
+            margin-bottom: 12px;
+        }
+        .control-group { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+        .control-label {
+            font-size: 11px;
+            font-weight: 700;
+            color: #475569;
+            text-transform: uppercase;
+            letter-spacing: 0.4px;
+        }
+        .btn-pill {
+            background: #f1f5f9;
+            color: #334155;
+            border: 1px solid #cbd5e1;
+            padding: 6px 12px;
+            border-radius: 6px;
+            font-size: 12px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.15s ease;
+        }
+        .btn-pill:hover { background: #e2e8f0; color: #0f172a; }
+        .btn-pill.active { background: #003399; color: #ffffff; border-color: #003399; }
+        .btn-pill.state-baseline.active { background: #be123c; border-color: #be123c; color: #ffffff; }
+        .btn-pill.state-target.active { background: #047857; border-color: #047857; color: #ffffff; }
+        .btn-pill.fork-btn { background: #eff6ff; color: #003399; border-color: #93c5fd; }
+        .btn-pill.fork-btn:hover { background: #dbeafe; }
+
+        .kpi-strip {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+            gap: 10px;
+            margin-bottom: 12px;
+        }
+        .kpi-card {
+            background: #ffffff;
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+            padding: 10px 14px;
+            border-left: 4px solid #003399;
+        }
+        .kpi-card.physical { border-left-color: #047857; }
+        .kpi-card.financial { border-left-color: #4338ca; }
+        .kpi-card.data { border-left-color: #0284c7; }
+        .kpi-title { font-size: 11px; font-weight: 700; color: #475569; text-transform: uppercase; }
+        .kpi-main { font-size: 18px; font-weight: 800; color: #0f172a; margin: 3px 0; }
+        .kpi-sub { font-size: 11px; color: #334155; }
+
+        .canvas-card {
+            background: #ffffff;
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+            padding: 12px 14px;
+            box-shadow: 0 4px 14px rgba(15, 23, 42, 0.05);
+            margin-bottom: 14px;
+        }
+        .canvas-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 10px;
+            padding-bottom: 8px;
+            border-bottom: 1px solid #e2e8f0;
+        }
+        .corridor-title { font-size: 14px; font-weight: 800; color: #0f172a; }
+        .corridor-note { font-size: 11.5px; color: #475569; }
+        .svg-wrap { width: 100%; overflow-x: auto; }
+        svg.vsm-svg { display: block; width: 100%; min-width: 1060px; height: auto; }
+
+        .legend-bar {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 16px;
+            align-items: center;
+            margin-top: 10px;
+            padding: 8px 12px;
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 6px;
+            font-size: 11.5px;
+            color: #334155;
+        }
+        .leg-item { display: flex; align-items: center; gap: 6px; font-weight: 600; }
+        .swatch { width: 16px; height: 12px; border-radius: 3px; display: inline-block; }
+
+        .fork-drawer {
+            display: none;
+            background: #ffffff;
+            border: 1.5px solid #003399;
+            border-radius: 8px;
+            padding: 14px 16px;
+            margin-bottom: 14px;
+        }
+        .fork-drawer.open { display: block; }
+        .fork-drawer h3 { margin: 0 0 6px 0; font-size: 14px; color: #003399; }
+        .fork-drawer p { margin: 0 0 10px 0; font-size: 12px; color: #334155; }
+        textarea.json-editor {
+            width: 100%;
+            height: 240px;
+            font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+            font-size: 11.5px;
+            line-height: 1.4;
+            padding: 10px;
+            border-radius: 6px;
+            border: 1px solid #94a3b8;
+            background: #0f172a;
+            color: #f8fafc;
+        }
+        .fork-actions { display: flex; gap: 8px; margin-top: 8px; align-items: center; flex-wrap: wrap; }
+        .status-msg { font-size: 12px; font-weight: 600; color: #047857; }
+
+        .summary-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 12px;
+            background: #ffffff;
+            border-radius: 8px;
+            overflow: hidden;
+            border: 1px solid #cbd5e1;
+        }
+        .summary-table th {
+            background: #0f172a;
+            color: #ffffff;
+            text-align: left;
+            padding: 8px 12px;
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 0.4px;
+        }
+        .summary-table td {
+            padding: 8px 12px;
+            border-bottom: 1px solid #e2e8f0;
+            color: #1e293b;
+        }
+        .summary-table tr:last-child td { border-bottom: none; }
+        .num { font-variant-numeric: tabular-nums; font-weight: 700; }
+        .badge-va { background: #dcfce7; color: #166534; padding: 2px 7px; border-radius: 4px; font-weight: 700; }
+        .badge-nva { background: #ffe4e6; color: #9f1239; padding: 2px 7px; border-radius: 4px; font-weight: 700; }
+    </style>
+</head>
+<body>
+
+<div class="top-bar">
+    <div class="title-block">
+        <div class="title-row">
+            <h1>Project ZeST: Forkable 4-Track Corridor Value Stream Map</h1>
+            <span class="template-pill">PARAMETERIZED TEMPLATE · PLAIN ENGLISH</span>
+        </div>
+        <p>Stacked Concurrent Flows (Logistical Data · Regulatory/Customs · Financial · Physical) — Value-Add vs. Non-Value-Add Timing Across M1–M7</p>
+    </div>
+</div>
+
+<div class="controls-panel">
+    <div class="control-group" id="preset-buttons">
+        <span class="control-label">1. Corridor Scale Preset:</span>
+    </div>
+    <div class="control-group">
+        <span class="control-label">2. Operating State:</span>
+        <button class="btn-pill state-baseline active" id="btn-baseline" onclick="setStateMode('baseline')">Current State (Serial Paper &amp; Wait)</button>
+        <button class="btn-pill state-target" id="btn-target" onclick="setStateMode('target')">Future State (Data-Before-Physical Sync)</button>
+    </div>
+    <div class="control-group">
+        <button class="btn-pill fork-btn" onclick="toggleForkDrawer()">⚙ Edit / Fork Corridor Variables (JSON)</button>
+    </div>
+</div>
+
+<div class="fork-drawer" id="fork-drawer">
+    <h3>Fork This Corridor Template (Edit Local Timing Variables)</h3>
+    <p>Swap in your local station names and rough Value-Add (<code>va</code>) vs. Non-Value-Add wait (<code>nva</code>) hours across M1–M7. Click <strong>Apply Variables</strong> to redraw all four tracks immediately.</p>
+    <textarea class="json-editor" id="json-editor"></textarea>
+    <div class="fork-actions">
+        <button class="btn-pill active" onclick="applyCustomJson()">Apply Variables to Diagram</button>
+        <button class="btn-pill" onclick="copyJsonToClipboard()">Copy JSON Template</button>
+        <span class="status-msg" id="fork-status"></span>
+    </div>
+</div>
+
+<div class="kpi-strip" id="kpi-strip"></div>
+
+<div class="canvas-card">
+    <div class="canvas-header">
+        <div>
+            <div class="corridor-title" id="corridor-title"></div>
+            <div class="corridor-note" id="corridor-desc"></div>
+        </div>
+        <div class="corridor-note"><strong>Note:</strong> Coarse illustrative hours — swap local corridor estimates in the JSON editor above.</div>
+    </div>
+    <div class="svg-wrap" id="svg-wrap"></div>
+    <div class="legend-bar">
+        <span class="leg-item"><span class="swatch" style="background:#059669;"></span>Value-Add Time (Active Processing, Pre-Clearance, Transit, Payout)</span>
+        <span class="leg-item"><span class="swatch" style="background:#e11d48;"></span>Non-Value-Add Time (Yard Dwell, Queue Wait, Hold, Tied-Up Cash)</span>
+        <span class="leg-item"><span class="swatch" style="background:#003399;"></span>Data-Before-Physical Sync Gate (T-5 Pre-Arrival Readiness)</span>
+        <span class="leg-item" style="margin-left:auto;"><strong>Efficiency Ratio:</strong> Value-Add Hours ÷ Total Elapsed Hours per Stream</span>
+    </div>
+</div>
+
+<table class="summary-table" id="summary-table"></table>
+
+<script>
+const CORRIDOR_PRESETS = {
+    tent_corridor: {
+        name: "TEN-T Rail Corridor Shuttle (e.g., Tier-2 Port to Central European Dry Port)",
+        description: "740m block-train corridor comparing legacy serial gate clearance against T-5 pre-arrival data sync and instant dock-to-bank settlement.",
+        scale_unit: "hours",
+        milestones: [
+            { id: "M1", short: "Booking & ID", detail: "Export booking & container binding" },
+            { id: "M2", short: "Origin & Sea", detail: "Origin stowage & maritime leg" },
+            { id: "M3", short: "T-5 Port Gate", detail: "Customs T1, carrier pin & rail slot" },
+            { id: "M4", short: "Rail & Hub 1", detail: "Mainline rail & dry-port drop" },
+            { id: "M5", short: "Border Relay", detail: "Cross-border eFTI check & Hub 2" },
+            { id: "M6", short: "Dray & ePOD", detail: "Final drayage & dock sign-off" },
+            { id: "M7", short: "Bank Payout", detail: "Compliance check & cash release" }
+        ],
+        tracks: [
+            {
+                id: "logistical_data",
+                name: "Logistical Data",
+                subtitle: "Manifest, booking & live status",
+                vaColor: "#0284c7",
+                baseline: [
+                    { va: 2, nva: 18, note: "Manual EDI/PDF re-keying" },
+                    { va: 2, nva: 24, note: "Delayed carrier status updates" },
+                    { va: 2, nva: 28, note: "Post-berth pin & slot chase" },
+                    { va: 1, nva: 12, note: "Manual wagon list handoff" },
+                    { va: 1, nva: 10, note: "Re-keyed cross-border consignment" },
+                    { va: 1, nva: 8,  note: "Scanned paper delivery receipt" },
+                    { va: 1, nva: 4,  note: "Manual file archiving" }
+                ],
+                target: [
+                    { va: 1, nva: 1,  note: "Single structured booking record" },
+                    { va: 2, nva: 0,  note: "Live container telemetry stream" },
+                    { va: 1, nva: 0,  note: "T-5 pre-arrival slot & pin locked" },
+                    { va: 1, nva: 0,  note: "Automated train consist sync" },
+                    { va: 1, nva: 0,  note: "Continuous corridor status feed" },
+                    { va: 1, nva: 0,  note: "Handheld signed delivery event" },
+                    { va: 1, nva: 0,  note: "Instant empty-return stop-clock" }
+                ]
+            },
+            {
+                id: "regulatory_data",
+                name: "Regulatory / Customs",
+                subtitle: "eFTI, security & transit bonds",
+                vaColor: "#0369a1",
+                baseline: [
+                    { va: 2, nva: 12, note: "Export declaration queue" },
+                    { va: 2, nva: 18, note: "Security filing corrections" },
+                    { va: 3, nva: 36, note: "Port customs T1 hold & review" },
+                    { va: 1, nva: 6,  note: "Rail transit bond check" },
+                    { va: 2, nva: 18, note: "Border siding paper inspection" },
+                    { va: 1, nva: 4,  note: "Transit bond discharge wait" },
+                    { va: 1, nva: 2,  note: "Audit record closeout" }
+                ],
+                target: [
+                    { va: 1, nva: 0,  note: "Validated digital export record" },
+                    { va: 2, nva: 0,  note: "Pre-arrival security cleared at sea" },
+                    { va: 1, nva: 0,  note: "T-5 digital customs release" },
+                    { va: 1, nva: 0,  note: "Pre-cleared rail transit bond" },
+                    { va: 1, nva: 0,  note: "Track-speed digital eFTI check" },
+                    { va: 1, nva: 0,  note: "Automated bond closure at dock" },
+                    { va: 1, nva: 0,  note: "Immutable compliance trail" }
+                ]
+            },
+            {
+                id: "financial",
+                name: "Financial Flow",
+                subtitle: "Cash tied up vs. payout release",
+                vaColor: "#4338ca",
+                baseline: [
+                    { va: 2, nva: 20, note: "Credit & letter-of-credit setup" },
+                    { va: 2, nva: 120, note: "Cash tied up during ocean leg" },
+                    { va: 1, nva: 57, note: "Cash stalled in port yard dwell" },
+                    { va: 1, nva: 30, note: "Cash stalled in rail/yard wait" },
+                    { va: 1, nva: 24, note: "Cash stalled at border crossing" },
+                    { va: 1, nva: 48, note: "Invoice mismatch & POD chase" },
+                    { va: 2, nva: 72, note: "Manual bank check & batch wire" }
+                ],
+                target: [
+                    { va: 1, nva: 2,  note: "Pre-approved digital trade terms" },
+                    { va: 2, nva: 120, note: "Ocean transit working capital" },
+                    { va: 1, nva: 4,  note: "Minimal port dwell exposure" },
+                    { va: 1, nva: 12, note: "Fast rail transit exposure" },
+                    { va: 1, nva: 0,  note: "Zero border cash stall" },
+                    { va: 1, nva: 0,  note: "Clean dock sign-off triggers proof" },
+                    { va: 1, nva: 0,  note: "Bank compliance & <10s payout" }
+                ]
+            },
+            {
+                id: "physical",
+                name: "Physical Movement",
+                subtitle: "Container handling & linehaul",
+                vaColor: "#059669",
+                baseline: [
+                    { va: 4,  nva: 16, note: "Stuffing & origin yard wait" },
+                    { va: 120, nva: 12, note: "Vessel load & deep-sea transit" },
+                    { va: 4,  nva: 53, note: "Crane discharge + 53h yard stack" },
+                    { va: 10, nva: 20, note: "Rail leg 1 + marshalling shunt" },
+                    { va: 8,  nva: 18, note: "Border stop + Hub 2 relay wait" },
+                    { va: 3,  nva: 12, note: "Drayage & dock gate queue" },
+                    { va: 2,  nva: 6,  note: "Empty container return positioning" }
+                ],
+                target: [
+                    { va: 4,  nva: 4,  note: "Zone-sorted origin staging" },
+                    { va: 120, nva: 4,  note: "Zone-stowed deep-sea transit" },
+                    { va: 4,  nva: 0.4, note: "Direct quay-to-rail transfer (4.4h)" },
+                    { va: 10, nva: 0.3, note: "Green-wave rail + 15m siding drop" },
+                    { va: 8,  nva: 0.3, note: "Non-stop border + 15m Hub 2 drop" },
+                    { va: 2,  nva: 0.5, note: "Pre-slotted EV dray & dock turn" },
+                    { va: 2,  nva: 1,  note: "Pre-matched empty pool reload" }
+                ]
+            }
+        ]
+    },
+    single_container: {
+        name: "Single Container (FCL Door-to-Door Cycle)",
+        description: "Tracks one 40ft container from factory stuffing to consignee unstuffing and invoice settlement.",
+        scale_unit: "hours",
+        milestones: [
+            { id: "M1", short: "Booking & Stuff", detail: "Empty pickup & factory load" },
+            { id: "M2", short: "Sea Voyage", detail: "Port load & ocean leg" },
+            { id: "M3", short: "Port Release", detail: "Discharge & gate clearance" },
+            { id: "M4", short: "Inland Rail", detail: "Shuttle train to inland hub" },
+            { id: "M5", short: "Hub Transfer", detail: "Inland terminal lift to chassis" },
+            { id: "M6", short: "Dock Delivery", detail: "Local dray & signed receipt" },
+            { id: "M7", short: "Settlement", detail: "Invoice clear & empty release" }
+        ],
+        tracks: [
+            {
+                id: "logistical_data",
+                name: "Logistical Data",
+                subtitle: "Container ID & status events",
+                vaColor: "#0284c7",
+                baseline: [
+                    { va: 1, nva: 12 }, { va: 1, nva: 16 }, { va: 2, nva: 24 },
+                    { va: 1, nva: 8 },  { va: 1, nva: 6 },  { va: 1, nva: 6 }, { va: 1, nva: 4 }
+                ],
+                target: [
+                    { va: 1, nva: 0 },  { va: 1, nva: 0 },  { va: 1, nva: 0 },
+                    { va: 1, nva: 0 },  { va: 1, nva: 0 },  { va: 1, nva: 0 }, { va: 1, nva: 0 }
+                ]
+            },
+            {
+                id: "regulatory_data",
+                name: "Regulatory / Customs",
+                subtitle: "Clearance & transit release",
+                vaColor: "#0369a1",
+                baseline: [
+                    { va: 1, nva: 8 },  { va: 1, nva: 12 }, { va: 2, nva: 32 },
+                    { va: 1, nva: 4 },  { va: 1, nva: 4 },  { va: 1, nva: 2 }, { va: 1, nva: 1 }
+                ],
+                target: [
+                    { va: 1, nva: 0 },  { va: 1, nva: 0 },  { va: 1, nva: 0 },
+                    { va: 1, nva: 0 },  { va: 1, nva: 0 },  { va: 1, nva: 0 }, { va: 1, nva: 0 }
+                ]
+            },
+            {
+                id: "financial",
+                name: "Financial Flow",
+                subtitle: "Cash tied up vs. payout release",
+                vaColor: "#4338ca",
+                baseline: [
+                    { va: 1, nva: 14 }, { va: 1, nva: 96 }, { va: 1, nva: 48 },
+                    { va: 1, nva: 18 }, { va: 1, nva: 12 }, { va: 1, nva: 36 }, { va: 2, nva: 48 }
+                ],
+                target: [
+                    { va: 1, nva: 1 },  { va: 1, nva: 96 }, { va: 1, nva: 3 },
+                    { va: 1, nva: 8 },  { va: 1, nva: 1 },  { va: 1, nva: 0 },  { va: 1, nva: 0 }
+                ]
+            },
+            {
+                id: "physical",
+                name: "Physical Movement",
+                subtitle: "Box moves & yard waits",
+                vaColor: "#059669",
+                baseline: [
+                    { va: 3, nva: 14 }, { va: 96, nva: 10 }, { va: 2, nva: 46 },
+                    { va: 8, nva: 14 }, { va: 2, nva: 10 },  { va: 2, nva: 8 }, { va: 2, nva: 6 }
+                ],
+                target: [
+                    { va: 3, nva: 2 },  { va: 96, nva: 2 },  { va: 2, nva: 1 },
+                    { va: 8, nva: 0.5 },{ va: 1, nva: 0.5 }, { va: 2, nva: 0.5 },{ va: 2, nva: 1 }
+                ]
+            }
+        ]
+    },
+    shipload: {
+        name: "Deep-Sea Vessel Rail Cohort (1,500 Containers / 33 Block Trains)",
+        description: "Models berth-to-rail cohort clearance for a mega-ship rail call across 4 STS cranes and 33 scheduled 740m trains.",
+        scale_unit: "hours",
+        milestones: [
+            { id: "M1", short: "Stow Plan", detail: "Origin booking & weight-zone sort" },
+            { id: "M2", short: "Voyage & ENS", detail: "Deep-sea transit & ICS2 filings" },
+            { id: "M3", short: "Berth Discharge", detail: "4 STS cranes & T-5 customs batch" },
+            { id: "M4", short: "33x Train Wave", detail: "Scheduled 740m corridor departures" },
+            { id: "M5", short: "Multi-Hub Split", detail: "Inland dry-port block decouple" },
+            { id: "M6", short: "Cohort PODs", detail: "Regional drayage & batch ePODs" },
+            { id: "M7", short: "Batch Settlement", detail: "Automated trade-finance close" }
+        ],
+        tracks: [
+            {
+                id: "logistical_data",
+                name: "Logistical Data",
+                subtitle: "Cohort manifests & rail slots",
+                vaColor: "#0284c7",
+                baseline: [
+                    { va: 6, nva: 36 }, { va: 4, nva: 48 }, { va: 6, nva: 42 },
+                    { va: 4, nva: 24 }, { va: 3, nva: 16 }, { va: 4, nva: 18 }, { va: 3, nva: 12 }
+                ],
+                target: [
+                    { va: 3, nva: 2 },  { va: 3, nva: 0 },  { va: 2, nva: 0 },
+                    { va: 2, nva: 0 },  { va: 2, nva: 0 },  { va: 2, nva: 0 },  { va: 2, nva: 0 }
+                ]
+            },
+            {
+                id: "regulatory_data",
+                name: "Regulatory / Customs",
+                subtitle: "Batch eFTI & T1 clearance",
+                vaColor: "#0369a1",
+                baseline: [
+                    { va: 4, nva: 24 }, { va: 4, nva: 30 }, { va: 8, nva: 54 },
+                    { va: 3, nva: 12 }, { va: 4, nva: 24 }, { va: 3, nva: 10 }, { va: 2, nva: 6 }
+                ],
+                target: [
+                    { va: 2, nva: 0 },  { va: 3, nva: 0 },  { va: 2, nva: 0 },
+                    { va: 1, nva: 0 },  { va: 1, nva: 0 },  { va: 1, nva: 0 },  { va: 1, nva: 0 }
+                ]
+            },
+            {
+                id: "financial",
+                name: "Financial Flow",
+                subtitle: "Cohort working capital & payout",
+                vaColor: "#4338ca",
+                baseline: [
+                    { va: 4, nva: 36 }, { va: 2, nva: 144 }, { va: 3, nva: 72 },
+                    { va: 2, nva: 36 }, { va: 2, nva: 24 },  { va: 3, nva: 60 }, { va: 4, nva: 96 }
+                ],
+                target: [
+                    { va: 2, nva: 4 },  { va: 2, nva: 144 }, { va: 2, nva: 12 },
+                    { va: 2, nva: 14 }, { va: 1, nva: 2 },   { va: 2, nva: 2 },  { va: 2, nva: 0 }
+                ]
+            },
+            {
+                id: "physical",
+                name: "Physical Movement",
+                subtitle: "Berth, yard & 33-train wave",
+                vaColor: "#059669",
+                baseline: [
+                    { va: 12, nva: 36 }, { va: 144, nva: 18 }, { va: 16, nva: 68 },
+                    { va: 14, nva: 28 }, { va: 10, nva: 22 },  { va: 8,  nva: 20 }, { va: 6, nva: 14 }
+                ],
+                target: [
+                    { va: 12, nva: 6 },  { va: 144, nva: 4 },  { va: 12, nva: 2 },
+                    { va: 12, nva: 1 },  { va: 8,  nva: 1 },   { va: 6,  nva: 2 },  { va: 4, nva: 2 }
+                ]
+            }
+        ]
+    }
+};
+
+let activePresetKey = "tent_corridor";
+let activeStateMode = "baseline";
+let activeData = JSON.parse(JSON.stringify(CORRIDOR_PRESETS[activePresetKey]));
+
+function initPresetButtons() {
+    const bar = document.getElementById("preset-buttons");
+    const labels = {
+        tent_corridor: "TEN-T Corridor Shuttle",
+        single_container: "Single Container (FCL)",
+        shipload: "Deep-Sea Shipload Cohort"
+    };
+    Object.keys(CORRIDOR_PRESETS).forEach(key => {
+        const btn = document.createElement("button");
+        btn.className = "btn-pill" + (key === activePresetKey ? " active" : "");
+        btn.id = "preset-" + key;
+        btn.textContent = labels[key];
+        btn.onclick = () => selectPreset(key);
+        bar.appendChild(btn);
+    });
+}
+
+function selectPreset(key) {
+    activePresetKey = key;
+    activeData = JSON.parse(JSON.stringify(CORRIDOR_PRESETS[key]));
+    document.querySelectorAll("#preset-buttons .btn-pill").forEach(b => {
+        b.classList.toggle("active", b.id === "preset-" + key);
+    });
+    document.getElementById("json-editor").value = JSON.stringify(activeData, null, 2);
+    renderAll();
+}
+
+function setStateMode(mode) {
+    activeStateMode = mode;
+    document.getElementById("btn-baseline").classList.toggle("active", mode === "baseline");
+    document.getElementById("btn-target").classList.toggle("active", mode === "target");
+    renderAll();
+}
+
+function toggleForkDrawer() {
+    const drawer = document.getElementById("fork-drawer");
+    drawer.classList.toggle("open");
+    if (drawer.classList.contains("open")) {
+        document.getElementById("json-editor").value = JSON.stringify(activeData, null, 2);
+    }
+}
+
+function applyCustomJson() {
+    const status = document.getElementById("fork-status");
+    try {
+        const parsed = JSON.parse(document.getElementById("json-editor").value);
+        if (!parsed.milestones || !parsed.tracks) throw new Error("Missing milestones or tracks.");
+        activeData = parsed;
+        status.style.color = "#047857";
+        status.textContent = "Applied custom corridor variables.";
+        renderAll();
+    } catch (e) {
+        status.style.color = "#be123c";
+        status.textContent = "Invalid JSON: " + e.message;
+    }
+}
+
+function copyJsonToClipboard() {
+    const editor = document.getElementById("json-editor");
+    editor.select();
+    document.execCommand("copy");
+    const status = document.getElementById("fork-status");
+    status.style.color = "#003399";
+    status.textContent = "Copied corridor JSON template to clipboard.";
+}
+
+function summarizeTrack(track, mode) {
+    const steps = track[mode];
+    const totalVA = steps.reduce((acc, s) => acc + Number(s.va || 0), 0);
+    const totalNVA = steps.reduce((acc, s) => acc + Number(s.nva || 0), 0);
+    const totalLead = totalVA + totalNVA;
+    const efficiency = totalLead > 0 ? ((totalVA / totalLead) * 100).toFixed(1) : "0.0";
+    return { totalVA, totalNVA, totalLead, efficiency };
+}
+
+function renderKPIs() {
+    const strip = document.getElementById("kpi-strip");
+    const phys = summarizeTrack(activeData.tracks[3], activeStateMode);
+    const fin = summarizeTrack(activeData.tracks[2], activeStateMode);
+    const reg = summarizeTrack(activeData.tracks[1], activeStateMode);
+    const logi = summarizeTrack(activeData.tracks[0], activeStateMode);
+
+    strip.innerHTML = `
+        <div class="kpi-card physical">
+            <div class="kpi-title">Physical Box Flow</div>
+            <div class="kpi-main">${phys.totalLead.toFixed(1)}h Total (${phys.efficiency}% VA)</div>
+            <div class="kpi-sub">Active move: <strong>${phys.totalVA.toFixed(1)}h</strong> · Wait/dwell: <strong>${phys.totalNVA.toFixed(1)}h</strong></div>
+        </div>
+        <div class="kpi-card financial">
+            <div class="kpi-title">Financial Cash Cycle</div>
+            <div class="kpi-main">${fin.totalLead.toFixed(1)}h Total (${fin.efficiency}% VA)</div>
+            <div class="kpi-sub">Approval/payout: <strong>${fin.totalVA.toFixed(1)}h</strong> · Cash tied up: <strong>${fin.totalNVA.toFixed(1)}h</strong></div>
+        </div>
+        <div class="kpi-card data">
+            <div class="kpi-title">Regulatory / Customs</div>
+            <div class="kpi-main">${reg.totalLead.toFixed(1)}h Total (${reg.efficiency}% VA)</div>
+            <div class="kpi-sub">Active check: <strong>${reg.totalVA.toFixed(1)}h</strong> · Hold/queue: <strong>${reg.totalNVA.toFixed(1)}h</strong></div>
+        </div>
+        <div class="kpi-card data">
+            <div class="kpi-title">Logistical Data</div>
+            <div class="kpi-main">${logi.totalLead.toFixed(1)}h Total (${logi.efficiency}% VA)</div>
+            <div class="kpi-sub">Sync/handoff: <strong>${logi.totalVA.toFixed(1)}h</strong> · Re-key/lag: <strong>${logi.totalNVA.toFixed(1)}h</strong></div>
+        </div>
+    `;
+}
+
+function renderDiagram() {
+    const wrap = document.getElementById("svg-wrap");
+    const milestones = activeData.milestones;
+    const tracks = activeData.tracks;
+
+    const leftCol = 195;
+    const rightCol = 135;
+    const colW = 128;
+    const headerH = 54;
+    const trackH = 88;
+    const svgW = leftCol + milestones.length * colW + rightCol;
+    const svgH = headerH + tracks.length * trackH + 16;
+
+    let svg = `<svg class="vsm-svg" viewBox="0 0 ${svgW} ${svgH}" xmlns="http://www.w3.org/2000/svg">`;
+
+    // Header row
+    svg += `<rect x="0" y="0" width="${leftCol}" height="${headerH}" fill="#0f172a" stroke="#334155"/>`;
+    svg += `<text x="14" y="24" fill="#ffcc00" font-size="11.5" font-weight="800">CONCURRENT FLOWS</text>`;
+    svg += `<text x="14" y="40" fill="#cbd5e1" font-size="10">Stacked Across M1–M7</text>`;
+
+    milestones.forEach((m, idx) => {
+        const x = leftCol + idx * colW;
+        const isSyncGate = m.id === "M3";
+        const bg = isSyncGate ? "#003399" : "#1e293b";
+        svg += `<rect x="${x}" y="0" width="${colW}" height="${headerH}" fill="${bg}" stroke="#475569"/>`;
+        svg += `<text x="${x + colW / 2}" y="20" text-anchor="middle" fill="${isSyncGate ? '#ffcc00' : '#38bdf8'}" font-size="11.5" font-weight="800">${m.id}: ${m.short}</text>`;
+        svg += `<text x="${x + colW / 2}" y="36" text-anchor="middle" fill="#e2e8f0" font-size="9.2">${m.detail}</text>`;
+        if (isSyncGate) {
+            svg += `<text x="${x + colW / 2}" y="49" text-anchor="middle" fill="#fef08a" font-size="8.4" font-weight="700">★ DATA-BEFORE-PHYSICAL GATE</text>`;
+        }
+    });
+
+    const sumX = leftCol + milestones.length * colW;
+    svg += `<rect x="${sumX}" y="0" width="${rightCol}" height="${headerH}" fill="#0f172a" stroke="#334155"/>`;
+    svg += `<text x="${sumX + rightCol / 2}" y="23" text-anchor="middle" fill="#ffffff" font-size="11" font-weight="800">STREAM TOTALS</text>`;
+    svg += `<text x="${sumX + rightCol / 2}" y="39" text-anchor="middle" fill="#94a3b8" font-size="9.5">VA vs. Wait Ratio</text>`;
+
+    // Tracks
+    tracks.forEach((track, tIdx) => {
+        const y = headerH + tIdx * trackH;
+        const rowBg = tIdx % 2 === 0 ? "#ffffff" : "#f8fafc";
+        const stats = summarizeTrack(track, activeStateMode);
+
+        // Left track label
+        svg += `<rect x="0" y="${y}" width="${leftCol}" height="${trackH}" fill="#f1f5f9" stroke="#cbd5e1"/>`;
+        svg += `<rect x="0" y="${y}" width="6" height="${trackH}" fill="${track.vaColor}"/>`;
+        svg += `<text x="16" y="${y + 34}" fill="#0f172a" font-size="12.5" font-weight="800">${track.name}</text>`;
+        svg += `<text x="16" y="${y + 51}" fill="#475569" font-size="10">${track.subtitle}</text>`;
+
+        // Milestone cells with proportional VA / NVA stacked horizontal bar
+        const steps = track[activeStateMode];
+        steps.forEach((step, mIdx) => {
+            const x = leftCol + mIdx * colW;
+            const va = Number(step.va || 0);
+            const nva = Number(step.nva || 0);
+            const tot = va + nva;
+
+            svg += `<rect x="${x}" y="${y}" width="${colW}" height="${trackH}" fill="${rowBg}" stroke="#e2e8f0"/>`;
+            if (mIdx === 2) {
+                svg += `<rect x="${x}" y="${y}" width="${colW}" height="${trackH}" fill="#eff6ff" fill-opacity="0.55"/>`;
+            }
+
+            const pad = 10;
+            const barW = colW - pad * 2;
+            const barY = y + 18;
+            const barH = 24;
+
+            const vaRatio = tot > 0 ? (va / tot) : 1;
+            const vaW = Math.max(tot > 0 && va > 0 ? 6 : 0, Math.round(barW * vaRatio));
+            const nvaW = Math.max(0, barW - vaW);
+
+            // VA bar segment (green)
+            if (vaW > 0) {
+                svg += `<rect x="${x + pad}" y="${barY}" width="${vaW}" height="${barH}" rx="3" fill="#059669"/>`;
+            }
+            // NVA bar segment (rose/red)
+            if (nvaW > 0) {
+                svg += `<rect x="${x + pad + vaW}" y="${barY}" width="${nvaW}" height="${barH}" rx="3" fill="#e11d48"/>`;
+            }
+
+            // Timing numbers
+            svg += `<text x="${x + pad}" y="${y + 56}" fill="#065f46" font-size="10.2" font-weight="800">VA: ${va}h</text>`;
+            svg += `<text x="${x + colW - pad}" y="${y + 56}" text-anchor="end" fill="${nva > 0 ? '#be123c' : '#64748b'}" font-size="10.2" font-weight="800">Wait: ${nva}h</text>`;
+
+            if (step.note) {
+                const trimmed = step.note.length > 22 ? step.note.slice(0, 21) + "…" : step.note;
+                svg += `<text x="${x + colW / 2}" y="${y + 73}" text-anchor="middle" fill="#475569" font-size="8.8">${trimmed}</text>`;
+            }
+        });
+
+        // Right summary cell
+        svg += `<rect x="${sumX}" y="${y}" width="${rightCol}" height="${trackH}" fill="#f8fafc" stroke="#cbd5e1"/>`;
+        svg += `<text x="${sumX + rightCol / 2}" y="${y + 28}" text-anchor="middle" fill="#0f172a" font-size="13" font-weight="800">${stats.efficiency}% VA</text>`;
+        svg += `<text x="${sumX + rightCol / 2}" y="${y + 46}" text-anchor="middle" fill="#059669" font-size="10.5" font-weight="700">Active: ${stats.totalVA.toFixed(1)}h</text>`;
+        svg += `<text x="${sumX + rightCol / 2}" y="${y + 62}" text-anchor="middle" fill="#be123c" font-size="10.5" font-weight="700">Wait: ${stats.totalNVA.toFixed(1)}h</text>`;
+        svg += `<text x="${sumX + rightCol / 2}" y="${y + 77}" text-anchor="middle" fill="#475569" font-size="9.5">Total: ${stats.totalLead.toFixed(1)}h</text>`;
+    });
+
+    svg += `</svg>`;
+    wrap.innerHTML = svg;
+}
+
+function renderSummaryTable() {
+    const tbl = document.getElementById("summary-table");
+    let rows = `
+        <thead>
+            <tr>
+                <th>Stream</th>
+                <th>Current State (Active / Wait)</th>
+                <th>Current Efficiency</th>
+                <th>Future State (Active / Wait)</th>
+                <th>Future Efficiency</th>
+                <th>Wait Hours Removed</th>
+            </tr>
+        </thead>
+        <tbody>
+    `;
+    activeData.tracks.forEach(t => {
+        const base = summarizeTrack(t, "baseline");
+        const targ = summarizeTrack(t, "target");
+        const saved = (base.totalNVA - targ.totalNVA).toFixed(1);
+        rows += `
+            <tr>
+                <td><strong>${t.name}</strong><br><span style="font-size:11px;color:#64748b;">${t.subtitle}</span></td>
+                <td class="num"><span class="badge-va">${base.totalVA.toFixed(1)}h</span> / <span class="badge-nva">${base.totalNVA.toFixed(1)}h</span></td>
+                <td class="num">${base.efficiency}%</td>
+                <td class="num"><span class="badge-va">${targ.totalVA.toFixed(1)}h</span> / <span class="badge-nva">${targ.totalNVA.toFixed(1)}h</span></td>
+                <td class="num" style="color:#047857;">${targ.efficiency}%</td>
+                <td class="num" style="color:#003399;">−${saved}h</td>
+            </tr>
+        `;
+    });
+    rows += `</tbody>`;
+    tbl.innerHTML = rows;
+}
+
+function renderAll() {
+    document.getElementById("corridor-title").textContent = activeData.name;
+    document.getElementById("corridor-desc").textContent = activeData.description;
+    renderKPIs();
+    renderDiagram();
+    renderSummaryTable();
+}
+
+initPresetButtons();
+renderAll();
+</script>
+</body>
+</html>
