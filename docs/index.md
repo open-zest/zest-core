@@ -28,3 +28,7 @@ An open-source (Apache 2.0) systems engineering advocacy and reference architect
 4. **[Financial](domains/financial/velocity-of-money.md)** — Velocity of money and Contract Let → Working Capital → Contract Resolution.
 
 *(Supporting execution layers: **[Data](domains/data/definition.md)** and **[Physical Internet](domains/physical-internet/process-flow.md)**.)*
+
+---
+
+* **Interactive Tool:** [168-Hour Corridor Simulator](process-management/batch-analysis.md#168-hour-interactive-corridor-simulator)

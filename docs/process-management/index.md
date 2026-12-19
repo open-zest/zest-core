@@ -21,3 +21,7 @@ Start with the **4-Track Corridor VSM** to compare active work against waiting a
 6. **[Digital Standards Cross-Walk Matrix](../exhibits/zest_vte_schema_matrix.html)** — Field-level alignment across maritime, customs, `eFTI`, rail/road, e-invoicing, and instant payment rails.
 
 --
+
+---
+
+* **Interactive Tool:** [168-Hour Corridor Simulator](batch-analysis.md#168-hour-interactive-corridor-simulator)
