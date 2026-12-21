@@ -1,4 +1,4 @@
-site_name: Project ZeST
+site_name: Project Open ZeST
 site_url: https://open-zest.web.app
 repo_url: https://github.com/open-zest/zest-core
 repo_name: open-zest/zest-core
@@ -44,19 +44,20 @@ nav:
       - Regulatory & Admin:
           - Data Standards Glossary (End-to-End): domains/regulatory-admin/data-standards-glossary.md
           - Continuity, Gaps & Omissions: domains/regulatory-admin/continuity-gaps-analysis.md
+          - EU Industrial AI Blueprint (2027 Annex): submissions/industrial-ai-blueprint-2027-annex.md
       - Financial:
           - Velocity of Money: domains/financial/velocity-of-money.md
           - Contract Lifecycle: domains/financial/contract-lifecycle.md
       - Data:
-          - Definition: domains/data/definition.md
+          - EU Mandates & Definition: domains/data/definition.md
           - eCommerce: domains/data/ecommerce.md
-          - Process Flow: domains/data/process-flow.md
+          - Data Token Flow: domains/data/process-flow.md
       - Physical Internet:
-          - Process Flow: domains/physical-internet/process-flow.md
+          - 4-Phase Corridor Evolution: domains/physical-internet/process-flow.md
   - Process Management:
       - Toolkit Overview: process-management/index.md
       - Value Stream Mapping (VSM): process-management/vsm.md
-      - Process Flow: process-management/process-flow.md
+      - End-to-End Process Flow: process-management/process-flow.md
       - Theory of Constraints (ToC): process-management/theory-of-constraints.md
       - SMED: process-management/smed.md
       - Load Balance: process-management/load-balance.md
@@ -73,8 +74,4 @@ nav:
           - 06 CEE 3SI Corridor Parity: series/s01/06-cee-3si-corridor-parity.md
           - 07 Corridors as Assembly Lines: series/s01/07-corridors-as-assembly-lines.md
       - S2 — Sidings & Demurrage: series/s2.md
-      - Sq: series/sq.md
-      - Sx: series/sx.md
-      - Sy: series/sy.md
-      - Sz: series/sz.md
   - About: about/index.md

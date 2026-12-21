@@ -4,6 +4,6 @@
 
 ---
 
-* **Up:** [Toolkit](smed.md)
+* **Up:** [Toolkit Overview](index.md)
 * **Next:** [Batch Analysis](batch-analysis.md)
 * **Repository:** [open-zest/zest-core](https://github.com/open-zest/zest-core)

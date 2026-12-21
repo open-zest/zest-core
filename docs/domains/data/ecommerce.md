@@ -4,7 +4,7 @@
 
 ---
 
-* **Up:** [Data](definition.md)
+* **Up:** [Domains Overview](../index.md)
 * **Next:** [Data Process Flow](process-flow.md)
 * **Repository:** [open-zest/zest-core](https://github.com/open-zest/zest-core)
 

@@ -1,4 +1,4 @@
-# Pillar 3: Systems & Batch Operations
+# Process Management Toolkit
 
 Process control, `Data-Before-Physical` gates, `uhOh` exception isolation, and discrete batch / `Mux` flow across corridor handoffs.
 
@@ -13,7 +13,7 @@ Process control, `Data-Before-Physical` gates, `uhOh` exception isolation, and d
 
 Start with the **4-Track Corridor VSM** to compare active work against waiting and tied-up cash across `M1–M7` (or edit the JSON presets for your own corridor), then open the companion swimlanes for step-by-step roles, data links, and cash release:
 
-1. **[4-Track Corridor VSM (Forkable Template)](../exhibits/zest_eu_tent_vte_corridor.html)** — Four stacked tracks (*Logistical Data*, *Regulatory / Customs*, *Financial Flow*, *Physical Movement*) with Value-Add vs. Wait ratios and editable presets.
+1. **[4-Track Corridor VSM (Forkable Template)](../exhibits/zest_corridor_vsm.html)** — Four stacked tracks (*Logistical Data*, *Regulatory / Customs*, *Financial Flow*, *Physical Movement*) with Value-Add vs. Wait ratios and editable presets.
 2. **[EU Corridor & Delivery Proof Swimlane](../exhibits/zest_eu_tent_vte_corridor.html)** — 13-lane end-to-end operational, customs (`eFTI`), and bank payout flow across `M1–M7`.
 3. **[Financial Flow & Cash Release Swimlane](../exhibits/zest_vte_financial_wip.html)** — Synchronized view showing how cutting port/border wait and verifying dock sign-off unlocks `<10s` payout or early financing.
 4. **[12-Swimlane Process Evolution](../exhibits/swimlane-process-evolution.html)** — Four-phase progression from legacy rail breakeven down to direct transfer.

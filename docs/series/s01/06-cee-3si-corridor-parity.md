@@ -38,6 +38,6 @@ European investment capital will be hard-pressed to find a better investment str
 
 ## Interactive Architecture & Verification Links
 
-* [Interactive 168-Hour Corridor Simulator](../../process-management/index.md)
+* [Interactive 168-Hour Corridor Simulator](../../process-management/batch-analysis.md#168-hour-interactive-corridor-simulator)
 * [TEN-T & Three Seas Catchment Map](../../domains/geography/tent-corridors.md)
 * [Synchronized Physical & Working-Capital Swimlanes](../../exhibits/zest_eu_tent_vte_corridor.html)

@@ -43,4 +43,4 @@ Charter markets reward hull turn-time, and factory supply chains reward predicta
 
 ---
 
-**Series Navigation:** [← Part 1: The Data Timing Problem](01-data-timing-problem.md) | *Next: Part 3 — Dry Port Granularity & cutting the rail-vs-truck breakeven from 550 km to 195 km (Nov 26)*
+**Series Navigation:** [← Part 1: The Data Timing Problem](01-data-timing-problem.md) | [Part 3: Separating Transport Time from Transition Dwell](03-corridor-value-stream-map.md)

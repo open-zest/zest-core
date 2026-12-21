@@ -4,6 +4,6 @@
 
 ---
 
-* **Up:** [Toolkit](theory-of-constraints.md)
+* **Up:** [Toolkit Overview](index.md)
 * **Next:** [Load Balance](load-balance.md)
 * **Repository:** [open-zest/zest-core](https://github.com/open-zest/zest-core)
