@@ -15,4 +15,4 @@ The operational swimlane maps **who owns each handoff** across milestones `M1–
 * **Up:** [Toolkit Overview](index.md)
 * **Next:** [Theory of Constraints (ToC)](theory-of-constraints.md)
 * **Companion View:** [Value Stream Mapping (VSM)](vsm.md)
-* **Synch Points:** [Conceptual Model — Synch Points](../conceptual-model/synch-points.md)
+* **Synch Points:** [Conceptual Model — Synch Points](../conceptual-model/index.md#synch-points)

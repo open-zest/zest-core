@@ -29,9 +29,7 @@ draft_docs: |
 
 nav:
   - Home: index.md
-  - Conceptual Model:
-      - Stacked Process Flows: conceptual-model/index.md
-      - Synch Points: conceptual-model/synch-points.md
+  - Conceptual Model: conceptual-model/index.md
   - Domains:
       - Overview: domains/index.md
       - Geography:

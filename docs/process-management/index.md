@@ -3,7 +3,7 @@
 Process control, `Data-Before-Physical` gates, `uhOh` exception isolation, and discrete batch / `Mux` flow across corridor handoffs.
 
 * **[Series 1 & Series 2 Hub](../series/index.md):** *Europe's Intermodal Reset* (Parts 1–7) and *Series 2: Discrete Batch Process Management*.
-* **[Zero-CapEx Blueprint](../conceptual-model/synch-points.md):** State-gate, synchronized-stream, and scenario-delta blueprints.
+* **[Zero-CapEx Blueprint](../conceptual-model/index.md#synch-points):** State-gate, synchronized-stream, and scenario-delta blueprints.
 * **[Data-Before-Physical Spec](../primer/index.md):** `BOUND`/`UNBOUND` state transitions, TTLs, and `uhOh` exception isolation.
 * **[Discrete-Event Methodology](batch-analysis.md):** SimPy simulation and multi-actor process control methods.
 

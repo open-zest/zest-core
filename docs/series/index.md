@@ -8,7 +8,7 @@ Applied essays translating **Project ZeST** systems engineering into European in
 
 1. **[Part 1: The Data Timing Problem](s01/01-data-timing-problem.md)** → [Conceptual Model](../conceptual-model/index.md)
 2. **[Part 2: The Suez–Gibraltar Arc](s01/02-suez-gibraltar-arc.md)** → [TEN-T Corridors](../domains/geography/tent-corridors.md)
-3. **[Part 3: Upstream State Gating](s01/03-corridor-value-stream-map.md)** → [Synch Points](../conceptual-model/synch-points.md)
+3. **[Part 3: Upstream State Gating](s01/03-corridor-value-stream-map.md)** → [Synch Points](../conceptual-model/index.md#synch-points)
 4. **[Part 4: Error-Proofing the Corridor](s01/04-corridor-error-proofing.md)** → [Continuity & Gaps Analysis](../domains/regulatory-admin/continuity-gaps-analysis.md)
 5. **[Part 5: The Dock-to-Bank Dividend](s01/05-dock-to-bank-dividend.md)** → [Velocity of Money](../domains/financial/velocity-of-money.md)
 6. **[Part 6: CEE & 3SI Corridor Parity](s01/06-cee-3si-corridor-parity.md)** → [Dry Ports & 3SI Map](../domains/geography/dry-ports.md)

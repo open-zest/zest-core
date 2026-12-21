@@ -23,5 +23,5 @@ Project Open ZeST organizes European Union intermodal freight (EU IM FR ) into *
 ---
 
 * **Up:** [Home](../index.md)
-* **Conceptual Framing:** [Stacked Process Flows](../conceptual-model/index.md) · [Synch Points](../conceptual-model/synch-points.md)
+* **Conceptual Framing:** [Stacked Process Flows](../conceptual-model/index.md) · [Synch Points](../conceptual-model/index.md#synch-points)
 * **Policy Annex:** [EU Industrial AI Blueprint (2027 Annex)](../submissions/industrial-ai-blueprint-2027-annex.md)

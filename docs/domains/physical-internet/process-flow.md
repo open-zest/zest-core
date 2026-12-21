@@ -17,4 +17,4 @@ Physical Internet routing treats containers, swap bodies, and rail wagons as mod
 ---
 
 * **Up:** [Domains Overview](../index.md)
-* **Conceptual Model:** [Synch Points](../../conceptual-model/synch-points.md)
+* **Conceptual Model:** [Synch Points](../../conceptual-model/index.md#synch-points)
