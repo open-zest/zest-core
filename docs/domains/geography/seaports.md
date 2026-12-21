@@ -2,6 +2,12 @@
 
 All European rail corridors modeled in Project ZeST operate **single-stack** container trains (constrained by overhead electrification and loading gauge). Because physical train capacity cannot simply be stacked higher, corridor throughput depends on protecting rail slot timing and eliminating port-side dwell.
 
+## EU TEN-T Regions Reference
+
+![EU TEN-T Regions](../../assets/images/ZeST_EU_TEN-T_Regions.png)
+
+---
+
 ## Priority Corridor Matrix
 
 | Corridor / Axis | Anchor Gateways | Primary Physical Constraint | Digital Synchronization Lever |
@@ -14,11 +20,5 @@ All European rail corridors modeled in Project ZeST operate **single-stack** con
 ## Modeling Scope
 
 Each corridor entry maps directly to parameter profiles in `zest-core` (`solvers/dwell_sim.py` and `solvers/milkrun_sim.py`), allowing terminal operators and policy teams to stress-test pre-arrival clearance against local rail-slot scarcity.
-
----
-
-## EU TEN-T Regions Reference
-
-![EU TEN-T Regions](../../assets/images/ZeST_EU_TEN-T_Regions.png)
 
 * **Interactive Network Map:** [TEN-T Corridors](tent-corridors.md)

@@ -12,7 +12,7 @@ Intermodal freight runs as **three stacked process streams** coupled across vert
 
 * **1. Financial Stream:** [Velocity of Money](../domains/financial/velocity-of-money.md) · [Contract Lifecycle](../domains/financial/contract-lifecycle.md)
 * **2. Data & Regulatory Stream:** [EU Mandates & Data Definitions](../domains/data/definition.md) · [Data Standards Glossary](../domains/regulatory-admin/data-standards-glossary.md) · [Continuity, Gaps & Omissions](../domains/regulatory-admin/continuity-gaps-analysis.md) · [Data Token Flow](../domains/data/process-flow.md)
-* **3. Physical Stream:** [Seaports](../domains/geography/seaports.md) · [TEN-T Corridors](../domains/geography/tent-corridors.md) · [Dry Ports](../domains/geography/dry-ports.md) · [4-Phase Corridor Evolution](../domains/physical-internet/process-flow.md)
+* **3. Physical Stream:** [Seaports](../domains/geography/seaports.md) · [TEN-T Corridors](../domains/geography/tent-corridors.md) · [Dry Ports](../domains/geography/dry-ports.md) · [EU TEN-T & VTE Baseline](../domains/physical-internet/process-flow.md) · [4-Phase Corridor Evolution](../domains/physical-internet/corridor-evolution.md)
 
 ---
 

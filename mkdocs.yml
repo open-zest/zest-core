@@ -55,7 +55,8 @@ nav:
           - Velocity of Money: domains/financial/velocity-of-money.md
           - Contract Lifecycle: domains/financial/contract-lifecycle.md
       - Physical Internet:
-          - 4-Phase Corridor Evolution: domains/physical-internet/process-flow.md
+          - EU TEN-T & VTE Baseline: domains/physical-internet/process-flow.md
+          - 4-Phase Corridor Evolution: domains/physical-internet/corridor-evolution.md
   - Primer: primer/index.md
   - Process Management:
       - Toolkit Overview: process-management/index.md
@@ -67,6 +68,7 @@ nav:
       - Batch Analysis: process-management/batch-analysis.md
   - Submissions:
       - Overview: submissions/index.md
+      - eFTI FTI004 Registry Annex: submissions/efti-fti004-registry-annex.md
       - EU Industrial AI Blueprint (2027 Annex): submissions/industrial-ai-blueprint-2027-annex.md
   - LinkedIn Series: series/index.md
   - About: about/index.md
