@@ -1,6 +1,6 @@
-# Domains Overview — IM FR EU
+# Domains Overview — European Union Intermodal Freight
 
-Project Open ZeST organizes European intermodal freight (`IM FR EU`) into **four primary domains** supported by **two execution layers**. Together they define the physical network, governance rules, statutory checkpoints, working-capital triggers, and token handoffs required before committing civil infrastructure CapEx.
+Project Open ZeST organizes European Union intermodal freight (EU IM FR ) into **four primary domains** supported by **two execution layers**. Together they define the physical network, governance rules, statutory checkpoints, working-capital triggers, and token handoffs required before committing civil infrastructure CapEx.
 
 ---
 
