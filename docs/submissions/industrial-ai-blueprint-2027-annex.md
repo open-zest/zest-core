@@ -78,7 +78,7 @@ Evaluating corridor performance requires separating line-haul velocity from term
 ## 6. Split-Stack Architecture & Mode-Agnostic Primitives
 
 * **Primitive 1 — Persistent Cargo Anchor:** ISO 6346 / ILU Container ID remains constant across vessel, rail, barge, and truck legs.
-* **Primitive 2 — Explicit Trip Lifecycle:** `PLANNED → IN_TRANSIT → DELIVERED` with explicit error closure (`EXCEPTION_TERMINATED`) so reused containers never inherit stale MRNs or UILs.
+* **Primitive 2 — Explicit Trip Lifecycle:** `PLANNED → IN_TRANSIT → DELIVERED` with explicit error closure (`EXCEPTION_TERMINATED`) so reused containers do not inherit stale MRNs or UILs.
 * **Primitive 3 — Time-Bounded Asset Binding (TTL):** Every `BOUND` / `UNBOUND` event carries a finite lease (12–24h quay buffer; scheduled transit window; delivery slot). Timeouts automatically trigger an `ORPHANED` alert before demurrage compounds and degrade verification state to unconfirmed rather than silently remaining active.
 
 ```json
@@ -94,17 +94,30 @@ Evaluating corridor performance requires separating line-haul velocity from term
   "location_locode": "NLRTM",
   "expires_at_utc": "2026-11-26T06:00:00Z"
 }
-7. End-to-End Milestones (M1–M7): Operational to Financial Flow
-Node	Corridor Milestone	Source Records & Validation Gate	Before → After Operational / Cash Effect
-M1	Order & Booking (CASH_CLOCK_STARTED)	EN 16931 PO/Invoice ref, eFTI booking, vLEI entity ID linked upfront.	Siloed booking/box IDs → Linked container, order, and destination zone from day one.
-M2	Ship Loading & Title (ON_BOARD_CONFIRMED)	DCSA eBL 3.0 title separated from ICS2 security & BAPLIE stowage plan.	Paper/PDF holds → Digital loading and title verified while vessel is at sea.
-M3	T-5 Pre-Arrival Clearance (PRE_CLEARED_FOR_RAIL)	eFTI + NCTS T1 customs + carrier release; ~3% holds split to hold lane.	~57.4h post-arrival wait → ~4.4h direct transfer; rare holds do not block train.
-M4	Rail Handover & Hub 1 (ON_CORRIDOR_RAIL)	Wagon/EVN assignment records & dynamic re-binding on switches.	Yard re-sorting & broken links → Scheduled train blocks & synced arrival tracking.
-M5	Border Check & Hub 2 (BORDER_CLEARED)	Cross-border eFTI & customs transit status verified prior to border.	Trains parked for paper checks → Smooth digital clearance with minimal/zero wait.
-M6	Dock Delivery Sign-Off (DELIVERY_CONFIRMED)	QES ePOD/eCMR with verified signer; damage/shortage hold flag.	Paper receipt lag → Instant empty-container return stop-clock & clean trigger.
-M7	Bank Approval & Payout (PAID_AND_CLOSED)	Short ref to bank compliance/credit gate; ISO 20022 SEPA Instant.	Weeks of manual checks → <10s payout/SCF release (buyer still settles Net 30/60).
-8. Governance, Fast Certification & Pre-Pilot Guardrails
-Human Agency & Deterministic Guardrails: Separating probabilistic message translation from rule-based execution keeps dispatchers, customs clerks, and terminal operators in command of true exceptions rather than re-keying PDFs.
-Reusable COTS Certification: Certify the outer deterministic interface (schema validation, audit logging, non-inferential fallback, human escalation) once for COTS eFTI-compliant SaaS + bounded AI middleware so assurance transfers across TEN-T corridors without national recertification.
-Off-Peak Pooled Compute: Asynchronous, interruptible freight workloads (pre-submission validation, regulatory diffing, corridor simulation sweeps) fit off-peak European compute capacity (including EuroHPC AI Factories).
-Phase 1 Pilot Guardrails: (1) Single-buyer door-to-dock FCL baseline before multi-buyer LCL deconsolidation; (2) Open-account Net 30/60 via SCF discounting rather than forcing early buyer cash debit; (3) Open governance choice for Layer 2 reliance liability (eIDAS 2.0 QTSP, Port PCS / eFTI B2B extension, or regulated bank trade utility).
+```
+
+---
+
+## 7. End-to-End Milestones (M1–M7): Operational to Financial Flow
+
+| Node | Corridor Milestone | Source Records & Validation Gate | Before → After Operational / Cash Effect |
+| :--- | :--- | :--- | :--- |
+| **M1** | **Order & Booking** (`CASH_CLOCK_STARTED`) | `EN 16931` PO/Invoice ref, `eFTI` booking, `vLEI` entity ID linked upfront. | Siloed booking/box IDs → Linked container, order, and destination zone from day one. |
+| **M2** | **Ship Loading & Title** (`ON_BOARD_CONFIRMED`) | `DCSA eBL 3.0` title separated from `ICS2` security & `BAPLIE` stowage plan. | Paper/PDF holds → Digital loading and title verified while vessel is at sea. |
+| **M3** | **T-5 Pre-Arrival Clearance** (`PRE_CLEARED_FOR_RAIL`) | `eFTI` + `NCTS T1` customs + carrier release; ~3% holds split to hold lane. | ~57.4h post-arrival wait → ~4.4h direct transfer; rare holds do not block train. |
+| **M4** | **Rail Handover & Hub 1** (`ON_CORRIDOR_RAIL`) | Wagon/`EVN` assignment records & dynamic re-binding on switches. | Yard re-sorting & broken links → Scheduled train blocks & synced arrival tracking. |
+| **M5** | **Border Check & Hub 2** (`BORDER_CLEARED`) | Cross-border `eFTI` & customs transit status verified prior to border. | Trains parked for paper checks → Smooth digital clearance with minimal/zero wait. |
+| **M6** | **Dock Delivery Sign-Off** (`DELIVERY_CONFIRMED`) | QES `ePOD`/`eCMR` with verified signer; damage/shortage hold flag. | Paper receipt lag → Instant empty-container return stop-clock & clean trigger. |
+| **M7** | **Bank Approval & Payout** (`PAID_AND_CLOSED`) | Short ref to bank compliance/credit gate; `ISO 20022` `SEPA Instant`. | Weeks of manual checks → <10s payout/SCF release (buyer still settles Net 30/60). |
+
+---
+
+## 8. Governance, Fast Certification & Pre-Pilot Guardrails
+
+* **Human Agency & Deterministic Guardrails:** Separating probabilistic message translation from rule-based execution keeps dispatchers, customs clerks, and terminal operators in command of true exceptions rather than re-keying PDFs.
+* **Reusable COTS Certification:** Certify the outer deterministic interface (schema validation, audit logging, non-inferential fallback, human escalation) once for COTS `eFTI`-compliant SaaS + bounded AI middleware so assurance transfers across TEN-T corridors without national recertification.
+* **Off-Peak Pooled Compute:** Asynchronous, interruptible freight workloads (pre-submission validation, regulatory diffing, corridor simulation sweeps) fit off-peak European compute capacity (including EuroHPC AI Factories).
+* **Phase 1 Pilot Guardrails:**
+    1. Single-buyer door-to-dock FCL baseline before multi-buyer LCL deconsolidation;
+    2. Open-account Net 30/60 via SCF discounting rather than forcing early buyer cash debit;
+    3. Open governance choice for Layer 2 reliance liability (`eIDAS 2.0` QTSP, Port PCS / `eFTI` B2B extension, or regulated bank trade utility).
