@@ -20,12 +20,17 @@ theme:
     - navigation.instant
     - navigation.indexes
     - navigation.top
+    - navigation.footer
 
 plugins:
   - search
 
 draft_docs: |
   drafts/
+
+not_in_nav: |
+  /series/s01/*.md
+  /series/s2.md
 
 nav:
   - Home: index.md
@@ -39,6 +44,10 @@ nav:
       - Self-Management:
           - Existing Orgs (incl. EU): domains/self-management/existing-orgs.md
           - Analogous Industries: domains/self-management/analogous-industries.md
+      - Data:
+          - EU Mandates & Definition: domains/data/definition.md
+          - eCommerce: domains/data/ecommerce.md
+          - Data Token Flow: domains/data/process-flow.md
       - Regulatory & Admin:
           - Data Standards Glossary (End-to-End): domains/regulatory-admin/data-standards-glossary.md
           - Continuity, Gaps & Omissions: domains/regulatory-admin/continuity-gaps-analysis.md
@@ -46,30 +55,16 @@ nav:
       - Financial:
           - Velocity of Money: domains/financial/velocity-of-money.md
           - Contract Lifecycle: domains/financial/contract-lifecycle.md
-      - Data:
-          - EU Mandates & Definition: domains/data/definition.md
-          - eCommerce: domains/data/ecommerce.md
-          - Data Token Flow: domains/data/process-flow.md
       - Physical Internet:
           - 4-Phase Corridor Evolution: domains/physical-internet/process-flow.md
+  - Primer: primer/index.md
   - Process Management:
       - Toolkit Overview: process-management/index.md
       - Value Stream Mapping (VSM): process-management/vsm.md
       - End-to-End Process Flow: process-management/process-flow.md
-      - Theory of Constraints (ToC): process-management/theory-of-constraints.md
       - SMED: process-management/smed.md
       - Load Balance: process-management/load-balance.md
+      - Theory of Constraints (ToC): process-management/theory-of-constraints.md
       - Batch Analysis: process-management/batch-analysis.md
-  - Primer: primer/index.md
-  - LinkedIn Series:
-      - Series Index: series/index.md
-      - S1 — Europe's Intermodal Reset:
-          - 01 Data Timing Problem: series/s01/01-data-timing-problem.md
-          - 02 Suez-Gibraltar Arc: series/s01/02-suez-gibraltar-arc.md
-          - 03 Corridor Value Stream Map: series/s01/03-corridor-value-stream-map.md
-          - 04 Corridor Error-Proofing: series/s01/04-corridor-error-proofing.md
-          - 05 Dock-to-Bank Dividend: series/s01/05-dock-to-bank-dividend.md
-          - 06 CEE 3SI Corridor Parity: series/s01/06-cee-3si-corridor-parity.md
-          - 07 Corridors as Assembly Lines: series/s01/07-corridors-as-assembly-lines.md
-      - S2 — Sidings & Demurrage: series/s2.md
+  - LinkedIn Series: series/index.md
   - About: about/index.md

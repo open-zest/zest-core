@@ -19,9 +19,3 @@ Project Open ZeST organizes European Union intermodal freight (EU IM FR ) into *
 
 * **[Data Layer](data/definition.md):** Mandate definitions, [eCommerce](data/ecommerce.md) parcel/container convergence, and [Data Process Flow](data/process-flow.md) pre-validation rules.
 * **[Physical Internet Layer](physical-internet/process-flow.md):** Mode-agnostic container state transitions and the 4-phase [Swimlane Process Evolution](../exhibits/swimlane-process-evolution.html) from 750 km legacy rail breakeven down to 195 km pre-sorted cut-through.
-
----
-
-* **Up:** [Home](../index.md)
-* **Conceptual Framing:** [Stacked Process Flows](../conceptual-model/index.md) · [Synch Points](../conceptual-model/index.md#synch-points)
-* **Policy Annex:** [EU Industrial AI Blueprint (2027 Annex)](../submissions/industrial-ai-blueprint-2027-annex.md)

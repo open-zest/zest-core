@@ -9,10 +9,3 @@ The operational swimlane maps **who owns each handoff** across milestones `M1–
 <p><a href="../../exhibits/zest_eu_tent_vte_corridor.html" target="_blank" rel="noopener"><strong>Open Full-Screen 13-Lane TEN-T &amp; VTE Swimlane &rarr;</strong></a></p>
 
 * **4-Phase Maturity Roadmap:** [4-Phase Corridor Evolution (750 km to 195 km Breakeven)](../domains/physical-internet/process-flow.md)
-
----
-
-* **Up:** [Toolkit Overview](index.md)
-* **Next:** [Theory of Constraints (ToC)](theory-of-constraints.md)
-* **Companion View:** [Value Stream Mapping (VSM)](vsm.md)
-* **Synch Points:** [Conceptual Model — Synch Points](../conceptual-model/index.md#synch-points)

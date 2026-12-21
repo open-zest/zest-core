@@ -32,4 +32,3 @@ An open-source (Apache 2.0) systems engineering advocacy and reference architect
 ---
 
 * **Interactive Tool:** [168-Hour Corridor Simulator](process-management/batch-analysis.md#168-hour-interactive-corridor-simulator)
-* **Standards Cross-Walk:** [Data Standards Glossary (End-to-End)](domains/regulatory-admin/data-standards-glossary.md)

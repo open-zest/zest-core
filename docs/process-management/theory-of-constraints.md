@@ -10,10 +10,3 @@ Applying Goldratt's **Theory of Constraints** to European intermodal corridors r
 2. **Exploit the Constraint:** Strip non-moving administrative holds out of the bottleneck resource. Never occupy an active rail loading track or critical passing siding with wagons awaiting `NCTS` transit clearance or manifest reconciliation.
 3. **Subordinate Upstream Batching (The Rope):** Release containers from the marine quay to the railhead strictly in right-sized, pre-cleared rakes matched to the corridor's binding siding and timetable slot (`T-5` gating).
 4. **Elevate Only After Process Stabilization:** Target civil CapEx (siding extensions, electrification upgrades) selectively at verified physical bottlenecks *after* administrative dwell has been squeezed out.
-
----
-
-* **Up:** [Toolkit Overview](index.md)
-* **Next:** [SMED](smed.md)
-* **Series Application:** [Series 2 — Demurrage, Detention & 740m Sidings](../series/s2.md)
-* **Simulation Evidence:** [Batch Analysis & 168-Hour Simulator](batch-analysis.md)

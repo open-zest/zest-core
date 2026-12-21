@@ -19,9 +19,3 @@ Project ZeST does not propose replacing established European or international in
 * **Keep commercial terms private:** Rates, contracts, and customer allocations stay inside carrier, forwarder, and shipper systems.
 * **Federate verification tokens:** Share only minimal identifiers, lease-bound asset bindings (`BOUND` / `UNBOUND` with TTL), and exception flags across organizational boundaries.
 * **Isolate holds early:** Route incomplete or disputed records to structured exception queues so mainline rail blocks and clean cohorts keep moving.
-
----
-
-* **Up:** [Domains Overview](../index.md)
-* **Companion Page:** [Analogous Industries](analogous-industries.md)
-* **Standards Cross-Walk:** [Data Standards Glossary (End-to-End)](../regulatory-admin/data-standards-glossary.md)

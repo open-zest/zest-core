@@ -18,10 +18,3 @@ Rather than forcing 100% of discharged boxes through a single worst-case adminis
 1. **Stream A — Pre-Validated Express ("Clean Doc"):** `98–99%` schema-clean units locked at `T-5` bypass long-term stacking for scheduled block-train departure.
 2. **Stream B — Standard Scheduled Buffer:** Known commercial storage or deferred inland delivery windows routed to planned off-dock or dry-port buffers.
 3. **Stream C — Exception Quarantine (`uhOh`):** Incomplete filings or physical inspection holds isolated immediately so variance never starves main-line rail utilization.
-
----
-
-* **Up:** [Toolkit Overview](index.md)
-* **Next:** [Batch Analysis](batch-analysis.md)
-* **Catchment Visuals:** [TEN-T Network Map](../domains/geography/tent-corridors.md) · [Dry Ports & 3SI Breakeven Map](../domains/geography/dry-ports.md)
-* **Series Reference:** [S1 Part 1 — Virtual Capacity](../series/s01/01-data-timing-problem.md) · [S1 Part 6 — CEE & 3SI Parity](../series/s01/06-cee-3si-corridor-parity.md)

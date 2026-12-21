@@ -19,8 +19,3 @@ Project Open ZeST does not sell proprietary platform software or commercial mode
 * **[2027 Thesis & Architecture Roadmap (HTML Exhibit)](../exhibits/project_zest_2027_thesis_and_roadmap.html)**
 * **[EU Industrial AI Blueprint — 2027 Technical Annex](../submissions/industrial-ai-blueprint-2027-annex.md)**
 * **[GitHub Repository (`open-zest/zest-core`)](https://github.com/open-zest/zest-core)**
-
----
-
-* **Up:** [Home](../index.md)
-* **Start Here:** [Conceptual Model](../conceptual-model/index.md) · [Domains Overview](../domains/index.md) · [Process Management Toolkit](../process-management/index.md)

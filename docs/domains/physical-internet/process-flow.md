@@ -13,8 +13,3 @@ Physical Internet routing treats containers, swap bodies, and rail wagons as mod
 * **EU TEN-T & VTE Baseline:** [Open Full-Screen Exhibit](../../exhibits/zest_eu_tent_vte_corridor.html)
 * **Process Management Swimlane:** [Process Flow](../../process-management/process-flow.md)
 * **Timing & Waste View:** [Value Stream Map (VSM)](../../process-management/vsm.md)
-
----
-
-* **Up:** [Domains Overview](../index.md)
-* **Conceptual Model:** [Synch Points](../../conceptual-model/index.md#synch-points)

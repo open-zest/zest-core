@@ -19,11 +19,3 @@ History across equally competitive, safety-critical sectors shows a consistent p
 | **European Broadcasting Union (`EBU RDS / RDS-TMC`)** | European Broadcast & Traffic (`1984`) | Embedded a lightweight `57 kHz` digital subcarrier onto existing analog FM waves so competing automotive head units could switch cross-border towers and re-route around highway closures without ripping out legacy infrastructure. | Layer lightweight `FTI004` / `UIL` synchronization pointers over existing port PCS, customs, and rail telematics systems—no rip-and-replace required. |
 | **ETSI & 3GPP (`2G-to-5G` Coexistence)** | European Telecoms (`1988–2020s`) | Avoided overnight network cutovers via pre-deployment protocol sandboxes and multi-standard coexistence (`2G` / `4G` / `5G` running simultaneously during step-wise migration). | Use `zest-core` as an open pre-deployment corridor sandbox—running a pre-validated express rail stream alongside legacy exception buffers. |
 | **EU EOBD & IATA ONE Record** | Vehicle Telemetry & Air Cargo (`2001 / 2017–2026`) | `EU EOBD` exposed standardized boundary readiness codes over a universal port while keeping internal OEM algorithms private; `IATA ONE Record` shifts air cargo from point-to-point messaging to permissioned URI/token state channels. | Expose deterministic boundary readiness (`BOUND` / `UNBOUND`, customs/title green light) at corridor gates while keeping commercial rates and internal dispatch private. |
-
----
-
-* **Up:** [Domains Overview](../index.md)
-* **Companion Page:** [Existing Organizations & Governance Bodies](existing-orgs.md)
-* **Enacted EU Mandates:** [EU Mandates & End-to-End Data Definitions](../data/definition.md)
-* **Process Methods:** [Process Management Toolkit](../../process-management/index.md)
-* **Financial Link:** [Velocity of Money](../financial/velocity-of-money.md)

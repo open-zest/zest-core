@@ -37,9 +37,3 @@ In the 1,500-container `zest-core` discrete-event simulation baseline, enforcing
 * **[13-Lane EU TEN-T & VTE Corridor Swimlane](../exhibits/zest_eu_tent_vte_corridor.html)**
 * **[Expanded VTE Financial WIP Swimlane](../exhibits/zest_vte_financial_wip_expanded-v2.html)**
 * **[DigitalTrade4.EU Intermodal Decoupling Brief](../exhibits/zest_digitaltrade4eu_brief.html)**
-
----
-
-* **Up:** [Home](../index.md)
-* **Next:** [Domains Overview](../domains/index.md)
-* **Toolkit:** [Process Management](../process-management/index.md)

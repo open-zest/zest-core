@@ -19,9 +19,3 @@ Linking physical movement to bank settlement across standard **Net 30/60 open-ac
 * **EN 16931 Physical Blind Spot:** Standard EU e-invoices lack structured fields for ISO 6346 container IDs, eFTI UILs, or MRNs—bind physical unit references in the Layer 2 operational record before financing release.
 * **ISO 20022 Short Reference Limit:** Instant payment rails (`pacs.008`) carry max 140c unstructured / 35c `EndToEndId`—keep full shipping files at their source systems and transmit only a clean confirmation reference to the bank gate.
 * **Four-Way Entity Silo:** Customs uses EORI, tax/eFTI uses VAT/EUID, rail uses RICS, and banks require LEI/IBAN (10.6% exact LEI match rate)—resolve via upfront vLEI / EUDI Wallet identity cross-walk[cite: 7].
-
----
-
-* **Up:** [Domains Overview](../index.md)
-* **Companion Page:** [Velocity of Money](velocity-of-money.md)
-* **Standards Cross-Walk:** [Data Standards Glossary (End-to-End)](../regulatory-admin/data-standards-glossary.md)

@@ -23,7 +23,4 @@ In the 1,500-container `zest-core` discrete-event baseline, externalizing data s
 
 ---
 
-* **Up:** [Toolkit Overview](index.md)
-* **Next:** [Load Balance](load-balance.md)
 * **Interactive Testbed:** [Two-Speed Terminal Sandbox](../exhibits/zest_two_speed_terminal_sandbox.html)
-* **Series Reference:** [S1 Part 4 — Corridor Error-Proofing](../series/s01/04-corridor-error-proofing.md)

@@ -55,8 +55,4 @@ Because every functional layer above already possesses an established schema and
 
 ---
 
-* **Up:** [Domains Overview](../index.md)
-* **Next:** [eCommerce & Consolidated Flows](ecommerce.md)
-* **Operational Document Cross-Walk:** [Data Standards Glossary (End-to-End)](../regulatory-admin/data-standards-glossary.md)
-* **Seam & Binding Analysis (`FTI004`):** [Continuity, Gaps & Omissions](../regulatory-admin/continuity-gaps-analysis.md)
 * **Interactive Cross-Walks:** [eFTI & UN/CEFACT MMT-RDM Matrix](../../exhibits/zest_efti_mmt_rdm_matrix.html) · [VTE & Settlement Schema Matrix](../../exhibits/zest_vte_schema_matrix.html)

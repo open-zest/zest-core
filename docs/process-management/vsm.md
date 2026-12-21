@@ -8,6 +8,4 @@ The VSM view stacks four synchronized flows—**Logistical Data**, **Regulatory/
 
 ---
 
-* **Up:** [Process Management Toolkit](index.md)
-* **Companion View:** [Process Flow (Swimlane)](process-flow.md)
 * **Simulator:** [168-Hour Corridor Simulator](batch-analysis.md#168-hour-interactive-corridor-simulator)
