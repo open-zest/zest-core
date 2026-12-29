@@ -38,8 +38,8 @@ not_in_nav: |
 nav:
   - Home: index.md
   - Conceptual Model & 3 Flows: conceptual-model/index.md
-  - Corridor Baseline & Migration:
-      - EU TEN-T & VTE Baseline: domains/physical-internet/process-flow.md
+  - Physical Internet — Corridor Flow:
+      - '"The View" (EU TEN-T & VTE Baseline)': domains/physical-internet/process-flow.md
       - 4-Phase Corridor Evolution: domains/physical-internet/corridor-evolution.md
   - Financial Lifecycle: domains/financial/lifecycle-velocity.md
   - Data Lifecycle & eCommerce:
@@ -51,13 +51,14 @@ nav:
       - Overview: submissions/index.md
       - eFTI FTI004 Registry Annex: submissions/efti-fti004-registry-annex.md
       - EU Industrial AI Blueprint (2027 Annex): submissions/industrial-ai-blueprint-2027-annex.md
-  - Physical Internet Geography:
+  - Physical Internet — Geography:
       - Seaports (Self-Managing Corridors): domains/geography/seaports.md
       - TEN-T Corridors (Load Balance Europe): domains/geography/tent-corridors.md
       - Dry Ports (Self-Managed Flow): domains/geography/dry-ports.md
   - Regulatory & Admin Tailwinds:
       - EU Mandates & Definition: domains/data/definition.md
       - Data Standards Glossary (End-to-End): domains/regulatory-admin/data-standards-glossary.md
+      - Corridor-to-Bank Schema Cross-Walk (Exhibit 3): domains/regulatory-admin/corridor-bank-schema-crosswalk.md
       - Continuity, Gaps & Omissions: domains/regulatory-admin/continuity-gaps-analysis.md
   - Paradigm of Self-Management:
       - Existing Orgs (incl. EU): domains/self-management/existing-orgs.md

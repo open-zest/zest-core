@@ -23,3 +23,5 @@ AI wrappers may assist shippers in normalizing messy legacy PDFs *upstream* of `
 
 * **Financial WIP Swimlane:** [Expanded VTE Financial WIP Exhibit](../../exhibits/zest_vte_financial_wip_expanded-v2.html)
 * **Split-Stack Brief:** [DigitalTrade4.EU Intermodal Decoupling Brief](../../exhibits/zest_digitaltrade4eu_brief.html)
+
+* **Schema Cross-Walk (Exhibit 3):** [EU Corridor-to-Bank Schema Cross-Walk & Pre-Pilot Gap Analysis](../regulatory-admin/corridor-bank-schema-crosswalk.md)

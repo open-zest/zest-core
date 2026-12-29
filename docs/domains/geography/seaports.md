@@ -5,6 +5,8 @@ hide:
 
 # European & UK Intermodal Corridor Reference
 
+> **Physical Internet Process Architecture:** See **["The View" — 13-Lane EU TEN-T & VTE Corridor Baseline](../physical-internet/process-flow.md)** and **[4-Phase Corridor Evolution](../physical-internet/corridor-evolution.md)** for the gate-by-gate synchronization flow across these corridors.
+
 All European rail corridors modeled in Project ZeST operate **single-stack** container trains (constrained by overhead electrification and loading gauge). Because physical train capacity cannot simply be stacked higher, corridor throughput depends on protecting rail slot timing and eliminating port-side dwell.
 
 ## EU TEN-T Regions Reference

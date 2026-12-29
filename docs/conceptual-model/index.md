@@ -21,7 +21,8 @@ Intermodal freight runs as **three concurrent process streams**—**Financial**,
 
 ---
 
-## Deterministic State Gates & Modeled Corridor Delta
+<a id="synch-points"></a>
+## Synch Points — Deterministic State Gates & Corridor Delta
 
 At **Inputs** (`M1–M2`), **Transaction** (`M3–M5`), and **Output** (`M6–M7`), deterministic state gates verify readiness before releasing physical equipment or cash—isolating the ~2–3% exception tail (`uhOh` holds) into off-line buffers so mainline block trains depart on schedule and transition dwell compresses from `57.4h` to `4.4h`:
 
