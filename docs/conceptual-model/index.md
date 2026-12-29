@@ -27,3 +27,9 @@ Intermodal freight runs as **three concurrent process streams**—**Financial**,
 At **Inputs** (`M1–M2`), **Transaction** (`M3–M5`), and **Output** (`M6–M7`), deterministic state gates verify readiness before releasing physical equipment or cash—isolating the ~2–3% exception tail (`uhOh` holds) into off-line buffers so mainline block trains depart on schedule and transition dwell compresses from `57.4h` to `4.4h`:
 
 ![Data-Before-Physical State Gate](../assets/diagrams/zest_state_gate.svg)
+
+### Modeled Corridor Scenario Delta
+
+Comparing the 1,500-container `zest-core` reactive baseline against segmented pre-validated express lanes (`T-5` gating + off-line exception buffers) shows modeled seaport transition dwell compressing from `57.4h` to `4.4h`, unlocking virtual yard capacity and compressing rail-vs-road breakeven distance prior to new civil CapEx:
+
+![Corridor Performance Delta](../assets/diagrams/zest_scenario_delta.svg)

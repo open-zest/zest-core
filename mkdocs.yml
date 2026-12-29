@@ -77,4 +77,6 @@ nav:
       - Theory of Constraints (ToC): process-management/theory-of-constraints.md
       - Batch Analysis: process-management/batch-analysis.md
   - LinkedIn Series (S1-S4): series/index.md
-  - About: about/index.md
+  - About:
+      - Project & Governance: about/index.md
+      - The Story: about/story.md

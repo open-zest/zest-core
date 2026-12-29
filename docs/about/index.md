@@ -16,6 +16,18 @@ Project Open ZeST does not sell proprietary platform software or commercial mode
 
 ## Reference Artifacts & Submissions
 
+* **[The Story — From Automotive Manufacturing to EU Intermodal Corridors](story.md)**
 * **[2027 Thesis & Architecture Roadmap (HTML Exhibit)](../exhibits/project_zest_2027_thesis_and_roadmap.html)**
+* **[eFTI FTI004 Registry Technical Annex](../submissions/efti-fti004-registry-annex.md)**
 * **[EU Industrial AI Blueprint — 2027 Technical Annex](../submissions/industrial-ai-blueprint-2027-annex.md)**
 * **[GitHub Repository (`open-zest/zest-core`)](https://github.com/open-zest/zest-core)**
+
+---
+
+## Corridor Pilots & Technical Correspondence
+
+Project Open ZeST collaborates with European port communities, rail and intermodal operators, shippers, standards bodies (`DTLF`, `UN/CEFACT`, `ETP ALICE`, `eFTI` implementation consortia), and researchers to baseline historical corridor dwell data and test pre-arrival synchronization ahead of the **9 July 2027** EU eFTI milestone.
+
+* **Project Lead & Architecture Maintainer:** James P. Reefe
+* **Direct Correspondence:** [jamespr@live.com](mailto:jamespr@live.com)
+* **Open-Source Repository & Issues:** [github.com/open-zest/zest-core](https://github.com/open-zest/zest-core)
