@@ -25,6 +25,9 @@ theme:
 plugins:
   - search
 
+extra_css:
+  - stylesheets/extra.css
+
 draft_docs: |
   drafts/
 
@@ -34,41 +37,43 @@ not_in_nav: |
 
 nav:
   - Home: index.md
-  - Conceptual Model: conceptual-model/index.md
-  - Domains:
-      - Overview: domains/index.md
-      - Geography:
-          - Seaports: domains/geography/seaports.md
-          - TEN-T Corridors: domains/geography/tent-corridors.md
-          - Dry Ports: domains/geography/dry-ports.md
-      - Self-Management:
-          - Existing Orgs (incl. EU): domains/self-management/existing-orgs.md
-          - Analogous Industries: domains/self-management/analogous-industries.md
-      - Data:
-          - EU Mandates & Definition: domains/data/definition.md
-          - eCommerce: domains/data/ecommerce.md
-          - Data Token Flow: domains/data/process-flow.md
-      - Regulatory & Admin:
-          - Data Standards Glossary (End-to-End): domains/regulatory-admin/data-standards-glossary.md
-          - Continuity, Gaps & Omissions: domains/regulatory-admin/continuity-gaps-analysis.md
-      - Financial:
-          - Velocity of Money: domains/financial/velocity-of-money.md
-          - Contract Lifecycle: domains/financial/contract-lifecycle.md
-      - Physical Internet:
-          - EU TEN-T & VTE Baseline: domains/physical-internet/process-flow.md
-          - 4-Phase Corridor Evolution: domains/physical-internet/corridor-evolution.md
-  - Primer: primer/index.md
-  - Process Management:
+  - Conceptual Model & 3 Flows: conceptual-model/index.md
+  - Corridor Baseline & Migration:
+      - EU TEN-T & VTE Baseline: domains/physical-internet/process-flow.md
+      - 4-Phase Corridor Evolution: domains/physical-internet/corridor-evolution.md
+  - Financial Lifecycle: domains/financial/lifecycle-velocity.md
+  - Data Lifecycle & eCommerce:
+      - Financial WIP, Error-Proofing & VTE (View 2): domains/data/data-lifecycle-vte.md
+      - Token Flow & Standards End-to-End: domains/data/process-flow.md
+      - Public Authoritative Standards Proposal: domains/data/public-standards-proposal.md
+  - Temporal Data (Container Trips): temporal-data/index.md
+  - Submissions:
+      - Overview: submissions/index.md
+      - eFTI FTI004 Registry Annex: submissions/efti-fti004-registry-annex.md
+      - EU Industrial AI Blueprint (2027 Annex): submissions/industrial-ai-blueprint-2027-annex.md
+  - Physical Internet Geography:
+      - Seaports (Self-Managing Corridors): domains/geography/seaports.md
+      - TEN-T Corridors (Load Balance Europe): domains/geography/tent-corridors.md
+      - Dry Ports (Self-Managed Flow): domains/geography/dry-ports.md
+  - Regulatory & Admin Tailwinds:
+      - EU Mandates & Definition: domains/data/definition.md
+      - Data Standards Glossary (End-to-End): domains/regulatory-admin/data-standards-glossary.md
+      - Continuity, Gaps & Omissions: domains/regulatory-admin/continuity-gaps-analysis.md
+  - Paradigm of Self-Management:
+      - Existing Orgs (incl. EU): domains/self-management/existing-orgs.md
+      - Analogous Industries: domains/self-management/analogous-industries.md
+  - Process Study SIM & Interactive:
+      - Physical Internet Lifecycle Sim: sims/physical-internet-lifecycle.md
+      - 168-Hour Corridor Sim: sims/corridor-168h-sim.md
+      - Two-Speed Terminal: sims/two-speed-terminal.md
+      - Corridor VSM: process-management/vsm.md
+  - Process Management Reference:
+      - Primer: primer/index.md
       - Toolkit Overview: process-management/index.md
-      - Value Stream Mapping (VSM): process-management/vsm.md
       - End-to-End Process Flow: process-management/process-flow.md
       - SMED: process-management/smed.md
       - Load Balance: process-management/load-balance.md
       - Theory of Constraints (ToC): process-management/theory-of-constraints.md
       - Batch Analysis: process-management/batch-analysis.md
-  - Submissions:
-      - Overview: submissions/index.md
-      - eFTI FTI004 Registry Annex: submissions/efti-fti004-registry-annex.md
-      - EU Industrial AI Blueprint (2027 Annex): submissions/industrial-ai-blueprint-2027-annex.md
-  - LinkedIn Series: series/index.md
+  - LinkedIn Series (S1-S4): series/index.md
   - About: about/index.md

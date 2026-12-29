@@ -1,3 +1,8 @@
+---
+hide:
+  - toc
+---
+
 # European Seaport-to-TEN-T Intermodal Network
 
 Interactive overlay of Europe's **17 major container gateways**, **18 TEN-T seaport-to-dry-port rail spines**, inland dry-port hubs, and toggleable OTR drayage radii (**150 km** single-day round-trip vs. **300 km** legacy rail breakeven—compressed toward **195 km** under T-5 pre-arrival synchronization), plus **11 Voronoi catchment zones**, **legacy North-Range rail overreach**, and **14 high-friction rail border crossings**.

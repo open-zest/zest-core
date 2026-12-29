@@ -1,3 +1,8 @@
+---
+hide:
+  - toc
+---
+
 # Sim Breakeven Compression & 3SI / Southern Gateway Parity Map
 
 Interactive overlay connecting Project ZeST's discrete-event simulation benchmarks (**57.4h &rarr; 4.4h** seaport dwell; **550 km &rarr; 195 km** rail-vs-HGV breakeven) with inland dry port catchment circles (**&le;50 km** EV drayage pools and **120 km** same-day regional turns) across Three Seas Initiative (3SI), Adriatic, Black Sea, and North Range corridors.

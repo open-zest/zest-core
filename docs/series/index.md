@@ -1,23 +1,25 @@
-# LinkedIn Series
+# LinkedIn Field Series — Project Open ZeST
 
-The **Project Open ZeST LinkedIn Series** is the public executive commentary companion to this technical blueprint. Each installment isolates a live European intermodal bottleneck—published on LinkedIn for practitioner debate with shippers, port communities, rail operators, and policymakers—and is archived here with its permanent interactive exhibits, maps, and `zest-core` simulation baselines.
-
----
-
-## Series 1 — Europe's Intermodal Reset (Published)
-
-| Part | Installment | Systems Engineering Focus |
-| :--- | :--- | :--- |
-| **01** | **[The Data Timing Problem](s01/01-data-timing-problem.md)** | Load-balancing European seaports for virtual capacity via upstream data readiness |
-| **02** | **[The Suez–Gibraltar Arc](s01/02-suez-gibraltar-arc.md)** | Matching maritime call sizes and terminal equity footprints to hinterland rail absorption |
-| **03** | **[Corridor Value Stream Map](s01/03-corridor-value-stream-map.md)** | Separating active transport velocity (`Next IN - Prev OUT`) from stationary transition dwell |
-| **04** | **[Corridor Error-Proofing](s01/04-corridor-error-proofing.md)** | Stabilizing `M1–M5` handoffs and isolating exceptions prior to civil infrastructure CapEx |
-| **05** | **[The Dock-to-Bank Dividend](s01/05-dock-to-bank-dividend.md)** | Pairing Verified Trade Events (`VTE`) with working-capital release across `M6–M7` |
-| **06** | **[CEE & 3SI Corridor Parity](s01/06-cee-3si-corridor-parity.md)** | Unlocking Adriatic, Black Sea, and Baltic gateways across commercial, ecological, and defense flows |
-| **07** | **[Corridors as Assembly Lines](s01/07-corridors-as-assembly-lines.md)** | Modeling TEN-T corridors as discrete batch processes with interleaved subprocesses |
+Public executive and technical commentary translating discrete-batch systems engineering onto European Union intermodal corridors ahead of the **July 2027** EU eFTI transition.
 
 ---
 
-## Series 2 — Demurrage, Detention & 740m Sidings (Q1 2027)
+## Series Roadmap (S1 – S4)
 
-* **[Series 2 Scope & Modeling Baseline](s2.md)** — Examines why 740-meter TEN-T train targets collide with minimum passing-siding realities (Theory of Constraints batch sizing), how Merchant Haulage demurrage and detention fee structures misalign buffer incentives, and why automotive **APQP Run-at-Rate** qualification replaces exploratory corridor pilots ahead of the July 9, 2027 `EU eFTI` readiness milestone.
+### S1 — Intro: Europe's Intermodal Reset (Published Baseline)
+1. [The Data-Timing Problem](s01/01-data-timing-problem.md)
+2. [The Suez–Gibraltar Arc & Right-Sized Loops](s01/02-suez-gibraltar-arc.md)
+3. [The Corridor Value Stream Map](s01/03-corridor-value-stream-map.md)
+4. [Corridor Error-Proofing (Poka-Yoke at the Gate)](s01/04-corridor-error-proofing.md)
+5. [The Dock-to-Bank Working Capital Dividend](s01/05-dock-to-bank-dividend.md)
+6. [Central & Eastern Europe / Three Seas Corridor Parity](s01/06-cee-3si-corridor-parity.md)
+7. [Corridors as High-Mix Assembly Lines](s01/07-corridors-as-assembly-lines.md)
+
+### S2 — Bad Data & Temporal Drift
+* **Core Focus:** Quantifying bad-data rework costs, First Time Through (`FTT`) yield across modal handoffs, stateless Red/Yellow/Green pre-validation, and the *Valid Hash, Stale State* temporal vulnerability across bounded [Container Trip Sessions](../temporal-data/index.md).
+
+### S3 — Corridor-Focused Process Improvement
+* **Core Focus:** Moving from isolated terminal automation to end-to-end [4-Phase Corridor Evolution](../domains/physical-internet/corridor-evolution.md), `T-5` gating, and Two-Speed Terminal decoupling across TEN-T seaports and hinterland dry ports.
+
+### S4 — Selected Applied Process Methods
+* **Core Focus:** Translating proven manufacturing disciplines—SMED, Theory of Constraints siding batching, Load Balancing, and Run-at-Rate validation—directly onto intermodal rail operations (see the [Process Management Reference](../process-management/index.md) folder).

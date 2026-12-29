@@ -1,3 +1,8 @@
+---
+hide:
+  - toc
+---
+
 # Physical Internet — EU TEN-T & VTE Corridor Baseline
 
 Physical Internet routing treats standardized `ISO 6346` containers, swap bodies, and rail wagons as modular packets moving across shared European hubs—provided logistical, statutory (`EU eFTI` / `NCTS`), and financial (`VTE`) state handoffs stay synchronized at every gate across milestones `M1–M7`.

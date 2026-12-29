@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Project ZeST Executive Blueprint — The Intermodal Rosetta Stone</title>
+  <style>
+    :root {
+      --bg: #ffffff;
+      --surface: #f8fafc;
+      --border: #cbd5e1;
+      --text: #0f172a;
+      --muted: #475569;
+      --accent: #1e3a8a;
+      --accent-light: #eff6ff;
+      --hold-red: #991b1b;
+      --hold-bg: #fef2f2;
+      --pass-green: #166534;
+      --pass-bg: #f0fdf4;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 32px 20px;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      line-height: 1.55;
+      font-size: 14.5px;
+    }
+    .page {
+      max-width: 980px;
+      margin: 0 auto;
+      background: var(--bg);
+    }
+    header {
+      border-bottom: 3px solid var(--accent);
+      padding-bottom: 16px;
+      margin-bottom: 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .eyebrow {
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 4px;
+    }
+    h1 {
+      font-size: 24px;
+      line-height: 1.2;
+      margin: 0;
+      color: var(--text);
+    }
+    .subtitle {
+      font-size: 14.5px;
+      color: var(--muted);
+      margin-top: 6px;
+    }
+    .meta-box {
+      text-align: right;
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 6px;
+      margin-top: 28px;
+      margin-bottom: 12px;
+    }
+    h2 {
+      font-size: 17px;
+      color: var(--accent);
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 6px;
+      margin-top: 28px;
+      margin-bottom: 12px;
+    }
+    .section-head h2 {
+      border-bottom: none;
+      padding-bottom: 0;
+      margin: 0;
+    }
+    p { margin: 0 0 12px 0; }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin: 14px 0;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 14px;
+    }
+    .card-red {
+      background: var(--hold-bg);
+      border-color: #fecaca;
+    }
+    .card-green {
+      background: var(--pass-bg);
+      border-color: #bbf7d0;
+    }
+    .card h3 {
+      margin: 0 0 8px 0;
+      font-size: 14px;
+    }
+    .card-red h3 { color: var(--hold-red); }
+    .card-green h3 { color: var(--pass-green); }
+    .toggle-group {
+      display: inline-flex;
+      border: 1px solid var(--accent);
+      border-radius: 5px;
+      overflow: hidden;
+      background: var(--bg);
+    }
+    .toggle-btn {
+      border: none;
+      background: transparent;
+      color: var(--accent);
+      padding: 5px 11px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.15s, color 0.15s;
+    }
+    .toggle-btn.active {
+      background: var(--accent);
+      color: #ffffff;
+    }
+    .toggle-btn:not(.active):hover {
+      background: var(--accent-light);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 12px 0 18px 0;
+      font-size: 13px;
+    }
+    th, td {
+      border: 1px solid var(--border);
+      padding: 9px 11px;
+      text-align: left;
+      vertical-align: top;
+    }
+    th {
+      background: var(--surface);
+      color: var(--accent);
+      font-weight: 700;
+    }
+    tr:nth-child(even) td { background: #fcfcfd; }
+    .tag {
+      display: inline-block;
+      padding: 2px 7px;
+      font-size: 11px;
+      font-weight: 600;
+      border-radius: 4px;
+      background: var(--accent-light);
+      color: var(--accent);
+      margin-top: 4px;
+    }
+    .tag-ryg {
+      background: #fef9c3;
+      color: #854d0e;
+      border: 1px solid #fde047;
+    }
+    .note {
+      font-size: 12px;
+      color: var(--muted);
+      font-style: italic;
+      margin-top: -4px;
+      margin-bottom: 12px;
+    }
+    .guidance-box {
+      border: 1.5px solid var(--accent);
+      border-left: 5px solid var(--accent);
+      border-radius: 6px;
+      padding: 16px 18px;
+      margin-top: 24px;
+      background: var(--surface);
+    }
+    .guidance-box h3 {
+      margin: 0 0 8px 0;
+      color: var(--accent);
+      font-size: 16px;
+    }
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 12px;
+      background: #f1f5f9;
+      padding: 1px 4px;
+      border-radius: 3px;
+    }
+    ul { margin: 6px 0 12px 20px; padding: 0; }
+    li { margin-bottom: 6px; }
+    footer {
+      margin-top: 28px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+      font-size: 12px;
+      color: var(--muted);
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    @media (max-width: 720px) {
+      .grid-2 { grid-template-columns: 1fr; }
+      .meta-box { text-align: left; }
+    }
+    @media print {
+      body { padding: 0; font-size: 11.5px; }
+      .toggle-group { display: none; }
+      table { font-size: 10.5px; page-break-inside: avoid; }
+      .card, .guidance-box { page-break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <header>
+      <div>
+        <div class="eyebrow">Open-ZeST Working Group • Architectural Discussion Brief (Q1 2027)</div>
+        <h1>The Intermodal Rosetta Stone: Closing Europe’s Quay-Wall Data Weld</h1>
+        <div class="subtitle">Reverse-Engineering End-to-End Continuity Across Distributive Maritime, Customs, and EU eFTI Mandates</div>
+      </div>
+      <div class="meta-box">
+        <strong>Prepared by:</strong> James P. Reefe<br />
+        Founder &amp; Architecture Maintainer<br />
+        <code>open-zest.web.app</code> | <code>open-zest/zest-core</code>
+      </div>
+    </header>
+
+    <h2>1. The Diagnosis: Walking Past the Grey Slab in Room 4</h2>
+    <p>
+      In Room 4 of the British Museum, crowds gather around towering granite pharaohs and walk straight past the Rosetta Stone without a second look. Up close, it is just an unassuming grey slab of administrative tax and compliance fine print—yet it unlocked three thousand years of records because it stamped the <strong>same canonical facts across three parallel scripts</strong> (state title, everyday commercial contract, and statutory border administration).
+    </p>
+    <p>
+      European intermodal freight faces an analogous blind spot across the roughly <strong>100M+ annual TEU</strong> handled at main EU ports (Eurostat). Idle container stacks in seaport yards look like a physical crane or rail bottleneck—even as major TEN-T rail upgrades average 15 years to build (European Court of Auditors SR 02/2026). Viewed through an automotive discrete-batch systems-engineering lens, near-term physical infrastructure is rarely the first rate-limiting constraint; <strong>upstream cross-domain data mutation is.</strong>
+    </p>
+    <p>
+      Industry surveys indicate that <strong>22% to 33%</strong> of trade and customs filings carry defects, <strong>57%</strong> of surveyed European logistics firms report shipment delays tied to bad paperwork, and <strong>39.9%</strong> of electronic Bill of Lading (eBL) adopters still run paper alongside digital files (FIT Alliance, Oct 2026). Telling shippers to pre-validate records five days before vessel berth (<code>T-5</code>) exposes the real upstream snag: <strong>pre-validate against what?</strong>
+    </p>
+
+    <div class="grid-2">
+      <div class="card card-red">
+        <h3>Today: "Compliance by Ouija Board" at the Quay Wall</h3>
+        <ul>
+          <li><strong>Strong Verticals, Unowned Seam:</strong> Ocean title (<code>DCSA eBL 3.0 / PINT</code>), border customs (<code>DG TAXUD ICS2 / NCTS</code>), port call clearance (<code>EMSW / PCS</code>), and inland inspection (<code>DG MOVE eFTI</code>) each stop cleanly at their own mandate fence.</li>
+          <li><strong>Non-1:1 Identifiers &amp; Re-Keying:</strong> Because <code>ISO 6346</code> box IDs, customs <code>MRNs</code>, and inland <code>eFTI UILs</code> follow separate lifecycles, desks re-type one Purchase Order across seven forms—or lean on probabilistic OCR/AI tools to infer missing fields, triggering 24–72h holds and demurrage.</li>
+        </ul>
+      </div>
+      <div class="card card-green">
+        <h3>Target End State: Stateless RYG Portal + Rosetta Cross-Walk</h3>
+        <ul>
+          <li><strong>Built for Distributive EU Mandates:</strong> Preserves Europe’s federated architecture across approved title registries and certified eFTI platforms without introducing a central cargo database.</li>
+          <li><strong>Stateless T-5 Red / Yellow / Green Check:</strong> Shippers or ERPs test draft payloads upstream against ~15 immutable invariants (<code>VGM</code> mass math, <code>EORI/LEI</code> continuity, 6-digit <code>HS</code>, cross-reference hash) before minting an eBL—enforcing deterministic holds on missing truth ("Never Let AI Infer Missing Truth").</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="section-head">
+      <h2 id="timeline-heading">2. 36-Month Path: Reverse-Engineered From Completed RYG Portal (2029 &rarr; 2027)</h2>
+      <div class="toggle-group" role="group" aria-label="Sort timeline direction">
+        <button type="button" id="btn-rev" class="toggle-btn active" onclick="setOrder('reverse')">
+          &#9664; Reverse-Engineered (2029 &rarr; 2027)
+        </button>
+        <button type="button" id="btn-fwd" class="toggle-btn" onclick="setOrder('forward')">
+          Chronological Build (2027 &rarr; 2029) &#9654;
+        </button>
+      </div>
+    </div>
+    <p class="note" id="timeline-note">
+      Working backward from a finished 2029 Public Authoritative RYG Pre-Validation Portal shows how each six-month prerequisite stays bounded and practical alongside locked statutory milestones (timelines remain indicative across consortium and Member State schedules).
+    </p>
+
+    <table>
+      <thead>
+        <tr>
+          <th style="width: 18%;">Phase &amp; Window</th>
+          <th style="width: 40%;">Target Capability &amp; Statutory Anchor</th>
+          <th style="width: 42%;">Why This Step Stays Manageable</th>
+        </tr>
+      </thead>
+      <tbody id="timeline-body"></tbody>
+    </table>
+
+    <h2>3. Multi-Tier Payoff: "If We Inject Pre-Validated Data, What Does It Buy Me?"</h2>
+    <p class="note">
+      Indicative operational and working-capital ranges draw on Eurostat, DG MOVE SWD(2018) 183, FIT Alliance (2026), UNCTAD, and McKinsey digital trade benchmarks; actual gains vary by gateway, commodity mix, and national customs procedures.
+    </p>
+    <table>
+      <thead>
+        <tr>
+          <th style="width: 19%;">Stakeholder Level</th>
+          <th style="width: 28%;">Current Cost of Fragmentation</th>
+          <th style="width: 53%;">Concrete Payoff From T-5 "Green RYG" Continuity</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>1. Individual Stakeholder</strong><br />(BCO Shipper, Forwarder, Bank)</td>
+          <td>~$450–$1,500/box in avoidable D&amp;D and rework on defective files; 30-day cash lockup; SAP master-data drift (<code>0.01 kg</code> weights).</td>
+          <td><strong>Cash Velocity &amp; Desk Capacity:</strong> Cuts preventable discrepancy holds, compresses exporter financial WIP cycles (e.g., 30 days toward ~10 days via Verified Trade Events + <code>Peppol / SEPA Instant</code>), halves forwarder PDF re-typing, and gives banks clean digital collateral beyond today’s ~22% participation.</td>
+        </tr>
+        <tr>
+          <td><strong>2. Protected Corridor</strong><br />(Port Terminal, Rail &amp; Dry Port)</td>
+          <td>3–7 day yard dwell padded by 24–72h doc freezes; LIFO crane restows; left-behind rail boxes triggering €1.5k–€3k truck recovery.</td>
+          <td><strong>~15%–25% Virtual Yard Capacity (on held flows):</strong> Converts post-berth document triage into external at-sea setup (SMED)—protecting 50-box block-train economics, reducing quay hogging, and enabling segmented <em>Digital Express</em> rail slotting.</td>
+        </tr>
+        <tr>
+          <td><strong>3. EU Member State</strong><br />(Customs &amp; Transport Ministries)</td>
+          <td>Risk of modest early voluntary traffic on newly built national eFTI Gates after July 2027; border stalls on emerging rail axes.</td>
+          <td><strong>Voluntary eFTI Utilization &amp; Corridor Parity:</strong> Linking ocean release directly into certified eFTI platforms gives shippers an immediate commercial reason to opt in, helping landlocked and CEE / Three Seas corridors compete via shared COTS interfaces.</td>
+        </tr>
+        <tr>
+          <td><strong>4. European Union</strong><br />(Single Market &amp; Oversight)</td>
+          <td>Lack of forensic intermodal handoff data cited by European Court of Auditors (SR 08/2023); $15B–$35B trapped in transit buffers.</td>
+          <td><strong>€20B–€27B Admin Dividend + Measurable Telemetry:</strong> Accelerates the eFTI Impact Assessment savings baseline (<code>SWD(2018) 183</code>) and introduces <em>First-Pass Data Yield</em> telemetry across port-to-hinterland handoffs without waiting 15 years for new concrete.</td>
+        </tr>
+        <tr>
+          <td><strong>5. Global Shipping</strong><br />(Carriers, P&amp;I Clubs, Trade Partners)</td>
+          <td>~53% ocean schedule unreliability compounded by yard congestion; eBL utility dying at vessel discharge; mid-sea amendments.</td>
+          <td><strong>Faster Box Turns &amp; Portable Federated Template:</strong> Shaves days off container round-trip cycles (+3%–5% fleet velocity), curbs costly eBL surrenders, and sets a two-tier interoperability pattern portable to MLETR jurisdictions and Canada’s Unified Ledger (<code>CAN/DGSI 145-1</code>).</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="guidance-box">
+      <h3>4. Seeking Institutional Guidance: Stewardship for an Unowned Seam</h3>
+      <p>
+        Project ZeST is maintained strictly as an open-source systems-engineering reference architecture and discrete-event simulation testbed (<code>open-zest/zest-core</code>)—we are not building or selling commercial compliance software. Because no single startup can sustainably carry twenty-seven national compliance subsets alone, moving this upstream weld toward an authoritative public testbed calls for guidance from practitioners already shaping Europe’s digital freight rails:
+      </p>
+      <ul>
+        <li><strong>1. Existing Charter Boundaries:</strong> Within <code>eFTI4LIVE</code>, <code>eFTI4ALL</code>, or <code>DG MOVE (Unit D.1 / DTLF)</code>, is any working group already addressing deterministic pre-validation between maritime <code>eBL / ICS2</code> payloads and inland <code>eFTI</code> schemas, or does this seam currently sit outside formal project charters?</li>
+        <li><strong>2. Appropriate Institutional Home:</strong> If the seam remains unowned, which coalition of European bodies—for example, linking eFTI implementation teams with an open-source engineering home such as the <strong>Open Logistics Foundation</strong>, <strong>ETP ALICE</strong>, <strong>ICC DSI</strong>, and shipper associations (<strong>ESC</strong>)—would be best positioned to steward the shared cross-walk and stateless RYG testbed?</li>
+        <li><strong>3. Candidate Corridor for Quiet Observation:</strong> Following the <strong>July 9, 2027</strong> authority go-live, where might a non-intrusive, single-corridor shadow benchmark offer the most useful empirical baseline for everyone at the table?</li>
+      </ul>
+    </div>
+
+    <footer>
+      <div>Open-ZeST Working Group • Vendor-Neutral Reference Architecture (Apache 2.0 / Open Specification)</div>
+      <div>Simulators, Value-Stream Maps &amp; Technical Series: <strong>https://open-zest.web.app</strong></div>
+    </footer>
+  </div>
+
+  <script>
+    const phasesForward = [
+      {
+        step: "Phase 1: H1 2027",
+        months: "Months 1 – 6 (Today)",
+        badge: "Immediate Start",
+        ryg: false,
+        target: "<strong>Rosetta Stone v1.0 Cross-Walk &amp; Coalition Alignment:</strong> Publish the initial ~15 cross-domain physical and legal invariants plus deterministic RYG rules mapping <code>PO / ICC KTDDE</code> &rarr; <code>DCSA eBL 3.0</code> &rarr; <code>ICS2 Release 3</code> &rarr; <code>eFTI XSD</code> ahead of Implementing Reg. (EU) 2025/2243 readiness.",
+        manageable: "<strong>Solo-Feasible Reference Spec:</strong> Builds directly on public schemas and Project ZeST’s open-source Pydantic/SimPy baseline (<code>zest-core</code>)—requiring zero new legislation, zero commercial lock-in, and zero 27-country rule maintenance to initiate peer review."
+      },
+      {
+        step: "Phase 2: H2 2027",
+        months: "Months 7 – 12",
+        badge: "July 9, 2027 Go-Live",
+        ryg: false,
+        target: "<strong>Non-Intrusive Shadow T-5 Gate:</strong> Immediately following <strong>July 9, 2027</strong> mandatory Member State authority acceptance (Reg. 2020/1056 Art. 5(1)), score 500–2,000 containers offline at <code>T-5</code> to benchmark <em>First-Pass Data Yield</em> and actual dwell deltas between clean and defective files.",
+        manageable: "<strong>Zero Production IT Disruption:</strong> Runs strictly in parallel on anonymized pre-arrival CSV/JSON exports without touching live terminal, customs, or carrier software—producing hard WCO Time-Release-style evidence."
+      },
+      {
+        step: "Phase 3: H1 2028",
+        months: "Months 13 – 18",
+        badge: "DCSA 50% eBL Target",
+        ryg: false,
+        target: "<strong>Two-Corridor Quay-Wall Token Weld:</strong> Coinciding with the <strong>Feb 2028 DCSA 50% eBL milestone</strong>, prove automated reference handoff from a pre-validated ocean <code>eBL</code> envelope through port <code>EMSW / PCS</code> release into certified <code>e-CIM / eCMR</code> <code>eFTI</code> links across one Western PCS hub and one CEE / Three Seas corridor.",
+        manageable: "<strong>Bounded Endpoint Pairing:</strong> Requires coordination across just one P&amp;I-approved eBL custodian, two corridor gateways, and one certified eFTI platform—cleanly separating immutable cargo truth from mutable leg IDs."
+      },
+      {
+        step: "Phase 4: H2 2028",
+        months: "Months 19 – 24",
+        badge: "Stateless Sandbox",
+        ryg: true,
+        target: "<strong>Ephemeral RYG Sandbox &amp; BCO Procurement Pull:</strong> Stand up an open-source, in-memory RYG validation sandbox hosted by an accredited European foundation, paired with shipper Vendor Routing Guide templates tying supplier invoice release to a <code>T-5</code> Green token.",
+        manageable: "<strong>In-Memory Privacy &amp; Buyer Leverage:</strong> Ephemeral validation (check payload &rarr; return RYG diff &rarr; purge RAM) sidesteps data-custody hurdles, while a small group of BCOs and banks creates natural supplier pull."
+      },
+      {
+        step: "Phase 5: H1 2029",
+        months: "Months 25 – 30",
+        badge: "Feb 2029 Art. 16 Review",
+        ryg: false,
+        target: "<strong>Federated Rule Repository &amp; Article 16 Evidence:</strong> Transition schema stewardship into an OpenPeppol-style multi-authority repository and submit 18-month corridor telemetry to the <strong>February 21, 2029 eFTI Article 16 Commission review</strong>.",
+        manageable: "<strong>Distributed Rule Ownership:</strong> Modal bodies and national authorities maintain their own local XML/JSON subsets inside the shared repo; the core architecture only governs the stable cross-domain weld."
+      },
+      {
+        step: "End State: H2 2029",
+        months: "Months 31 – 36",
+        badge: "Public RYG Portal Live",
+        ryg: true,
+        target: "<strong>Public Authoritative Pre-Validation Portal:</strong> Any shipper, forwarder, or COTS ERP securely injects draft shipping docs at <code>T-5</code> and receives an immediate <strong>Red / Yellow / Green</strong> deficiency report and continuity hash across <code>eBL</code>, <code>ICS2</code>, <code>eFTI</code>, and <code>Peppol</code> settlement ahead of 2030 carrier digital targets.",
+        manageable: "<strong>Zero-Custody Test Bench:</strong> Operates like the W3C Validator or OpenPeppol testbed—storing zero trade secrets, holding zero cargo title, and carrying zero P&amp;I liability while enabling seamless end-to-end flow."
+      }
+    ];
+
+    function setOrder(direction) {
+      const tbody = document.getElementById("timeline-body");
+      const heading = document.getElementById("timeline-heading");
+      const note = document.getElementById("timeline-note");
+      const btnRev = document.getElementById("btn-rev");
+      const btnFwd = document.getElementById("btn-fwd");
+
+      const rows = direction === "reverse" ? [...phasesForward].reverse() : phasesForward;
+
+      if (direction === "reverse") {
+        btnRev.classList.add("active");
+        btnFwd.classList.remove("active");
+        heading.innerHTML = "2. 36-Month Path: Reverse-Engineered From Completed RYG Portal (2029 &rarr; 2027)";
+        note.textContent = "Working backward from a finished 2029 Public Authoritative RYG Pre-Validation Portal shows how each six-month prerequisite stays bounded and practical alongside locked statutory milestones (timelines remain indicative across consortium and Member State schedules).";
+      } else {
+        btnFwd.classList.add("active");
+        btnRev.classList.remove("active");
+        heading.innerHTML = "2. 36-Month Path: Chronological Execution Plan (2027 &rarr; 2029)";
+        note.textContent = "Stepping forward in six-month increments from H1 2027 invariant definition to the H2 2029 Public Authoritative RYG Pre-Validation Portal alongside locked statutory milestones (timelines remain indicative across consortium and Member State schedules).";
+      }
+
+      tbody.innerHTML = rows.map(r => `
+        <tr>
+          <td>
+            <strong>${r.step}</strong><br />
+            <span style="color:#475569;font-size:12px;">${r.months}</span><br />
+            <span class="tag ${r.ryg ? 'tag-ryg' : ''}">${r.badge}</span>
+          </td>
+          <td>${r.target}</td>
+          <td>${r.manageable}</td>
+        </tr>
+      `).join("");
+    }
+
+    setOrder("reverse");
+  </script>
+</body>
+</html>

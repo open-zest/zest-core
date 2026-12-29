@@ -1,3 +1,8 @@
+---
+hide:
+  - toc
+---
+
 # European & UK Intermodal Corridor Reference
 
 All European rail corridors modeled in Project ZeST operate **single-stack** container trains (constrained by overhead electrification and loading gauge). Because physical train capacity cannot simply be stacked higher, corridor throughput depends on protecting rail slot timing and eliminating port-side dwell.

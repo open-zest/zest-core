@@ -1,3 +1,8 @@
+---
+hide:
+  - toc
+---
+
 # Physical Internet — 4-Phase Corridor Evolution
 
 Building on the [EU TEN-T & VTE Corridor Baseline](process-flow.md), this four-phase maturity progression illustrates how upstream data crystallization (`T-5`), pre-validated stream triage, and origin zone-blocking progressively strip intermediate yard re-sorting out of European port-to-hinterland rail corridors.

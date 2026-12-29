@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Project Open ZeST — Container Trip Session &amp; Temporal TTL Decay</title>
+  <style>
+    :root {
+      --bg: #ffffff;
+      --panel: #f8fafc;
+      --border: #cbd5e1;
+      --text: #0f172a;
+      --muted: #475569;
+      --indigo: #3730a3;
+      --green: #15803d;
+      --green-bg: #dcfce7;
+      --amber: #b45309;
+      --amber-bg: #fef3c7;
+      --red: #b91c1c;
+      --red-bg: #fee2e2;
+      --slate-bg: #e2e8f0;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 20px 24px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.45;
+    }
+    .header {
+      border-bottom: 2px solid var(--border);
+      padding-bottom: 12px;
+      margin-bottom: 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .header h1 {
+      font-size: 1.25rem;
+      margin: 0 0 4px 0;
+      color: var(--text);
+    }
+    .header p {
+      margin: 0;
+      font-size: 0.88rem;
+      color: var(--muted);
+      max-width: 780px;
+    }
+    .badge-session {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.78rem;
+      padding: 6px 10px;
+      border-radius: 6px;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      font-weight: 600;
+    }
+    .controls {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 12px;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 14px;
+      margin-bottom: 16px;
+    }
+    .control-group label {
+      display: block;
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+    select {
+      width: 100%;
+      padding: 8px 10px;
+      border: 1px solid #94a3b8;
+      border-radius: 6px;
+      background: #ffffff;
+      color: var(--text);
+      font-size: 0.86rem;
+      font-weight: 500;
+    }
+    .kpis {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+    .kpi {
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px 12px;
+      background: #ffffff;
+    }
+    .kpi .k-label {
+      font-size: 0.73rem;
+      text-transform: uppercase;
+      color: var(--muted);
+      font-weight: 700;
+    }
+    .kpi .k-val {
+      font-size: 1.15rem;
+      font-weight: 700;
+      margin-top: 3px;
+    }
+    .kpi .k-sub {
+      font-size: 0.76rem;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+    .chart-box {
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 12px;
+      background: #ffffff;
+      margin-bottom: 16px;
+    }
+    .chart-title {
+      font-size: 0.85rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .legend {
+      display: flex;
+      gap: 14px;
+      font-size: 0.76rem;
+      color: var(--muted);
+      font-weight: 500;
+    }
+    .dot {
+      display: inline-block;
+      width: 10px;
+      height: 10px;
+      border-radius: 2px;
+      margin-right: 4px;
+      vertical-align: middle;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.82rem;
+    }
+    th, td {
+      border: 1px solid var(--border);
+      padding: 8px 10px;
+      text-align: left;
+      vertical-align: top;
+    }
+    th {
+      background: var(--panel);
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      color: var(--muted);
+    }
+    .pill {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .pill-green { background: var(--green-bg); color: var(--green); }
+    .pill-amber { background: var(--amber-bg); color: var(--amber); }
+    .pill-red { background: var(--red-bg); color: var(--red); }
+    .pill-slate { background: var(--slate-bg); color: var(--text); }
+    .callout {
+      margin-top: 14px;
+      padding: 12px 14px;
+      border-left: 4px solid var(--indigo);
+      background: var(--panel);
+      border-radius: 0 6px 6px 0;
+      font-size: 0.83rem;
+    }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <div>
+      <h1>Temporal Data: Container Trip Session Lifecycle (BOUND &rarr; UNBOUND)</h1>
+      <p>Tracking freight as a single bounded <strong>Container Trip Session</strong> from origin stuffing to terminal closure exposes EU eFTI's temporal blind spot: single-vehicle consignment UUIDs reset at modal handoffs, allowing intact payload hashes to mask expired operational state.</p>
+    </div>
+    <div class="badge-session" id="sessionHeader">SESSION: ZEST-ISO6346-TRIP-01 [ACTIVE]</div>
+  </div>
+
+  <div class="controls">
+    <div class="control-group">
+      <label for="payloadSelect">1. Payload Profile (Sets TTL Timers)</label>
+      <select id="payloadSelect">
+        <option value="ecommerce">Consolidated eCommerce / LCL (ICS2 / IOSS House Lines)</option>
+        <option value="reefer">Cold-Chain Reefer / Pharma (Thermal + Sanitary Cert TTL)</option>
+        <option value="hazmat">Regulated Hazmat — ADR / RID (DGD Consist Slot TTL)</option>
+        <option value="jit">Automotive / Industrial JIT (Net 30/60 EN 16931 WIP)</option>
+      </select>
+    </div>
+    <div class="control-group">
+      <label for="archSelect">2. Data Architecture Mode</label>
+      <select id="archSelect">
+        <option value="zest">Project ZeST Trip Session (Persistent ISO 6346 + TTL Holds)</option>
+        <option value="efti">Fragmented eFTI Baseline (Per-Vehicle Resets / Static Hash)</option>
+      </select>
+    </div>
+    <div class="control-group">
+      <label for="outcomeSelect">3. Trip Session Terminal Closure</label>
+      <select id="outcomeSelect">
+        <option value="delivered">DELIVERED &amp; EIR LOGGED (Clean Session Close)</option>
+        <option value="damaged">DAMAGED / SEAL BREACH (Exception Claims Close)</option>
+        <option value="lost">LOST / OVERDUE TTL BREACH (Deterministic Quarantine)</option>
+      </select>
+    </div>
+  </div>
+
+  <div class="kpis" id="kpiRow"></div>
+
+  <div class="chart-box">
+    <div class="chart-title">
+      <span>Time Function S(t): Operational State Validity vs. Cumulative Dwell / Financial Drag Across Trip Lifecycle</span>
+      <div class="legend">
+        <span><i class="dot" style="background:#2563eb;"></i>State Validity &amp; TTL Confidence (%)</span>
+        <span><i class="dot" style="background:#dc2626;"></i>Trapped Dwell &amp; Exception Drag</span>
+        <span><i class="dot" style="background:#94a3b8;"></i>Modal Handover / Gate</span>
+      </div>
+    </div>
+    <svg id="timeSvg" viewBox="0 0 920 250" width="100%" height="250" aria-label="Container Trip Time Function Chart"></svg>
+  </div>
+
+  <table>
+    <thead>
+      <tr>
+        <th style="width:11%;">Trip Phase</th>
+        <th style="width:18%;">Physical &amp; Modal Event</th>
+        <th style="width:22%;">Payload-Specific TTL Assertion</th>
+        <th style="width:17%;">Session / Gate State</th>
+        <th style="width:32%;">Operational &amp; eFTI Continuity Impact</th>
+      </tr>
+    </thead>
+    <tbody id="ledgerBody"></tbody>
+  </table>
+
+  <div class="callout" id="diagnosticNote"></div>
+
+  <script>
+    const PAYLOADS = {
+      ecommerce: {
+        code: "ECOM-LCL-40HC",
+        ttlLabel: "24h House-Manifest Sync Window",
+        assertions: [
+          "380 IOSS / ICS2 house parcel lines pre-validated prior to container seal",
+          "Master eBL + house HS6 valuation pointers locked at sea",
+          "T-5 Green/Red split isolates 1 flagged parcel box before vessel berth",
+          "45-wagon rail consist EVN bound to parent ISO 6346 container token",
+          "Hinterland dry-port customs transit NCTS T1 discharge verified",
+          "Deconsolidation dock scan + empty container EIR stop-clock"
+        ],
+        eftiRisk: "One defective B2C parcel HS line inside the box stays hidden behind an intact road/rail manifest hash until terminal gate discharge, dropping the parent 40ft container into a 60h yard stack.",
+        dwellZest: "10.4 h",
+        dwellEfti: "64.0 h",
+        fttZest: "98.4% (Isolated upstream)",
+        fttEfti: "71.0% (Quay re-handle)"
+      },
+      reefer: {
+        code: "REEF-PHARMA-40RF",
+        ttlLabel: "15m Telemetry / 12h CHED Vet Cert TTL",
+        assertions: [
+          "Active +2.0C setpoint telemetry + origin sanitary certificate bound",
+          "Vessel power-log heartbeat + TRACES CHED pre-notification active",
+          "T-5 veterinary release + reefer genset wagon slot reserved",
+          "Continuous rail reefer power pack heartbeat bound to wagon consist",
+          "Cross-border cold-chain TTL verified without physical door opening",
+          "Consignee cold-dock thermal log sign-off (QES ePOD) + EIR"
+        ],
+        eftiRisk: "Static eFTI dataset filed days earlier shows compliant schema hash while TRACES veterinary clearance or reefer power heartbeat has lapsed—risking cargo spoilage on an unpowered rail siding.",
+        dwellZest: "4.4 h",
+        dwellEfti: "48.5 h",
+        fttZest: "99.2% (Zero thermal excursion)",
+        fttEfti: "68.5% (Plug-in yard wait)"
+      },
+      hazmat: {
+        code: "HAZ-ADR-20TK",
+        ttlLabel: "6h Terminal Safety Cap / RID Consist TTL",
+        assertions: [
+          "UN class DGD declaration + emergency response token bound at seal",
+          "IMDG stowage manifest cross-checked against port hazmat quota",
+          "T-5 RID rail safety separation & siding slot pre-authorized",
+          "Dynamic wagon position verified for tunnel/corridor restriction compliance",
+          "Cross-border eFTI emergency responder pointer live via UIL",
+          "Verified hazmat tank receipt + decontamination EIR closeout"
+        ],
+        eftiRisk: "Road ADR and Rail RID declarations sit in separate vehicle-leg silos; an expired terminal hazmat dwell window triggers mandatory gate refusal and emergency drayage rerouting.",
+        dwellZest: "3.8 h",
+        dwellEfti: "52.0 h",
+        fttZest: "99.5% (Direct quay-to-rake)",
+        fttEfti: "64.0% (Safety hold spillover)"
+      },
+      jit: {
+        code: "AUTO-JIT-40DV",
+        ttlLabel: "T-5 Rake Cutoff / EN 16931 WIP Clock",
+        assertions: [
+          "ASN SKU sequence + EN 16931 PO & vLEI entity pointers bound at origin",
+          "DCSA eBL 3.0 title transfer completed mid-voyage ahead of arrival",
+          "T-5 NCTS T1 + carrier commercial release crystallized for express rake",
+          "ISO 6346 bound to scheduled 740m block train EVN (zero yard sort)",
+          "Seamless TEN-T border passage; zero traction handover re-keying",
+          "Assembly plant dock QES ePOD fires <10s ISO 20022 SEPA Instant release"
+        ],
+        eftiRisk: "eFTI covers regulatory road/rail checks but omits commercial carrier release and eBL surrender status—leaving a regulatory-clean container commercially locked at the port rail gate.",
+        dwellZest: "4.4 h",
+        dwellEfti: "57.4 h",
+        fttZest: "97.5% (Mainline cadence met)",
+        fttEfti: "69.0% (Missed rake / spot truck)"
+      }
+    };
+
+    const STAGES = [
+      { t: "T0 (Origin)", name: "Stuffed & Sealed" },
+      { t: "M2 (Deep Sea)", name: "Ocean Voyage & Title" },
+      { t: "M3 (T-5 to Quay)", name: "Pre-Arrival & Port Gate" },
+      { t: "M4 (Port -> Rail)", name: "740m Block Train Bind" },
+      { t: "M5 (Corridor)", name: "Border & Dry Port" },
+      { t: "Tn (Closure)", name: "Session End (UNBOUND)" }
+    ];
+
+    function render() {
+      const pKey = document.getElementById("payloadSelect").value;
+      const arch = document.getElementById("archSelect").value;
+      const out = document.getElementById("outcomeSelect").value;
+      const p = PAYLOADS[pKey];
+
+      const sessionStateText = out === "delivered"
+        ? "CLOSED: DELIVERED [UNBOUND]"
+        : out === "damaged"
+          ? "CLOSED: DAMAGED [CLAIMS LEDGER]"
+          : "QUARANTINED: TTL BREACH [HOLD]";
+
+      document.getElementById("sessionHeader").textContent =
+        `SESSION: ${p.code} | ${sessionStateText}`;
+
+      // KPIs
+      const kpis = [
+        {
+          label: "Session Binding Model",
+          val: arch === "zest" ? "1 Continuous UUID" : "4 Disconnected UUIDs",
+          sub: arch === "zest" ? "ISO 6346 persists T0 -> Tn" : "Resets per vehicle / mode"
+        },
+        {
+          label: "Payload TTL Rule",
+          val: p.ttlLabel.split("/")[0].trim(),
+          sub: p.ttlLabel
+        },
+        {
+          label: "Port-to-Rail Transition Dwell",
+          val: arch === "zest" ? p.dwellZest : p.dwellEfti,
+          sub: arch === "zest" ? "Pre-validated express flow" : "Gate collision & yard re-handle"
+        },
+        {
+          label: "First Time Through (FTT) Yield",
+          val: arch === "zest" ? p.fttZest.split(" ")[0] : p.fttEfti.split(" ")[0],
+          sub: arch === "zest" ? p.fttZest : p.fttEfti
+        }
+      ];
+      document.getElementById("kpiRow").innerHTML = kpis.map(k => `
+        <div class="kpi">
+          <div class="k-label">${k.label}</div>
+          <div class="k-val">${k.val}</div>
+          <div class="k-sub">${k.sub}</div>
+        </div>
+      `).join("");
+
+      // SVG Time-Function
+      const xs = [70, 230, 390, 550, 710, 860];
+      let validityPts, dragPts;
+      if (arch === "zest") {
+        validityPts = [98, 96, 99, 97, 96, out === "delivered" ? 100 : (out === "damaged" ? 60 : 25)];
+        dragPts = [5, 8, 10, 14, 18, out === "delivered" ? 12 : (out === "damaged" ? 48 : 65)];
+      } else {
+        validityPts = [92, 55, 38, 76, 44, out === "delivered" ? 72 : 18];
+        dragPts = [8, 22, 68, 78, 86, out === "delivered" ? 82 : 96];
+      }
+
+      const mapY = (pct) => 200 - (pct * 1.55);
+      const valPath = xs.map((x, i) => `${i === 0 ? "M" : "L"} ${x} ${mapY(validityPts[i])}`).join(" ");
+      const dragPath = xs.map((x, i) => `${i === 0 ? "M" : "L"} ${x} ${mapY(dragPts[i])}`).join(" ");
+
+      let gridHtml = "";
+      [0, 25, 50, 75, 100].forEach(g => {
+        const y = mapY(g);
+        gridHtml += `<line x1="55" y1="${y}" x2="885" y2="${y}" stroke="#e2e8f0" stroke-width="1"/>`;
+        gridHtml += `<text x="46" y="${y + 4}" text-anchor="end" font-size="10" fill="#64748b">${g}%</text>`;
+      });
+
+      // TTL threshold line
+      const threshY = mapY(70);
+      gridHtml += `<line x1="55" y1="${threshY}" x2="885" y2="${threshY}" stroke="#d97706" stroke-dasharray="5,4" stroke-width="1.2"/>`;
+      gridHtml += `<text x="882" y="${threshY - 5}" text-anchor="end" font-size="10" font-weight="600" fill="#b45309">Deterministic Gate Threshold (70%)</text>`;
+
+      xs.forEach((x, i) => {
+        gridHtml += `<line x1="${x}" y1="35" x2="${x}" y2="205" stroke="#cbd5e1" stroke-dasharray="3,3"/>`;
+        gridHtml += `<text x="${x}" y="222" text-anchor="middle" font-size="11" font-weight="700" fill="#0f172a">${STAGES[i].t}</text>`;
+        gridHtml += `<text x="${x}" y="237" text-anchor="middle" font-size="10" fill="#475569">${STAGES[i].name}</text>`;
+      });
+
+      const valCircles = xs.map((x, i) =>
+        `<circle cx="${x}" cy="${mapY(validityPts[i])}" r="4.5" fill="#2563eb" stroke="#ffffff" stroke-width="1.5"/>`
+      ).join("");
+      const dragCircles = xs.map((x, i) =>
+        `<rect x="${x - 4}" y="${mapY(dragPts[i]) - 4}" width="8" height="8" rx="1.5" fill="#dc2626" stroke="#ffffff" stroke-width="1"/>`
+      ).join("");
+
+      document.getElementById("timeSvg").innerHTML = `
+        ${gridHtml}
+        <path d="${valPath}" fill="none" stroke="#2563eb" stroke-width="2.8"/>
+        <path d="${dragPath}" fill="none" stroke="#dc2626" stroke-width="2.4"/>
+        ${valCircles}
+        ${dragCircles}
+      `;
+
+      // Table Rows
+      const rowsHtml = STAGES.map((st, idx) => {
+        let pillClass = "pill-green";
+        let stateLabel = "BOUND · TTL VALID";
+        let impact = "";
+
+        if (idx === 0) {
+          stateLabel = "SESSION OPEN [BOUND]";
+          impact = "ISO 6346 container ID, seal, VGM, and payload manifest locked to Trip_Session_UUID.";
+        } else if (idx < 5) {
+          if (arch === "zest") {
+            stateLabel = idx === 2 ? "T-5 GREEN PRE-CLEARED" : "BOUND · CROSS-MODE";
+            impact = idx === 2
+              ? "Stateless pre-validation confirms eBL, ICS2/NCTS, and eFTI UIL pointers 5 days before berth; ~2-3% exceptions diverted off-line."
+              : "Active vehicle/wagon carrier dynamically bound to persistent container token without re-keying.";
+          } else {
+            if (idx === 2 || idx === 4) {
+              pillClass = "pill-red";
+              stateLabel = "VALID HASH / STALE STATE";
+              impact = idx === 2
+                ? "Maritime EMSWe & eBL sit outside eFTI; single-vehicle UUID not yet active—expired or missing release collides with physical port gate."
+                : "Consignment movement resets at traction/mode boundary; missing cross-leg pointer triggers manual re-inspection.";
+            } else {
+              pillClass = "pill-amber";
+              stateLabel = "SILOED LEG UUID";
+              impact = "Leg record exists locally, but upstream/downstream TTL decay is invisible across modal boundary.";
+            }
+          }
+        } else {
+          if (out === "delivered") {
+            pillClass = "pill-slate";
+            stateLabel = "UNBOUND · DELIVERED";
+            impact = arch === "zest"
+              ? "QES ePOD + empty return EIR permanently closes Trip Session and fires Verified Trade Event for ISO 20022 settlement."
+              : "Delivery logged on final road eCMR only; manual 3-way invoice & demurrage reconciliation lingers 20-30 days.";
+          } else if (out === "damaged") {
+            pillClass = "pill-amber";
+            stateLabel = "UNBOUND · DAMAGED CLAIM";
+            impact = arch === "zest"
+              ? "Seal/telemetry exception recorded with exact custody timestamp across M1-M6; session closes cleanly into claims workflow."
+              : "Broken modal chain obscures whether damage occurred on vessel, quay stack, rail shunt, or drayage leg.";
+          } else {
+            pillClass = "pill-red";
+            stateLabel = "HOLD · LOST / TTL BREACH";
+            impact = arch === "zest"
+              ? "Custody heartbeat breached maximum TTL; deterministic hold fires immediately—AI is strictly barred from guessing ETA."
+              : "Control-tower software interpolates synthetic 'in-transit' ETA from stale hash until consignee escalates missing box.";
+          }
+        }
+
+        return `
+          <tr>
+            <td><strong>${st.t}</strong></td>
+            <td>${st.name}</td>
+            <td>${p.assertions[idx]}</td>
+            <td><span class="pill ${pillClass}">${stateLabel}</span></td>
+            <td>${impact}</td>
+          </tr>
+        `;
+      }).join("");
+
+      document.getElementById("ledgerBody").innerHTML = rowsHtml;
+
+      document.getElementById("diagnosticNote").innerHTML =
+        `<strong>Payload Vulnerability Diagnostic (${p.code}):</strong> ${p.eftiRisk} ` +
+        `<strong>Guardrail:</strong> Project ZeST enforces <em>Never Let AI Infer Missing Truth</em>—when a session TTL expires or custody breaks, the state gate triggers an immediate deterministic hold rather than downstream rework.`;
+    }
+
+    document.getElementById("payloadSelect").addEventListener("change", render);
+    document.getElementById("archSelect").addEventListener("change", render);
+    document.getElementById("outcomeSelect").addEventListener("change", render);
+    render();
+  </script>
+</body>
+</html>

@@ -1,8 +1,26 @@
+/* Expand overall grid width on desktop monitors (default is 61rem) */
+.md-grid {
+  max-width: 94rem;
+}
+
+/* Keep left navigation compact so central diagram column gets maximum width */
 @media screen and (min-width: 76.25em) {
-  .md-sidebar--primary .md-nav__item--active > a.md-nav__link[href="."],
-  .md-sidebar--primary .md-nav__item > a.md-nav__link[href="."],
-  .md-sidebar--primary .md-nav__item > a.md-nav__link[href="./"],
-  .md-sidebar--primary .md-nav__item > a.md-nav__link[href="index.html"] {
-    display: none;
+  .md-sidebar--primary {
+    width: 13.2rem;
   }
+}
+
+/* Expand inner content container to use full available column width */
+.md-content__inner {
+  max-width: none;
+  margin: 0 1.2rem 1.6rem;
+}
+
+/* Clean white-background wrapper for embedded interactive HTML exhibits */
+.zest-exhibit-frame {
+  width: 100%;
+  border: 1px solid #cbd5e1;
+  border-radius: 10px;
+  background: #ffffff;
+  display: block;
 }

@@ -38,5 +38,5 @@ Registering optional **FTI004** intermodal pointers before vessel berthing lets 
 * **Architecture & Gaps:**
   * [Continuity, Gaps & Omissions](continuity-gaps-analysis.md)
   * [Data Definition](../data/definition.md)
-  * [Velocity of Money](../financial/velocity-of-money.md)
+  * [Contract Lifecycle & Working Capital Velocity](../financial/lifecycle-velocity.md)
   * [Physical Internet — Process Flow](../physical-internet/process-flow.md)

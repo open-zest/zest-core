@@ -1,39 +1,28 @@
-# Conceptual Model — Stacked Process Flows & Synch Points
+---
+hide:
+  - toc
+---
 
-Intermodal freight runs as **three stacked process streams** coupled across vertical synchronization points. A missing field, unverified party, or customs hold in an upper stream translates into terminal dwell and working-capital drag below.
+# Conceptual Model — 3 Concurrent Flows & Working Capital Velocity
 
-![Three Synchronized Process Streams](../assets/diagrams/zest_three_streams.svg)
+Intermodal freight runs as **three concurrent process streams**—**Financial**, **Data**, and **Physical**—coupled across vertical synchronization points. Toggle between the **Reactive Baseline (`SOP-INT-000`)** and **Prechecked Architecture (`SOP-ZEST-001`)**, or click any node in the corridor below to inspect its schema and privacy boundary:
 
-*(Note: Inside the [4-Track Corridor VSM](../exhibits/zest_corridor_vsm.html), the middle **Data & Regulatory** stream expands into separate **Logistical Data** and **Regulatory / Customs** tracks so operational planning lag and statutory holds can be measured independently.)*
+<iframe src="../exhibits/zest_three_concurrent_flows.html" class="zest-exhibit-frame" height="1040"></iframe>
+
+* **[Open Full-Screen 3 Concurrent Flows Exhibit (`ZEST-ARCH-01`)](../exhibits/zest_three_concurrent_flows.html)** *(includes standalone SVG & 2x Retina PNG export)*
 
 ---
 
-## Explore Each Stream in the Domains
+## Drill Into Each Concurrent Layer
 
-* **1. Financial Stream:** [Velocity of Money](../domains/financial/velocity-of-money.md) · [Contract Lifecycle](../domains/financial/contract-lifecycle.md)
-* **2. Data & Regulatory Stream:** [EU Mandates & Data Definitions](../domains/data/definition.md) · [Data Standards Glossary](../domains/regulatory-admin/data-standards-glossary.md) · [Continuity, Gaps & Omissions](../domains/regulatory-admin/continuity-gaps-analysis.md) · [Data Token Flow](../domains/data/process-flow.md)
-* **3. Physical Stream:** [Seaports](../domains/geography/seaports.md) · [TEN-T Corridors](../domains/geography/tent-corridors.md) · [Dry Ports](../domains/geography/dry-ports.md) · [EU TEN-T & VTE Baseline](../domains/physical-internet/process-flow.md) · [4-Phase Corridor Evolution](../domains/physical-internet/corridor-evolution.md)
+* **1. Financial Stream:** [Contract Lifecycle & Working Capital Velocity](../domains/financial/lifecycle-velocity.md)
+* **2. Data & Temporal Stream:** [Financial WIP, Error-Proofing & VTE (View 2)](../domains/data/data-lifecycle-vte.md) · [Token Flow & Standards End-to-End](../domains/data/process-flow.md) · [Public Authoritative Standards Proposal](../domains/data/public-standards-proposal.md) · [Temporal Data (Container Trips)](../temporal-data/index.md)
+* **3. Physical Stream:** [EU TEN-T & VTE Baseline](../domains/physical-internet/process-flow.md) · [4-Phase Corridor Evolution](../domains/physical-internet/corridor-evolution.md) · [Seaports](../domains/geography/seaports.md) · [TEN-T Corridors](../domains/geography/tent-corridors.md) · [Dry Ports](../domains/geography/dry-ports.md)
 
 ---
 
-## Synch Points
+## Deterministic State Gates & Modeled Corridor Delta
 
-At **Inputs** (`M1–M2`), **Transaction** (`M3–M5`), and **Output** (`M6–M7`), deterministic state gates verify readiness before releasing physical equipment or cash—routing incomplete or disputed records (`uhOh` holds) into off-line exception buffers so mainline rakes depart on schedule:
+At **Inputs** (`M1–M2`), **Transaction** (`M3–M5`), and **Output** (`M6–M7`), deterministic state gates verify readiness before releasing physical equipment or cash—isolating the ~2–3% exception tail (`uhOh` holds) into off-line buffers so mainline block trains depart on schedule and transition dwell compresses from `57.4h` to `4.4h`:
 
 ![Data-Before-Physical State Gate](../assets/diagrams/zest_state_gate.svg)
-
-### Modeled Corridor Performance Delta
-
-In the 1,500-container `zest-core` discrete-event simulation baseline, enforcing `T-5` pre-arrival gating and exception isolation compresses modeled seaport transition dwell from `57.4` hours to `4.4` hours prior to new civil CapEx:
-
-![Corridor Performance Delta](../assets/diagrams/zest_scenario_delta.svg)
-
----
-
-## Interactive Conceptual Exhibits
-
-* **[4-Track Corridor VSM (Forkable Template)](../exhibits/zest_corridor_vsm.html)**
-* **[Two-Speed Terminal (TST) Ship-to-Rail Sandbox](../exhibits/zest_two_speed_terminal_sandbox.html)**
-* **[13-Lane EU TEN-T & VTE Corridor Swimlane](../exhibits/zest_eu_tent_vte_corridor.html)**
-* **[Expanded VTE Financial WIP Swimlane](../exhibits/zest_vte_financial_wip_expanded-v2.html)**
-* **[DigitalTrade4.EU Intermodal Decoupling Brief](../exhibits/zest_digitaltrade4eu_brief.html)**

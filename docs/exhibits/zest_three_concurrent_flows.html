@@ -1,0 +1,1344 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>End-to-End Intermodal Freight Synchronization & Working Capital Velocity</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Inter Font -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: #FFFFFF;
+      color: #0F172A;
+    }
+    .mono {
+      font-family: 'JetBrains Mono', monospace;
+    }
+    /* Animated dashed WIP flow */
+    @keyframes dashFlow {
+      to {
+        stroke-dashoffset: -28;
+      }
+    }
+    .wip-animated {
+      animation: dashFlow 1.4s linear infinite;
+    }
+    /* Subtle node hover glow inside SVG */
+    .interactive-node {
+      cursor: pointer;
+      transition: transform 0.16s ease, filter 0.16s ease;
+    }
+    .interactive-node:hover {
+      filter: drop-shadow(0 4px 10px rgba(15, 23, 42, 0.14));
+    }
+    .interactive-node.active-selected rect,
+    .interactive-node.active-selected circle {
+      stroke-width: 2.8px;
+    }
+    /* Smooth transition for shifting SVG groups */
+    .shift-transition {
+      transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.35s ease;
+    }
+    .line-transition {
+      transition: all 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+  </style>
+</head>
+<body class="bg-white p-1 sm:p-2">
+
+  <!-- Main Exhibit Container -->
+  <div class="max-w-[1600px] mx-auto bg-white border border-slate-200 rounded-xl shadow-sm overflow-hidden">
+
+    <!-- Top Executive Header & Controls -->
+    <header class="bg-white border-b border-slate-200 px-5 py-4 sm:px-8 sm:py-5">
+      <div class="flex flex-col xl:flex-row xl:items-center xl:justify-between gap-4">
+        <!-- Title Block -->
+        <div>
+          <div class="flex flex-wrap items-center gap-2 mb-1.5">
+            <span class="inline-flex items-center px-2.5 py-0.5 rounded-md text-[11px] font-bold tracking-wider uppercase bg-slate-900 text-white mono">
+              EXHIBIT ZEST-ARCH-01
+            </span>
+            <span class="inline-flex items-center px-2.5 py-0.5 rounded-md text-[11px] font-semibold tracking-wide uppercase bg-blue-50 text-blue-700 border border-blue-200">
+              TEN-T Rhine-Alpine Corridor (Rotterdam → Duisburg → Milan)
+            </span>
+          </div>
+          <h1 class="text-xl sm:text-2xl font-extrabold tracking-tight text-slate-900">
+            End-to-End Intermodal Freight Synchronization &amp; Working Capital Velocity
+          </h1>
+          <p class="text-xs sm:text-sm text-slate-600 mt-0.5">
+            Decoupling private financial balances from verified trade events: how <span class="font-semibold text-blue-700">prechecked</span> advance data collapses port dwell and frees trapped working capital.
+          </p>
+        </div>
+
+        <!-- Mode Toggle + Export Buttons -->
+        <div class="flex flex-wrap items-center gap-3">
+          <!-- Mode Segmented Control -->
+          <div class="inline-flex p-1 rounded-xl bg-slate-100 border border-slate-200/90 shadow-inner" role="group" aria-label="Architecture Mode Toggle">
+            <button
+              id="btn-baseline"
+              onclick="setArchitectureMode('baseline')"
+              class="px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-all flex items-center gap-2 bg-white text-slate-900 shadow-sm border border-slate-200/80"
+            >
+              <span class="w-2.5 h-2.5 rounded-full bg-amber-500"></span>
+              Baseline (Reactive / Post-Arrival)
+            </button>
+            <button
+              id="btn-prechecked"
+              onclick="setArchitectureMode('prechecked')"
+              class="px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-all flex items-center gap-2 text-slate-600 hover:text-slate-900"
+            >
+              <span class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span>
+              Prechecked Architecture (Advance Crystallization)
+            </button>
+          </div>
+
+          <!-- Export Controls -->
+          <div class="flex items-center gap-2">
+            <button
+              onclick="exportDiagramSVG()"
+              class="px-3 py-2 rounded-xl text-xs font-semibold bg-white hover:bg-slate-50 text-slate-700 border border-slate-300 shadow-sm transition flex items-center gap-1.5"
+              title="Download standalone crisp vector SVG"
+            >
+              <svg class="w-3.5 h-3.5 text-slate-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M7 10l5 5m0 0l5-5m-5 5V4"/></svg>
+              Export SVG
+            </button>
+            <button
+              onclick="exportDiagramPNG()"
+              class="px-3 py-2 rounded-xl text-xs font-semibold bg-slate-900 hover:bg-slate-800 text-white shadow-sm transition flex items-center gap-1.5"
+              title="Download high-DPI presentation PNG"
+            >
+              <svg class="w-3.5 h-3.5 text-emerald-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+              Export PNG
+            </button>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- SVG Canvas Wrapper (Horizontally scrollable on narrow mobile screens, full crisp bleed on desktop) -->
+    <div class="relative bg-[#F8FAFC] overflow-x-auto border-b border-slate-200">
+      <div class="min-w-[860px] w-full p-1 sm:p-2">
+
+        <!-- MASTER ARCHITECTURAL SVG -->
+        <svg
+          id="architecture-svg"
+          xmlns="http://www.w3.org/2000/svg"
+          viewBox="0 0 1400 770"
+          class="w-full h-auto select-none rounded-xl"
+          style="background-color: #F8FAFC;"
+        >
+          <defs>
+            <!-- Subtle Engineering Grid -->
+            <pattern id="eng-grid" width="24" height="24" patternUnits="userSpaceOnUse">
+              <path d="M 24 0 L 0 0 0 24" fill="none" stroke="#E2E8F0" stroke-width="0.7" opacity="0.65"/>
+            </pattern>
+
+            <!-- Arrowhead Markers -->
+            <marker id="arrow-slate" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+              <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#334155"/>
+            </marker>
+            <marker id="arrow-teal" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+              <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#0F766E"/>
+            </marker>
+            <marker id="arrow-blue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+              <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#2563EB"/>
+            </marker>
+            <marker id="arrow-indigo" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+              <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#4F46E5"/>
+            </marker>
+            <marker id="arrow-amber" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+              <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#D97706"/>
+            </marker>
+            <marker id="arrow-emerald" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+              <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#059669"/>
+            </marker>
+            <marker id="arrow-red" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+              <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#DC2626"/>
+            </marker>
+
+            <!-- Soft Card Drop Shadow -->
+            <filter id="card-shadow" x="-8%" y="-8%" width="116%" height="122%">
+              <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0F172A" flood-opacity="0.07"/>
+            </filter>
+            <filter id="badge-glow" x="-15%" y="-15%" width="130%" height="135%">
+              <feDropShadow dx="0" dy="3" stdDeviation="5" flood-color="#059669" flood-opacity="0.22"/>
+            </filter>
+          </defs>
+
+          <!-- Background Canvas + Engineering Grid -->
+          <rect x="0" y="0" width="1400" height="770" fill="#F8FAFC"/>
+          <rect x="0" y="0" width="1400" height="770" fill="url(#eng-grid)"/>
+
+          <!-- ============================================================ -->
+          <!-- TOP HORIZONTAL TIME AXIS                                     -->
+          <!-- ============================================================ -->
+          <g id="time-axis">
+            <rect x="16" y="12" width="1368" height="36" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+            <text x="34" y="34" font-family="Inter, sans-serif" font-size="11" font-weight="800" fill="#475569" letter-spacing="1.4">
+              CORRIDOR TIMELINE
+            </text>
+            <line x1="185" y1="30" x2="1220" y2="30" stroke="#334155" stroke-width="1.8" stroke-dasharray="5 5" marker-end="url(#arrow-slate)"/>
+            <rect x="645" y="18" width="96" height="24" rx="12" fill="#0F172A"/>
+            <text x="693" y="34" text-anchor="middle" font-family="Inter, sans-serif" font-size="11" font-weight="700" fill="#FFFFFF" letter-spacing="1.5">
+              TIME →
+            </text>
+            <text id="svg-mode-pill-text" x="1366" y="34" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700" fill="#B45309">
+              MODE: SOP-INT-000 (REACTIVE BASELINE)
+            </text>
+          </g>
+
+          <!-- ============================================================ -->
+          <!-- SWIMLANE BACKGROUNDS & LEFT HEADERS                          -->
+          <!-- ============================================================ -->
+
+          <!-- SWIMLANE 1: FINANCIAL (y: 58 -> 218) -->
+          <g id="lane-bg-financial">
+            <rect x="16" y="58" width="1368" height="160" rx="12" fill="#FFFBEB" fill-opacity="0.65" stroke="#FDE68A" stroke-width="1.2"/>
+            <rect x="16" y="58" width="144" height="160" rx="12" fill="#FEF3C7" fill-opacity="0.75"/>
+            <line x1="160" y1="58" x2="160" y2="218" stroke="#FCD34D" stroke-width="1.2"/>
+            <text x="32" y="92" font-family="Inter, sans-serif" font-size="13" font-weight="800" fill="#92400E" letter-spacing="1.1">
+              1. FINANCIAL
+            </text>
+            <text x="32" y="112" font-family="Inter, sans-serif" font-size="11" font-weight="600" fill="#B45309">
+              Working Capital
+            </text>
+            <text x="32" y="127" font-family="Inter, sans-serif" font-size="10.5" font-weight="500" fill="#78350F">
+              &amp; WIP Velocity
+            </text>
+            <rect x="32" y="144" width="112" height="22" rx="5" fill="#FFFFFF" stroke="#F59E0B" stroke-width="1"/>
+            <text x="88" y="158" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="600" fill="#B45309">
+              TREASURY LAYER
+            </text>
+          </g>
+
+          <!-- SWIMLANE 2: DATA (y: 228 -> 468) -->
+          <g id="lane-bg-data">
+            <rect x="16" y="228" width="1368" height="240" rx="12" fill="#EFF6FF" fill-opacity="0.62" stroke="#BFDBFE" stroke-width="1.2"/>
+            <rect x="16" y="228" width="144" height="240" rx="12" fill="#DBEAFE" fill-opacity="0.72"/>
+            <line x1="160" y1="228" x2="160" y2="468" stroke="#93C5FD" stroke-width="1.2"/>
+            <text x="32" y="264" font-family="Inter, sans-serif" font-size="13" font-weight="800" fill="#1E3A8A" letter-spacing="1.1">
+              2. DATA
+            </text>
+            <text x="32" y="284" font-family="Inter, sans-serif" font-size="11" font-weight="700" fill="#1D4ED8">
+              Data Precedes
+            </text>
+            <text x="32" y="299" font-family="Inter, sans-serif" font-size="11" font-weight="700" fill="#1D4ED8">
+              Physical
+            </text>
+            <text x="32" y="320" font-family="Inter, sans-serif" font-size="10" font-weight="500" fill="#334155">
+              Prechecked State &amp;
+            </text>
+            <text x="32" y="334" font-family="Inter, sans-serif" font-size="10" font-weight="500" fill="#334155">
+              Verified Events
+            </text>
+            <rect x="32" y="352" width="112" height="22" rx="5" fill="#FFFFFF" stroke="#3B82F6" stroke-width="1"/>
+            <text x="88" y="366" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="600" fill="#1D4ED8">
+              eBL • eFTI • NCTS
+            </text>
+          </g>
+
+          <!-- SWIMLANE 3: PHYSICAL (y: 478 -> 754) -->
+          <g id="lane-bg-physical">
+            <rect x="16" y="478" width="1368" height="276" rx="12" fill="#F0FDFA" fill-opacity="0.6" stroke="#99F6E4" stroke-width="1.2"/>
+            <rect x="16" y="478" width="144" height="276" rx="12" fill="#CCFBF1" fill-opacity="0.68"/>
+            <line x1="160" y1="478" x2="160" y2="754" stroke="#5EEAD4" stroke-width="1.2"/>
+            <text x="32" y="514" font-family="Inter, sans-serif" font-size="13" font-weight="800" fill="#134E4A" letter-spacing="1.1">
+              3. PHYSICAL
+            </text>
+            <text x="32" y="534" font-family="Inter, sans-serif" font-size="11" font-weight="700" fill="#0F766E">
+              Physical Follows
+            </text>
+            <text x="32" y="549" font-family="Inter, sans-serif" font-size="11" font-weight="700" fill="#0F766E">
+              Data
+            </text>
+            <text x="32" y="570" font-family="Inter, sans-serif" font-size="10" font-weight="500" fill="#334155">
+              Intermodal Container
+            </text>
+            <text x="32" y="584" font-family="Inter, sans-serif" font-size="10" font-weight="500" fill="#334155">
+              Corridor Execution
+            </text>
+            <rect x="32" y="602" width="112" height="22" rx="5" fill="#FFFFFF" stroke="#0D9488" stroke-width="1"/>
+            <text x="88" y="616" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="600" fill="#0F766E">
+              SEA • RAIL • ROAD
+            </text>
+          </g>
+
+          <!-- ============================================================ -->
+          <!-- ORIGIN SYNCHRONIZATION SPINE (X = 242)                       -->
+          <!-- ============================================================ -->
+          <g id="sync-spine">
+            <!-- Vertical structural synchronization line separating origin setup -->
+            <line x1="242" y1="168" x2="242" y2="562" stroke="#475569" stroke-width="1.8" stroke-dasharray="4 4"/>
+
+            <!-- Upward arrow from Contract Let (Data) to Working Capital Allocated (Financial) -->
+            <line x1="242" y1="292" x2="242" y2="176" stroke="#D97706" stroke-width="2.4" marker-end="url(#arrow-amber)"/>
+
+            <!-- Downward synchronization arrow from Contract Let (Data) to Outbound Port (Physical) -->
+            <line x1="242" y1="348" x2="242" y2="556" stroke="#2563EB" stroke-width="2.2" marker-end="url(#arrow-blue)"/>
+
+            <!-- Callout Pill 1: DATA PRECEDES PHYSICAL (in Data Lane) -->
+            <rect x="172" y="388" width="142" height="42" rx="7" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.5" filter="url(#card-shadow)"/>
+            <text x="243" y="405" text-anchor="middle" font-family="Inter, sans-serif" font-size="9.5" font-weight="800" fill="#1D4ED8" letter-spacing="0.6">
+              DATA PRECEDES
+            </text>
+            <text x="243" y="420" text-anchor="middle" font-family="Inter, sans-serif" font-size="9.5" font-weight="800" fill="#1D4ED8" letter-spacing="0.6">
+              PHYSICAL
+            </text>
+
+            <!-- Callout Pill 2: PHYSICAL FOLLOWS DATA (in Physical Lane) -->
+            <rect x="172" y="492" width="142" height="42" rx="7" fill="#FFFFFF" stroke="#0F766E" stroke-width="1.5" filter="url(#card-shadow)"/>
+            <text x="243" y="509" text-anchor="middle" font-family="Inter, sans-serif" font-size="9.5" font-weight="800" fill="#0F766E" letter-spacing="0.6">
+              PHYSICAL FOLLOWS
+            </text>
+            <text x="243" y="524" text-anchor="middle" font-family="Inter, sans-serif" font-size="9.5" font-weight="800" fill="#0F766E" letter-spacing="0.6">
+              DATA
+            </text>
+          </g>
+
+          <!-- ============================================================ -->
+          <!-- LANE 1: FINANCIAL NODES & WORKING CAPITAL WIP VECTOR         -->
+          <!-- ============================================================ -->
+          <g id="financial-layer">
+            <!-- Node F1: Working Capital Allocated -->
+            <g class="interactive-node" onclick="selectNode('wc_allocated')" filter="url(#card-shadow)">
+              <rect x="176" y="102" width="144" height="66" rx="10" fill="#FFFFFF" stroke="#D97706" stroke-width="2"/>
+              <rect x="176" y="102" width="144" height="18" rx="10" fill="#FEF3C7"/>
+              <rect x="176" y="112" width="144" height="8" fill="#FEF3C7"/>
+              <text x="248" y="115" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9" font-weight="700" fill="#B45309">
+                WIP LOCKED (T₀)
+              </text>
+              <text x="248" y="138" text-anchor="middle" font-family="Inter, sans-serif" font-size="12" font-weight="700" fill="#0F172A">
+                Working Capital
+              </text>
+              <text x="248" y="154" text-anchor="middle" font-family="Inter, sans-serif" font-size="12" font-weight="700" fill="#B45309">
+                Allocated
+              </text>
+            </g>
+
+            <!-- Dynamic Trapped WIP Span Bar + Animated Dashed Vector -->
+            <!-- In Baseline: stretches from x=324 to x=1104. In Prechecked: compresses leftwards by 125px (to x=979) -->
+            <g id="wip-vector-group">
+              <!-- Highlighted Duration Bar Behind Vector -->
+              <rect
+                id="wip-duration-bar"
+                x="326"
+                y="113"
+                width="774"
+                height="44"
+                rx="8"
+                fill="#FEF3C7"
+                fill-opacity="0.78"
+                stroke="#F59E0B"
+                stroke-width="1.2"
+                stroke-dasharray="4 3"
+                class="line-transition"
+              />
+
+              <!-- Label Above Vector -->
+              <text
+                id="wip-label-top"
+                x="713"
+                y="95"
+                text-anchor="middle"
+                font-family="Inter, sans-serif"
+                font-size="11.5"
+                font-weight="700"
+                fill="#92400E"
+                class="line-transition"
+              >
+                Working Capital Follows Physical &amp; Data (Trapped Financial WIP)
+              </text>
+
+              <!-- Animated Dashed Vector -->
+              <line
+                id="wip-dashed-line"
+                x1="328"
+                y1="135"
+                x2="1096"
+                y2="135"
+                stroke="#D97706"
+                stroke-width="3"
+                stroke-dasharray="9 5"
+                marker-end="url(#arrow-amber)"
+                class="wip-animated line-transition"
+              />
+
+              <!-- Dynamic Metric Pill on WIP Vector -->
+              <g id="wip-metric-pill" transform="translate(615, 123)" class="shift-transition">
+                <rect id="wip-pill-rect" x="0" y="0" width="196" height="24" rx="12" fill="#B45309"/>
+                <text id="wip-pill-text" x="98" y="15.5" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" font-weight="700" fill="#FFFFFF">
+                  +57.4h YARD DWELL DRAG
+                </text>
+              </g>
+
+              <!-- Ghost Saved Capital Zone (Visible only in Prechecked Mode!) -->
+              <g id="wip-saved-zone" opacity="0" class="shift-transition">
+                <rect x="984" y="102" width="122" height="66" rx="9" fill="#ECFDF5" stroke="#10B981" stroke-width="1.6" stroke-dasharray="4 3"/>
+                <text x="1045" y="131" text-anchor="middle" font-family="Inter, sans-serif" font-size="10.5" font-weight="800" fill="#047857">
+                  CAPITAL FREED
+                </text>
+                <text x="1045" y="146" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" font-weight="700" fill="#059669">
+                  53.0h EARLIER
+                </text>
+              </g>
+            </g>
+
+            <!-- Closing Financial Nodes Group (Shifts left in Prechecked Mode to show accelerated cash velocity!) -->
+            <g id="financial-closing-group" transform="translate(0, 0)" class="shift-transition">
+              <!-- Node F2: Initiate Payment -->
+              <g class="interactive-node" onclick="selectNode('initiate_payment')" filter="url(#card-shadow)">
+                <rect x="1108" y="102" width="118" height="66" rx="10" fill="#FFFFFF" stroke="#059669" stroke-width="2"/>
+                <rect x="1108" y="102" width="118" height="18" rx="10" fill="#D1FAE5"/>
+                <rect x="1108" y="112" width="118" height="8" fill="#D1FAE5"/>
+                <text x="1167" y="115" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="8.5" font-weight="700" fill="#047857">
+                  SETTLEMENT
+                </text>
+                <text x="1167" y="138" text-anchor="middle" font-family="Inter, sans-serif" font-size="12" font-weight="700" fill="#0F172A">
+                  Initiate
+                </text>
+                <text x="1167" y="154" text-anchor="middle" font-family="Inter, sans-serif" font-size="12" font-weight="700" fill="#047857">
+                  Payment
+                </text>
+              </g>
+
+              <!-- Arrow F2 -> F3 -->
+              <line x1="1228" y1="135" x2="1254" y2="135" stroke="#059669" stroke-width="2.4" marker-end="url(#arrow-emerald)"/>
+
+              <!-- Node F3: Working Capital (Free) -->
+              <g class="interactive-node" onclick="selectNode('wc_free')" filter="url(#card-shadow)">
+                <rect x="1258" y="102" width="114" height="66" rx="10" fill="#059669" stroke="#047857" stroke-width="2"/>
+                <text x="1315" y="125" text-anchor="middle" font-family="Inter, sans-serif" font-size="11.5" font-weight="700" fill="#ECFDF5">
+                  Working
+                </text>
+                <text x="1315" y="141" text-anchor="middle" font-family="Inter, sans-serif" font-size="11.5" font-weight="700" fill="#ECFDF5">
+                  Capital
+                </text>
+                <text x="1315" y="158" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" font-weight="800" fill="#A7F3D0">
+                  (FREE)
+                </text>
+              </g>
+            </g>
+          </g>
+
+          <!-- ============================================================ -->
+          <!-- LANE 2: DATA NODES & REGULATORY / MODAL HANDSHAKES           -->
+          <!-- ============================================================ -->
+          <g id="data-layer">
+            <!-- Node D1: Contract Let -->
+            <g class="interactive-node" onclick="selectNode('contract_let')" filter="url(#card-shadow)">
+              <rect x="184" y="294" width="116" height="52" rx="9" fill="#FFFFFF" stroke="#2563EB" stroke-width="2"/>
+              <text x="242" y="317" text-anchor="middle" font-family="Inter, sans-serif" font-size="12" font-weight="700" fill="#0F172A">
+                Contract Let
+              </text>
+              <text x="242" y="334" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="600" fill="#2563EB">
+                PO / Incoterms
+              </text>
+            </g>
+
+            <!-- Node D2: eBL (Electronic Bill of Lading) -->
+            <g class="interactive-node" onclick="selectNode('ebl')" filter="url(#card-shadow)">
+              <rect x="415" y="276" width="112" height="56" rx="9" fill="#FFFFFF" stroke="#2563EB" stroke-width="2"/>
+              <text x="471" y="301" text-anchor="middle" font-family="Inter, sans-serif" font-size="14" font-weight="800" fill="#1D4ED8">
+                eBL
+              </text>
+              <text x="471" y="319" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="600" fill="#475569">
+                DCSA v3 Title
+              </text>
+            </g>
+            <!-- Bidirectional arrow linking eBL <-> Over Water / Inbound Port Rotterdam -->
+            <line x1="471" y1="336" x2="471" y2="554" stroke="#2563EB" stroke-width="2" marker-start="url(#arrow-blue)" marker-end="url(#arrow-blue)"/>
+
+            <!-- PRECHECKED GATE (Highlighted in Prechecked Mode, Subtle Dormant Outline in Baseline Mode) -->
+            <g id="prechecked-gate-node" class="interactive-node shift-transition" onclick="selectNode('prechecked_gate')" opacity="0.28">
+              <rect id="prechecked-gate-box" x="492" y="352" width="176" height="68" rx="10" fill="#ECFDF5" stroke="#059669" stroke-width="2.2" filter="url(#badge-glow)"/>
+              <rect x="502" y="360" width="156" height="17" rx="4" fill="#059669"/>
+              <text x="580" y="372" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9" font-weight="700" fill="#FFFFFF">
+                PRECHECKED GATE
+              </text>
+              <text x="580" y="391" text-anchor="middle" font-family="Inter, sans-serif" font-size="10.5" font-weight="700" fill="#064E3B">
+                5–10d Pre-Arrival Lock
+              </text>
+              <text x="580" y="406" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="600" fill="#047857">
+                + 24–48h Delta Check
+              </text>
+              <!-- Pre-slotting feed arrow to Rotterdam / Yard -->
+              <path d="M 580 420 L 580 554" fill="none" stroke="#059669" stroke-width="2.2" stroke-dasharray="5 3" marker-end="url(#arrow-emerald)"/>
+            </g>
+
+            <!-- Node D3: eCIM (Electronic Rail Consignment Note) -->
+            <g class="interactive-node" onclick="selectNode('ecim')" filter="url(#card-shadow)">
+              <rect x="652" y="256" width="102" height="50" rx="9" fill="#FFFFFF" stroke="#4F46E5" stroke-width="1.9"/>
+              <text x="703" y="279" text-anchor="middle" font-family="Inter, sans-serif" font-size="13" font-weight="800" fill="#4338CA">
+                eCIM
+              </text>
+              <text x="703" y="295" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9" font-weight="600" fill="#475569">
+                COTIF Rail Note
+              </text>
+            </g>
+            <!-- Dashed line from eCIM down to Rail leg out of Rotterdam Yard -->
+            <line x1="703" y1="308" x2="778" y2="578" stroke="#4F46E5" stroke-width="1.8" stroke-dasharray="6 4" marker-end="url(#arrow-indigo)"/>
+
+            <!-- Node D4: eCMR (Electronic Road Consignment Note) -->
+            <g class="interactive-node" onclick="selectNode('ecmr')" filter="url(#card-shadow)">
+              <rect x="766" y="256" width="102" height="50" rx="9" fill="#FFFFFF" stroke="#4F46E5" stroke-width="1.9"/>
+              <text x="817" y="279" text-anchor="middle" font-family="Inter, sans-serif" font-size="13" font-weight="800" fill="#4338CA">
+                eCMR
+              </text>
+              <text x="817" y="295" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9" font-weight="600" fill="#475569">
+                UN/CEFACT Road
+              </text>
+            </g>
+            <!-- Dashed line from eCMR down to direct OTR Truck Delivery branch -->
+            <path d="M 800 308 Q 775 495 760 668" fill="none" stroke="#4F46E5" stroke-width="1.8" stroke-dasharray="6 4" marker-end="url(#arrow-indigo)"/>
+
+            <!-- Border Checkpoint 1: NL / DE -> eFTI / ERA Rail Handover -->
+            <g class="interactive-node" onclick="selectNode('border_nl_de')" filter="url(#card-shadow)">
+              <rect x="782" y="348" width="128" height="54" rx="8" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.7"/>
+              <text x="846" y="369" text-anchor="middle" font-family="Inter, sans-serif" font-size="11" font-weight="700" fill="#1E3A8A">
+                eFTI / ERA
+              </text>
+              <text x="846" y="384" text-anchor="middle" font-family="Inter, sans-serif" font-size="10.5" font-weight="600" fill="#2563EB">
+                Rail Handover
+              </text>
+              <text x="846" y="397" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="8.5" font-weight="600" fill="#64748B">
+                Intra-EU (NL/DE)
+              </text>
+            </g>
+            <!-- Upward arrow from NL/DE border on rail line (x=846) -->
+            <line x1="846" y1="564" x2="846" y2="406" stroke="#2563EB" stroke-width="1.9" marker-end="url(#arrow-blue)"/>
+
+            <!-- Border Checkpoint 2: DE / CH -> Customs (NCTS Transit) -->
+            <g class="interactive-node" onclick="selectNode('border_de_ch')" filter="url(#card-shadow)">
+              <rect x="974" y="348" width="122" height="54" rx="8" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.7"/>
+              <text x="1035" y="369" text-anchor="middle" font-family="Inter, sans-serif" font-size="11" font-weight="700" fill="#1E3A8A">
+                Customs
+              </text>
+              <text x="1035" y="384" text-anchor="middle" font-family="Inter, sans-serif" font-size="10.5" font-weight="600" fill="#2563EB">
+                (NCTS Transit)
+              </text>
+              <text x="1035" y="397" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="8.5" font-weight="600" fill="#64748B">
+                Non-EU Entry (CH)
+              </text>
+            </g>
+            <!-- Upward arrow from DE/CH border on rail line (x=1035) -->
+            <line x1="1035" y1="564" x2="1035" y2="406" stroke="#2563EB" stroke-width="1.9" marker-end="url(#arrow-blue)"/>
+
+            <!-- Border Checkpoint 3: CH / IT -> Customs (NCTS Transit / Import) -->
+            <g class="interactive-node" onclick="selectNode('border_ch_it')" filter="url(#card-shadow)">
+              <rect x="1106" y="348" width="126" height="54" rx="8" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.7"/>
+              <text x="1169" y="369" text-anchor="middle" font-family="Inter, sans-serif" font-size="11" font-weight="700" fill="#1E3A8A">
+                Customs
+              </text>
+              <text x="1169" y="384" text-anchor="middle" font-family="Inter, sans-serif" font-size="10.5" font-weight="600" fill="#2563EB">
+                (NCTS / Import)
+              </text>
+              <text x="1169" y="397" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="8.5" font-weight="600" fill="#64748B">
+                EU Re-Entry (IT)
+              </text>
+            </g>
+            <!-- Upward arrow from CH/IT border on rail line (x=1138) -->
+            <line x1="1138" y1="564" x2="1156" y2="406" stroke="#2563EB" stroke-width="1.9" marker-end="url(#arrow-blue)"/>
+
+            <!-- Final Data Node: Delivery Acceptance -->
+            <g class="interactive-node" onclick="selectNode('delivery_acceptance')" filter="url(#card-shadow)">
+              <rect x="1244" y="328" width="128" height="64" rx="10" fill="#FFFFFF" stroke="#059669" stroke-width="2.2"/>
+              <rect x="1244" y="328" width="128" height="17" rx="10" fill="#D1FAE5"/>
+              <rect x="1244" y="337" width="128" height="8" fill="#D1FAE5"/>
+              <text x="1308" y="340" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="8.5" font-weight="700" fill="#047857">
+                VERIFIED EVENT
+              </text>
+              <text x="1308" y="362" text-anchor="middle" font-family="Inter, sans-serif" font-size="12" font-weight="800" fill="#0F172A">
+                Delivery
+              </text>
+              <text x="1308" y="379" text-anchor="middle" font-family="Inter, sans-serif" font-size="12" font-weight="800" fill="#047857">
+                Acceptance
+              </text>
+            </g>
+
+            <!-- Upward TRIGGER 2: From Delivery Acceptance -> Initiate Payment (Dynamic endpoint matching financial-closing-group) -->
+            <path
+              id="payment-trigger-arrow"
+              d="M 1308 326 L 1185 174"
+              fill="none"
+              stroke="#059669"
+              stroke-width="2.5"
+              marker-end="url(#arrow-emerald)"
+              class="line-transition"
+            />
+            <g id="payment-trigger-badge" transform="translate(1210, 236)" class="shift-transition">
+              <rect x="0" y="0" width="76" height="22" rx="6" fill="#059669"/>
+              <text x="38" y="14.5" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="700" fill="#FFFFFF">
+                TRIGGER ↑
+              </text>
+            </g>
+          </g>
+
+          <!-- ============================================================ -->
+          <!-- LANE 3: PHYSICAL CORRIDOR FLOW (ORIGIN -> ROTTERDAM -> MILAN)-->
+          <!-- ============================================================ -->
+          <g id="physical-layer">
+            <!-- Origin Caption (Left of Outbound Port) -->
+            <g transform="translate(168, 636)">
+              <text x="0" y="0" font-family="Inter, sans-serif" font-size="10" font-weight="600" fill="#334155">Container Delivered,</text>
+              <text x="0" y="14" font-family="Inter, sans-serif" font-size="10" font-weight="600" fill="#334155">Loaded &amp; Moved to</text>
+              <text x="0" y="28" font-family="Inter, sans-serif" font-size="10" font-weight="700" fill="#0F766E">Outbound Port</text>
+            </g>
+
+            <!-- Node P1: Outbound Port -->
+            <g class="interactive-node" onclick="selectNode('outbound_port')" filter="url(#card-shadow)">
+              <rect x="192" y="560" width="100" height="54" rx="9" fill="#FFFFFF" stroke="#0F766E" stroke-width="2"/>
+              <text x="242" y="583" text-anchor="middle" font-family="Inter, sans-serif" font-size="11.5" font-weight="700" fill="#0F172A">
+                Outbound
+              </text>
+              <text x="242" y="599" text-anchor="middle" font-family="Inter, sans-serif" font-size="11.5" font-weight="700" fill="#0F766E">
+                Port
+              </text>
+            </g>
+
+            <!-- Arrow P1 -> P2 -->
+            <line x1="294" y1="587" x2="322" y2="587" stroke="#0F766E" stroke-width="2.2" marker-end="url(#arrow-teal)"/>
+
+            <!-- Node P2: Load Ship -->
+            <g class="interactive-node" onclick="selectNode('load_ship')" filter="url(#card-shadow)">
+              <rect x="326" y="560" width="88" height="54" rx="9" fill="#FFFFFF" stroke="#0F766E" stroke-width="2"/>
+              <!-- Mini Ship Hull Icon -->
+              <path d="M 353 576 L 387 576 L 382 583 L 358 583 Z" fill="#0F766E"/>
+              <text x="370" y="599" text-anchor="middle" font-family="Inter, sans-serif" font-size="11.5" font-weight="700" fill="#0F172A">
+                Load Ship
+              </text>
+            </g>
+
+            <!-- Arrow P2 -> P3 ("Over Water") -->
+            <line x1="416" y1="587" x2="516" y2="587" stroke="#0284C7" stroke-width="2.6" marker-end="url(#arrow-teal)"/>
+            <text x="466" y="577" text-anchor="middle" font-family="Inter, sans-serif" font-size="10.5" font-weight="800" fill="#0369A1" letter-spacing="0.5">
+              OVER WATER
+            </text>
+            <!-- Subtle wave motif -->
+            <path d="M 434 597 Q 442 592 450 597 T 466 597 T 482 597 T 498 597" fill="none" stroke="#38BDF8" stroke-width="1.5"/>
+
+            <!-- Node P3: Inbound Port (Rotterdam) -->
+            <g class="interactive-node" onclick="selectNode('rotterdam_port')" filter="url(#card-shadow)">
+              <rect x="520" y="556" width="106" height="62" rx="9" fill="#FFFFFF" stroke="#0F766E" stroke-width="2.2"/>
+              <text x="573" y="577" text-anchor="middle" font-family="Inter, sans-serif" font-size="11" font-weight="700" fill="#0F172A">
+                Inbound Port
+              </text>
+              <text x="573" y="594" text-anchor="middle" font-family="Inter, sans-serif" font-size="12" font-weight="800" fill="#0F766E">
+                Rotterdam
+              </text>
+              <text x="573" y="609" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="8.5" font-weight="600" fill="#64748B">
+                NLRTM GATEWAY
+              </text>
+            </g>
+
+            <!-- Arrow P3 -> P4 -->
+            <line x1="628" y1="587" x2="646" y2="587" stroke="#0F766E" stroke-width="2.2" marker-end="url(#arrow-teal)"/>
+
+            <!-- Node P4: Ship Unloaded -->
+            <g class="interactive-node" onclick="selectNode('ship_unloaded')" filter="url(#card-shadow)">
+              <rect x="650" y="560" width="84" height="54" rx="9" fill="#FFFFFF" stroke="#0F766E" stroke-width="1.8"/>
+              <text x="692" y="583" text-anchor="middle" font-family="Inter, sans-serif" font-size="11" font-weight="700" fill="#0F172A">
+                Ship
+              </text>
+              <text x="692" y="598" text-anchor="middle" font-family="Inter, sans-serif" font-size="11" font-weight="700" fill="#0F766E">
+                Unloaded
+              </text>
+            </g>
+
+            <!-- Arrow P4 -> P5 -->
+            <line x1="736" y1="587" x2="752" y2="587" stroke="#0F766E" stroke-width="2.2" marker-end="url(#arrow-teal)"/>
+
+            <!-- Node P5: Rotterdam YARD (Modal Split Hub) -->
+            <g class="interactive-node" onclick="selectNode('rotterdam_yard')" filter="url(#card-shadow)">
+              <rect id="yard-node-box" x="756" y="556" width="72" height="62" rx="9" fill="#FFFBEB" stroke="#D97706" stroke-width="2.4"/>
+              <text x="792" y="582" text-anchor="middle" font-family="Inter, sans-serif" font-size="12.5" font-weight="800" fill="#0F172A">
+                Yard
+              </text>
+              <text id="yard-dwell-subtext" x="792" y="601" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" font-weight="700" fill="#B45309">
+                57.4h
+              </text>
+            </g>
+
+            <!-- BRANCH A (Lower Road Branch from Rotterdam Yard): Direct OTR Truck Delivery -->
+            <g id="branch-otr-truck" class="interactive-node" onclick="selectNode('direct_otr')">
+              <line x1="782" y1="620" x2="752" y2="676" stroke="#334155" stroke-width="2" marker-end="url(#arrow-slate)"/>
+              <!-- Clean Vector Truck Icon + Card -->
+              <rect x="656" y="680" width="164" height="56" rx="9" fill="#FFFFFF" stroke="#475569" stroke-width="1.6" filter="url(#card-shadow)"/>
+              <!-- SVG Truck Silhouette -->
+              <g transform="translate(668, 694)" fill="none" stroke="#0F766E" stroke-width="1.8">
+                <rect x="0" y="2" width="24" height="16" rx="2" fill="#CCFBF1"/>
+                <path d="M 24 7 L 33 7 L 37 12 L 37 18 L 24 18 Z" fill="#E2E8F0" stroke="#334155"/>
+                <circle cx="8" cy="20" r="3.2" fill="#334155" stroke="none"/>
+                <circle cx="30" cy="20" r="3.2" fill="#334155" stroke="none"/>
+              </g>
+              <text x="714" y="703" font-family="Inter, sans-serif" font-size="10.5" font-weight="700" fill="#0F172A">
+                Direct OTR Delivery
+              </text>
+              <text x="714" y="719" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="600" fill="#4F46E5">
+                Road Branch (eCMR)
+              </text>
+            </g>
+
+            <!-- BRANCH B (Main TEN-T Rhine-Alpine Rail Corridor Line): Yard -> Duisburg -> Milan -->
+            <!-- Segment 1: Yard (x=828) -> Duisburg (x=892) -->
+            <line x1="828" y1="587" x2="890" y2="587" stroke="#0F766E" stroke-width="3" marker-end="url(#arrow-teal)"/>
+            <text x="859" y="550" text-anchor="middle" font-family="Inter, sans-serif" font-size="10.5" font-weight="800" fill="#0F766E">
+              RAIL
+            </text>
+
+            <!-- Diagonal Border Slash 1: Netherlands / Germany (at x=846) -->
+            <g transform="translate(846, 587)">
+              <line x1="-10" y1="22" x2="10" y2="-22" stroke="#1E40AF" stroke-width="2.2"/>
+              <text x="0" y="36" text-anchor="middle" font-family="Inter, sans-serif" font-size="9" font-weight="700" fill="#1E3A8A">
+                NL / DE
+              </text>
+            </g>
+
+            <!-- Node P6: Dryport Duisburg -->
+            <g class="interactive-node" onclick="selectNode('duisburg_dryport')" filter="url(#card-shadow)">
+              <rect x="894" y="556" width="106" height="62" rx="9" fill="#FFFFFF" stroke="#0F766E" stroke-width="2"/>
+              <text x="947" y="576" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="700" fill="#0F766E">
+                DRYPORT
+              </text>
+              <text x="947" y="594" text-anchor="middle" font-family="Inter, sans-serif" font-size="12.5" font-weight="800" fill="#0F172A">
+                Duisburg
+              </text>
+              <text x="947" y="609" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="8.5" font-weight="600" fill="#64748B">
+                DEDUI RAIL HUB
+              </text>
+            </g>
+
+            <!-- Segment 2: Duisburg (x=1000) -> Milan Terminal (x=1174) across Swiss Borders -->
+            <line x1="1000" y1="587" x2="1170" y2="587" stroke="#0F766E" stroke-width="3" marker-end="url(#arrow-teal)"/>
+
+            <!-- Diagonal Border Slash 2: Germany / Switzerland (at x=1035) -->
+            <g transform="translate(1035, 587)">
+              <line x1="-10" y1="22" x2="10" y2="-22" stroke="#1E40AF" stroke-width="2.2"/>
+              <text x="0" y="36" text-anchor="middle" font-family="Inter, sans-serif" font-size="9" font-weight="700" fill="#1E3A8A">
+                DE / CH
+              </text>
+            </g>
+
+            <!-- Alpine Transit Label -->
+            <text x="1086" y="574" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="8.5" font-weight="700" fill="#475569">
+              ALPINE RAIL
+            </text>
+
+            <!-- Diagonal Border Slash 3: Switzerland / Italy (at x=1138) -->
+            <g transform="translate(1138, 587)">
+              <line x1="-10" y1="22" x2="10" y2="-22" stroke="#1E40AF" stroke-width="2.2"/>
+              <text x="0" y="36" text-anchor="middle" font-family="Inter, sans-serif" font-size="9" font-weight="700" fill="#1E3A8A">
+                CH / IT
+              </text>
+            </g>
+
+            <!-- Node P7: Milan Terminal -->
+            <g class="interactive-node" onclick="selectNode('milan_terminal')" filter="url(#card-shadow)">
+              <rect x="1174" y="556" width="98" height="62" rx="9" fill="#FFFFFF" stroke="#0F766E" stroke-width="2"/>
+              <text x="1223" y="578" text-anchor="middle" font-family="Inter, sans-serif" font-size="12.5" font-weight="800" fill="#0F172A">
+                Milan
+              </text>
+              <text x="1223" y="594" text-anchor="middle" font-family="Inter, sans-serif" font-size="10.5" font-weight="700" fill="#0F766E">
+                Terminal
+              </text>
+              <text x="1223" y="609" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="8.5" font-weight="600" fill="#64748B">
+                ITMIL INTERMODAL
+              </text>
+            </g>
+
+            <!-- Final Mile Drayage Arrow: Milan Terminal -> Customer Warehouse Delivery (labeled eCMR) -->
+            <line x1="1238" y1="618" x2="1272" y2="672" stroke="#0F766E" stroke-width="2.2" marker-end="url(#arrow-teal)"/>
+            <rect x="1216" y="636" width="46" height="18" rx="4" fill="#EEF2FF" stroke="#6366F1" stroke-width="1"/>
+            <text x="1239" y="648" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9" font-weight="700" fill="#4338CA">
+              eCMR
+            </text>
+
+            <!-- Node P8: Final Customer Delivery (Truck + Warehouse Facility) -->
+            <g class="interactive-node" onclick="selectNode('final_delivery')" filter="url(#card-shadow)">
+              <rect x="1244" y="676" width="130" height="64" rx="10" fill="#FFFFFF" stroke="#059669" stroke-width="2.2"/>
+              <!-- Truck + Warehouse Vector Silhouette -->
+              <g transform="translate(1254, 690)">
+                <!-- Mini Truck -->
+                <rect x="0" y="14" width="18" height="12" rx="1.5" fill="#CCFBF1" stroke="#0F766E" stroke-width="1.5"/>
+                <rect x="18" y="17" width="8" height="9" rx="1" fill="#E2E8F0" stroke="#334155" stroke-width="1.5"/>
+                <circle cx="5" cy="28" r="2.5" fill="#334155"/>
+                <circle cx="21" cy="28" r="2.5" fill="#334155"/>
+                <!-- Warehouse Roof & Bay -->
+                <path d="M 31 12 L 46 2 L 61 12 L 61 29 L 31 29 Z" fill="#ECFDF5" stroke="#059669" stroke-width="1.7"/>
+                <rect x="41" y="17" width="10" height="12" fill="#A7F3D0" stroke="#059669" stroke-width="1.2"/>
+              </g>
+              <text x="1344" y="705" text-anchor="middle" font-family="Inter, sans-serif" font-size="12" font-weight="800" fill="#0F172A">
+                Final
+              </text>
+              <text x="1344" y="721" text-anchor="middle" font-family="Inter, sans-serif" font-size="12" font-weight="800" fill="#047857">
+                Delivery
+              </text>
+            </g>
+
+            <!-- Upward TRIGGER 1: Physical Delivery -> Data Delivery Acceptance -->
+            <line x1="1328" y1="674" x2="1328" y2="398" stroke="#059669" stroke-width="2.5" marker-end="url(#arrow-emerald)"/>
+            <g transform="translate(1290, 506)">
+              <rect x="0" y="0" width="76" height="22" rx="6" fill="#0F172A"/>
+              <text x="38" y="14.5" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="700" fill="#34D399">
+                TRIGGER ↑
+              </text>
+            </g>
+          </g>
+
+          <!-- ============================================================ -->
+          <!-- DYNAMIC OVERLAYS: BASELINE FRICTION BADGES vs. PRECHECKED    -->
+          <!-- ============================================================ -->
+          <g id="baseline-friction-overlays" class="shift-transition" opacity="1">
+            <!-- Friction Badge 1: Rotterdam Yard Batch Surge -->
+            <g transform="translate(718, 624)">
+              <rect x="0" y="0" width="152" height="24" rx="6" fill="#FEF2F2" stroke="#DC2626" stroke-width="1.4"/>
+              <text x="76" y="15.5" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="700" fill="#B91C1C">
+                ⚠ FRICTION: 57.4h Dwell
+              </text>
+            </g>
+
+            <!-- Friction Badge 2: Post-Arrival Customs & Rail Re-Slotting -->
+            <g transform="translate(972, 412)">
+              <rect x="0" y="0" width="198" height="22" rx="6" fill="#FEF2F2" stroke="#DC2626" stroke-width="1.3"/>
+              <text x="99" y="14.5" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9" font-weight="700" fill="#B91C1C">
+                ⚠ FRICTION: Reactive NCTS / Slot Hold
+              </text>
+            </g>
+          </g>
+
+          <!-- Prechecked Velocity Overlay Badges (Hidden in Baseline, Visible in Prechecked) -->
+          <g id="prechecked-velocity-overlays" class="shift-transition" opacity="0">
+            <!-- Fast Cross-Dock Badge under Rotterdam Yard -->
+            <g transform="translate(720, 624)">
+              <rect x="0" y="0" width="156" height="24" rx="6" fill="#ECFDF5" stroke="#059669" stroke-width="1.5"/>
+              <text x="78" y="15.5" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="700" fill="#047857">
+                ✓ CROSS-DOCK: 4.4h Handoff
+              </text>
+            </g>
+
+            <!-- Green-Lane Border Badge -->
+            <g transform="translate(968, 412)">
+              <rect x="0" y="0" width="210" height="22" rx="6" fill="#ECFDF5" stroke="#059669" stroke-width="1.4"/>
+              <text x="105" y="14.5" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9" font-weight="700" fill="#047857">
+                ✓ PRECHECKED: Zero-Stop eFTI / NCTS
+              </text>
+            </g>
+          </g>
+        </svg>
+
+      </div>
+    </div>
+
+    <!-- Bottom Interactive Node Inspector + Comparative Metrics Strip -->
+    <section class="bg-white px-5 py-5 sm:px-8 sm:py-6">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
+
+        <!-- Left 5 Cols: Interactive Node Schema & Governance Inspector -->
+        <div class="lg:col-span-5 bg-slate-50 border border-slate-200/90 rounded-xl p-4 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-2">
+              <span class="text-[11px] font-bold uppercase tracking-wider text-slate-500 mono">
+                Interactive Node Inspector (Click Any Diagram Node)
+              </span>
+              <span id="inspector-lane-badge" class="px-2 py-0.5 rounded text-[10px] font-bold uppercase bg-emerald-100 text-emerald-800 mono">
+                DATA LAYER
+              </span>
+            </div>
+            <h3 id="inspector-title" class="text-base font-extrabold text-slate-900">
+              Prechecked Gate (5–10d Pre-Arrival + 24–48h Delta Check)
+            </h3>
+            <p id="inspector-desc" class="text-xs sm:text-sm text-slate-600 mt-1.5 leading-relaxed">
+              Validates eBL title endorsement, ICS2 security filings, eFTI dataset tokens, and target Duisburg block-train slot allocation while the vessel is still over water—eliminating post-discharge yard sorting.
+            </p>
+          </div>
+
+          <div class="mt-4 pt-3 border-t border-slate-200/80 grid grid-cols-2 gap-3 text-xs">
+            <div>
+              <span class="text-[10px] font-semibold uppercase text-slate-400 block mono">Standard / Payload</span>
+              <span id="inspector-schema" class="font-semibold text-slate-800 mono">EU eFTI • DCSA eBL • ICS2</span>
+            </div>
+            <div>
+              <span class="text-[10px] font-semibold uppercase text-slate-400 block mono">Privacy Boundary</span>
+              <span id="inspector-privacy" class="font-semibold text-blue-700">Verified State Only (Zero Bank Exposure)</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right 7 Cols: Quantitative Metrics & Legend Strip -->
+        <div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-3 gap-3.5">
+          <!-- KPI Card 1: Rotterdam Yard Dwell -->
+          <div class="rounded-xl border border-slate-200 p-4 bg-white flex flex-col justify-between">
+            <div>
+              <div class="text-[11px] font-bold uppercase tracking-wider text-slate-400 mono">Rotterdam Yard Dwell</div>
+              <div class="mt-2 flex items-baseline gap-2">
+                <span id="kpi-dwell-value" class="text-2xl font-extrabold text-amber-600 mono">57.39h</span>
+                <span id="kpi-dwell-delta" class="text-xs font-semibold text-slate-500">Baseline SOP-INT-000</span>
+              </div>
+            </div>
+            <div class="mt-3 pt-2.5 border-t border-slate-100 text-[11px] text-slate-500">
+              Baseline <span class="font-semibold text-slate-700">57.39h</span> FIFO stack wait vs. <span class="font-semibold text-emerald-700">4.43h</span> pre-sequenced rail cross-dock (<span class="font-bold text-emerald-700">-92.3%</span>).
+            </div>
+          </div>
+
+          <!-- KPI Card 2: Border & Modal Handoffs -->
+          <div class="rounded-xl border border-slate-200 p-4 bg-white flex flex-col justify-between">
+            <div>
+              <div class="text-[11px] font-bold uppercase tracking-wider text-slate-400 mono">Document Chain Continuity</div>
+              <div class="mt-2 flex items-baseline gap-2">
+                <span id="kpi-handoff-value" class="text-xl font-extrabold text-slate-800 mono">Fragmented</span>
+              </div>
+            </div>
+            <div class="mt-3 pt-2.5 border-t border-slate-100 text-[11px] text-slate-500">
+              Binds <span class="mono font-semibold text-blue-700">eBL → eCIM/eCMR → NCTS</span> around one immutable container ID across NL, DE, CH &amp; IT.
+            </div>
+          </div>
+
+          <!-- KPI Card 3: Working Capital Velocity -->
+          <div class="rounded-xl border border-slate-200 p-4 bg-white flex flex-col justify-between">
+            <div>
+              <div class="text-[11px] font-bold uppercase tracking-wider text-slate-400 mono">Working Capital WIP</div>
+              <div class="mt-2 flex items-baseline gap-2">
+                <span id="kpi-wc-value" class="text-xl font-extrabold text-amber-600 mono">Elongated Lock</span>
+              </div>
+            </div>
+            <div class="mt-3 pt-2.5 border-t border-slate-100 text-[11px] text-slate-500">
+              Verified <span class="font-semibold text-slate-700">Delivery Acceptance</span> fires deterministic payment trigger without exposing private credit lines.
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Compact Swimlane Legend Footer -->
+      <div class="mt-4 pt-3.5 border-t border-slate-100 flex flex-wrap items-center justify-between gap-3 text-xs text-slate-500">
+        <div class="flex flex-wrap items-center gap-4">
+          <span class="inline-flex items-center gap-1.5 font-medium text-slate-700">
+            <span class="w-3 h-3 rounded-sm bg-amber-400 border border-amber-600"></span> Financial WIP Allocated
+          </span>
+          <span class="inline-flex items-center gap-1.5 font-medium text-slate-700">
+            <span class="w-3 h-3 rounded-sm bg-emerald-500 border border-emerald-700"></span> Settlement Trigger / Capital Freed
+          </span>
+          <span class="inline-flex items-center gap-1.5 font-medium text-slate-700">
+            <span class="w-3 h-3 rounded-sm bg-blue-600"></span> Prechecked Legal &amp; Customs State
+          </span>
+          <span class="inline-flex items-center gap-1.5 font-medium text-slate-700">
+            <span class="w-3 h-3 rounded-sm bg-teal-700"></span> Physical Intermodal Execution
+          </span>
+        </div>
+        <div id="export-status-toast" class="text-xs font-semibold text-emerald-700 opacity-0 transition-opacity">
+          Export generated!
+        </div>
+      </div>
+    </section>
+
+  </div>
+
+  <!-- Interactive State & Export Script -->
+  <script>
+    // Metadata dictionary for interactive node inspection
+    const NODE_METADATA = {
+      wc_allocated: {
+        lane: 'FINANCIAL LAYER',
+        badgeClass: 'bg-amber-100 text-amber-800',
+        title: 'Working Capital Allocated (Financial WIP Lock)',
+        desc: 'Triggered immediately upon Contract Let. Treasury reserves working capital or inventory financing against the shipment until verified final delivery acceptance occurs.',
+        schema: 'ERP Purchase Order / Trade Finance',
+        privacy: 'Private Balance Sheet (Never Shared on Corridor)'
+      },
+      initiate_payment: {
+        lane: 'FINANCIAL LAYER',
+        badgeClass: 'bg-emerald-100 text-emerald-800',
+        title: 'Initiate Payment (Automated Settlement Trigger)',
+        desc: 'Fires deterministically the moment the Data layer records cryptographically verified Delivery Acceptance—eliminating multi-week paper POD reconciliation delays.',
+        schema: 'ISO 20022 / ERP Settlement Trigger',
+        privacy: 'Triggered by Event Token; Pricing Stays Private'
+      },
+      wc_free: {
+        lane: 'FINANCIAL LAYER',
+        badgeClass: 'bg-emerald-100 text-emerald-800',
+        title: 'Working Capital (Free)',
+        desc: 'Inventory enters productive commercial availability and cash-conversion cycle closes. Compressing port and border friction directly shortens the hours capital sits trapped.',
+        schema: 'Cash Conversion Cycle Release',
+        privacy: '100% Private Buyer/Seller Treasury Benefit'
+      },
+      contract_let: {
+        lane: 'DATA LAYER',
+        badgeClass: 'bg-blue-100 text-blue-800',
+        title: 'Contract Let (Data Precedes Physical Origin)',
+        desc: 'Establishes commercial terms, container equipment assignment, and origin pre-booking before physical drayage moves the loaded container to the outbound port.',
+        schema: 'UN/CEFACT Buy-Ship-Pay / Incoterms',
+        privacy: 'Commercial Terms Scoped to Counterparties'
+      },
+      ebl: {
+        lane: 'DATA LAYER',
+        badgeClass: 'bg-blue-100 text-blue-800',
+        title: 'eBL (Electronic Bill of Lading)',
+        desc: 'Governs maritime title and carrier possession across the ocean leg into Rotterdam. Mid-voyage endorsements are re-verified prior to vessel berth arrival.',
+        schema: 'DCSA eBL v3.0 / MLETR Transferable Record',
+        privacy: 'Title Holder Verified Without Exposing Invoice Value'
+      },
+      prechecked_gate: {
+        lane: 'DATA LAYER',
+        badgeClass: 'bg-emerald-100 text-emerald-800',
+        title: 'Prechecked Gate (5–10d Pre-Arrival + 24–48h Delta Check)',
+        desc: 'Crystallizes customs clearance (ICS2), commercial release, eFTI regulatory tokens, and confirmed Duisburg rail slot while the ship is still at sea—turning Rotterdam Yard into a 4.4h cross-dock.',
+        schema: 'EU eFTI (Reg 2020/1056) • ICS2 • Rail Slot ID',
+        privacy: 'Pass/Fail Readiness Token Shared; Commercial Data Masked'
+      },
+      ecim: {
+        lane: 'DATA LAYER',
+        badgeClass: 'bg-indigo-100 text-indigo-800',
+        title: 'eCIM (Electronic Rail Consignment Note)',
+        desc: 'Binds the discharged maritime container ID seamlessly onto the TEN-T Rhine-Alpine block train departing Rotterdam Maasvlakte toward Duisburg and Milan.',
+        schema: 'CIT eCIM / TAF-TSI Rail Messaging',
+        privacy: 'Operational Consignment Scope Only'
+      },
+      ecmr: {
+        lane: 'DATA LAYER',
+        badgeClass: 'bg-indigo-100 text-indigo-800',
+        title: 'eCMR (Electronic Road Consignment Note)',
+        desc: 'Governs road haulage legs—both direct Over-the-Road (OTR) truck departures from Rotterdam Yard and final-mile drayage from Milan Terminal to the consignee dock.',
+        schema: 'UN/CEFACT eCMR / EU eFTI Road Dataset',
+        privacy: 'Carrier & Competent Authority Inspection Token'
+      },
+      border_nl_de: {
+        lane: 'DATA LAYER',
+        badgeClass: 'bg-blue-100 text-blue-800',
+        title: 'Netherlands / Germany Border — eFTI & ERA Rail Handover',
+        desc: 'Intra-EU Schengen/Customs Union crossing requires zero customs declaration, using machine-readable EU eFTI regulatory proof and ERA rail interoperability handover.',
+        schema: 'EU eFTI Gate • ERA TAF-TSI / RINF',
+        privacy: 'Zero-Stop Authority Query via Unique eFTI Link'
+      },
+      border_de_ch: {
+        lane: 'DATA LAYER',
+        badgeClass: 'bg-blue-100 text-blue-800',
+        title: 'Germany / Switzerland Border — Customs (NCTS Transit)',
+        desc: 'Entering non-EU Switzerland on the Rhine-Alpine corridor requires an active NCTS T1/T2 external/internal transit declaration linked to the eCIM rail consist.',
+        schema: 'EU/CH NCTS Phase 5 Transit (T1/T2)',
+        privacy: 'Prechecked Customs MRN Prevents Border Siding Holds'
+      },
+      border_ch_it: {
+        lane: 'DATA LAYER',
+        badgeClass: 'bg-blue-100 text-blue-800',
+        title: 'Switzerland / Italy Border — Customs (NCTS / EU Re-Entry)',
+        desc: 'Closes Swiss transit movement and validates EU destination customs status entering Lombardy toward Milan Intermodal Terminal.',
+        schema: 'NCTS Transit Closure / ICS2 / Import Release',
+        privacy: 'Automated Green-Channel Clearance'
+      },
+      delivery_acceptance: {
+        lane: 'DATA LAYER',
+        badgeClass: 'bg-emerald-100 text-emerald-800',
+        title: 'Delivery Acceptance (Verified Trade Event)',
+        desc: 'Signed digital eCMR proof-of-delivery and seal/condition verification at destination warehouse immediately fires the upward trigger into Initiate Payment.',
+        schema: 'Signed eCMR POD / Verified Event Hash',
+        privacy: 'Cryptographic Completion Proof Triggers Treasury'
+      },
+      outbound_port: {
+        lane: 'PHYSICAL LAYER',
+        badgeClass: 'bg-teal-100 text-teal-800',
+        title: 'Outbound Port (Origin Staging & Gate-In)',
+        desc: 'Physical container arrives at origin marine terminal only after Contract Let and booking data establish export stowage eligibility.',
+        schema: 'DCSA Just-In-Time Port Call / BAPLIE',
+        privacy: 'Physical Milestone Telemetry'
+      },
+      load_ship: {
+        lane: 'PHYSICAL LAYER',
+        badgeClass: 'bg-teal-100 text-teal-800',
+        title: 'Load Ship & Over-Water Ocean Transit',
+        desc: '4-to-5-week ocean voyage provides an ideal deterministic staging window to execute Prechecked data validation before the mega-ship reaches Europe.',
+        schema: 'UN/EDIFACT BAPLIE / AIS ETA Stream',
+        privacy: 'Physical Stowage & ETA Window'
+      },
+      rotterdam_port: {
+        lane: 'PHYSICAL LAYER',
+        badgeClass: 'bg-teal-100 text-teal-800',
+        title: 'Inbound Port: Rotterdam (NLRTM Deep-Water Gateway)',
+        desc: 'Primary European deep-sea arrival gateway. Without prechecked onward data, mega-ship call surges overwhelm terminal stacks and fixed-length rail departures.',
+        schema: 'Portbase PCS / DCSA Vessel Arrival',
+        privacy: 'Terminal Discharge Readiness'
+      },
+      ship_unloaded: {
+        lane: 'PHYSICAL LAYER',
+        badgeClass: 'bg-teal-100 text-teal-800',
+        title: 'Ship Unloaded (Quay Crane Discharge)',
+        desc: 'STS crane lifts container from cellular hold onto quay transfer equipment. Prechecked status determines whether box enters a multi-day stack or direct rail transfer.',
+        schema: 'UN/EDIFACT COARRI Discharge Event',
+        privacy: 'Physical Terminal Event'
+      },
+      rotterdam_yard: {
+        lane: 'PHYSICAL LAYER',
+        badgeClass: 'bg-amber-100 text-amber-800',
+        title: 'Rotterdam Yard (Modal Split Hub: 57.39h → 4.43h)',
+        desc: 'Decisive corridor bottleneck. Baseline reactive paperwork traps containers for ~57.39 hours; prechecked rail/customs crystallization enables ~4.43-hour cross-docking.',
+        schema: 'TOS Yard Allocation -> Rail / Road Gate',
+        privacy: 'Physical Dwell Directly Governs Financial WIP Length'
+      },
+      direct_otr: {
+        lane: 'PHYSICAL LAYER',
+        badgeClass: 'bg-slate-200 text-slate-800',
+        title: 'Direct OTR Truck Delivery Branch (eCMR)',
+        desc: 'Regional Benelux/Ruhr road haulage branch splitting directly from Rotterdam Yard under a pre-generated eCMR digital consignment note.',
+        schema: 'eCMR / Portbase Road Planning',
+        privacy: 'Pre-Booked Gate Appointment Slot'
+      },
+      duisburg_dryport: {
+        lane: 'PHYSICAL LAYER',
+        badgeClass: 'bg-teal-100 text-teal-800',
+        title: 'Dryport: Duisburg (DEDUI Inland Trimodal Hub)',
+        desc: 'Europe’s largest inland dryport consolidates Rotterdam block trains for high-frequency onward Alpine rail transit across Germany and Switzerland into Northern Italy.',
+        schema: 'TAF-TSI Train Composition / Hub Transfer',
+        privacy: 'Corridor Relay Milestone'
+      },
+      milan_terminal: {
+        lane: 'PHYSICAL LAYER',
+        badgeClass: 'bg-teal-100 text-teal-800',
+        title: 'Milan Intermodal Terminal (ITMIL)',
+        desc: 'Southern TEN-T Rhine-Alpine rail terminus transferring cleared containers onto final-mile eCMR drayage trucks without customs yard backlog.',
+        schema: 'Rail Discharge -> eCMR Final-Mile Dispatch',
+        privacy: 'Destination Hub Handoff'
+      },
+      final_delivery: {
+        lane: 'PHYSICAL LAYER',
+        badgeClass: 'bg-emerald-100 text-emerald-800',
+        title: 'Final Customer Delivery (Consignee Warehouse)',
+        desc: 'Physical arrival and unloading at buyer facility. Immediately fires upward TRIGGER to Delivery Acceptance in the Data lane, unlocking working capital.',
+        schema: 'Physical Gate-In & Seal Verification',
+        privacy: 'Closes Physical Loop -> Triggers Data & Finance'
+      }
+    };
+
+    let currentMode = 'baseline';
+
+    function setArchitectureMode(mode) {
+      currentMode = mode;
+      const btnBaseline = document.getElementById('btn-baseline');
+      const btnPrechecked = document.getElementById('btn-prechecked');
+
+      const modePillText = document.getElementById('svg-mode-pill-text');
+      const wipDurationBar = document.getElementById('wip-duration-bar');
+      const wipDashedLine = document.getElementById('wip-dashed-line');
+      const wipLabelTop = document.getElementById('wip-label-top');
+      const wipMetricPill = document.getElementById('wip-metric-pill');
+      const wipPillRect = document.getElementById('wip-pill-rect');
+      const wipPillText = document.getElementById('wip-pill-text');
+      const wipSavedZone = document.getElementById('wip-saved-zone');
+      const finClosingGroup = document.getElementById('financial-closing-group');
+
+      const precheckedGateNode = document.getElementById('prechecked-gate-node');
+      const paymentTriggerArrow = document.getElementById('payment-trigger-arrow');
+      const paymentTriggerBadge = document.getElementById('payment-trigger-badge');
+
+      const yardNodeBox = document.getElementById('yard-node-box');
+      const yardDwellSubtext = document.getElementById('yard-dwell-subtext');
+      const baselineFriction = document.getElementById('baseline-friction-overlays');
+      const precheckedVelocity = document.getElementById('prechecked-velocity-overlays');
+
+      const kpiDwellVal = document.getElementById('kpi-dwell-value');
+      const kpiDwellDelta = document.getElementById('kpi-dwell-delta');
+      const kpiHandoffVal = document.getElementById('kpi-handoff-value');
+      const kpiWcVal = document.getElementById('kpi-wc-value');
+
+      if (mode === 'prechecked') {
+        // Toggle Button Styles
+        btnPrechecked.className = 'px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-all flex items-center gap-2 bg-emerald-600 text-white shadow-sm';
+        btnBaseline.className = 'px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-all flex items-center gap-2 text-slate-600 hover:text-slate-900';
+
+        // Header Mode Pill
+        modePillText.textContent = 'MODE: SOP-ZEST-001 (PRECHECKED ARCHITECTURE)';
+        modePillText.setAttribute('fill', '#047857');
+
+        // Shorten Working Capital WIP Bar visually by 128px!
+        wipDurationBar.setAttribute('width', '646');
+        wipDurationBar.setAttribute('fill', '#ECFDF5');
+        wipDurationBar.setAttribute('stroke', '#10B981');
+        wipDashedLine.setAttribute('x2', '968');
+        wipLabelTop.setAttribute('x', '650');
+
+        wipMetricPill.setAttribute('transform', 'translate(552, 123)');
+        wipPillRect.setAttribute('fill', '#059669');
+        wipPillText.textContent = '4.4h CROSS-DOCK VELOCITY';
+
+        // Shift Financial Closing Nodes Left & Reveal Saved Capital Zone
+        finClosingGroup.setAttribute('transform', 'translate(-128, 0)');
+        wipSavedZone.setAttribute('opacity', '1');
+
+        // Adjust Payment Trigger Arrow to point cleanly to shifted Initiate Payment box
+        paymentTriggerArrow.setAttribute('d', 'M 1308 326 L 1062 174');
+        paymentTriggerBadge.setAttribute('transform', 'translate(1144, 236)');
+
+        // Highlight Prechecked Gate
+        precheckedGateNode.setAttribute('opacity', '1');
+
+        // Update Rotterdam Yard Visuals
+        yardNodeBox.setAttribute('fill', '#ECFDF5');
+        yardNodeBox.setAttribute('stroke', '#059669');
+        yardDwellSubtext.textContent = '4.4h';
+        yardDwellSubtext.setAttribute('fill', '#047857');
+
+        // Swap Friction Overlays for Prechecked Velocity Badges
+        baselineFriction.setAttribute('opacity', '0');
+        precheckedVelocity.setAttribute('opacity', '1');
+
+        // Update Bottom KPIs
+        kpiDwellVal.textContent = '4.43h';
+        kpiDwellVal.className = 'text-2xl font-extrabold text-emerald-600 mono';
+        kpiDwellDelta.textContent = 'SOP-ZEST-001 (-92.3%)';
+        kpiHandoffVal.textContent = 'Prechecked Sync';
+        kpiHandoffVal.className = 'text-xl font-extrabold text-emerald-700 mono';
+        kpiWcVal.textContent = 'Accelerated Release';
+        kpiWcVal.className = 'text-xl font-extrabold text-emerald-700 mono';
+
+        selectNode('prechecked_gate');
+      } else {
+        // Toggle Button Styles
+        btnBaseline.className = 'px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-all flex items-center gap-2 bg-white text-slate-900 shadow-sm border border-slate-200/80';
+        btnPrechecked.className = 'px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-all flex items-center gap-2 text-slate-600 hover:text-slate-900';
+
+        // Header Mode Pill
+        modePillText.textContent = 'MODE: SOP-INT-000 (REACTIVE BASELINE)';
+        modePillText.setAttribute('fill', '#B45309');
+
+        // Restore Full Elongated Working Capital WIP Bar
+        wipDurationBar.setAttribute('width', '774');
+        wipDurationBar.setAttribute('fill', '#FEF3C7');
+        wipDurationBar.setAttribute('stroke', '#F59E0B');
+        wipDashedLine.setAttribute('x2', '1096');
+        wipLabelTop.setAttribute('x', '713');
+
+        wipMetricPill.setAttribute('transform', 'translate(615, 123)');
+        wipPillRect.setAttribute('fill', '#B45309');
+        wipPillText.textContent = '+57.4h YARD DWELL DRAG';
+
+        finClosingGroup.setAttribute('transform', 'translate(0, 0)');
+        wipSavedZone.setAttribute('opacity', '0');
+
+        paymentTriggerArrow.setAttribute('d', 'M 1308 326 L 1185 174');
+        paymentTriggerBadge.setAttribute('transform', 'translate(1210, 236)');
+
+        // Dim Prechecked Gate in Baseline Mode
+        precheckedGateNode.setAttribute('opacity', '0.25');
+
+        // Restore Rotterdam Yard Friction Visuals
+        yardNodeBox.setAttribute('fill', '#FFFBEB');
+        yardNodeBox.setAttribute('stroke', '#D97706');
+        yardDwellSubtext.textContent = '57.4h';
+        yardDwellSubtext.setAttribute('fill', '#B45309');
+
+        baselineFriction.setAttribute('opacity', '1');
+        precheckedVelocity.setAttribute('opacity', '0');
+
+        // Update Bottom KPIs
+        kpiDwellVal.textContent = '57.39h';
+        kpiDwellVal.className = 'text-2xl font-extrabold text-amber-600 mono';
+        kpiDwellDelta.textContent = 'Baseline SOP-INT-000';
+        kpiHandoffVal.textContent = 'Fragmented';
+        kpiHandoffVal.className = 'text-xl font-extrabold text-slate-800 mono';
+        kpiWcVal.textContent = 'Elongated Lock';
+        kpiWcVal.className = 'text-xl font-extrabold text-amber-600 mono';
+
+        selectNode('rotterdam_yard');
+      }
+    }
+
+    function selectNode(nodeKey) {
+      const meta = NODE_METADATA[nodeKey];
+      if (!meta) return;
+
+      const badge = document.getElementById('inspector-lane-badge');
+      badge.textContent = meta.lane;
+      badge.className = `px-2 py-0.5 rounded text-[10px] font-bold uppercase mono ${meta.badgeClass}`;
+
+      document.getElementById('inspector-title').textContent = meta.title;
+      document.getElementById('inspector-desc').textContent = meta.desc;
+      document.getElementById('inspector-schema').textContent = meta.schema;
+      document.getElementById('inspector-privacy').textContent = meta.privacy;
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById('export-status-toast');
+      toast.textContent = msg;
+      toast.classList.remove('opacity-0');
+      toast.classList.add('opacity-100');
+      setTimeout(() => {
+        toast.classList.remove('opacity-100');
+        toast.classList.add('opacity-0');
+      }, 2800);
+    }
+
+    function getSerializedSVG() {
+      const svgEl = document.getElementById('architecture-svg');
+      const clone = svgEl.cloneNode(true);
+      clone.setAttribute('width', '1400');
+      clone.setAttribute('height', '770');
+      const serializer = new XMLSerializer();
+      let source = serializer.serializeToString(clone);
+      if (!source.match(/^<svg[^>]+xmlns="http\:\/\/www\.w3\.org\/2000\/svg"/)) {
+        source = source.replace(/^<svg/, '<svg xmlns="http://www.w3.org/2000/svg"');
+      }
+      return '<?xml version="1.0" standalone="no"?>\r\n' + source;
+    }
+
+    function exportDiagramSVG() {
+      try {
+        const svgString = getSerializedSVG();
+        const blob = new Blob([svgString], { type: 'image/svg+xml;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement('a');
+        link.href = url;
+        link.download = `zest-intermodal-working-capital-${currentMode}.svg`;
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+        URL.revokeObjectURL(url);
+        showToast('Downloaded standalone SVG exhibit.');
+      } catch (err) {
+        showToast('SVG export encountered an error.');
+      }
+    }
+
+    function exportDiagramPNG() {
+      try {
+        const svgString = getSerializedSVG();
+        const svgBlob = new Blob([svgString], { type: 'image/svg+xml;charset=utf-8' });
+        const url = URL.createObjectURL(svgBlob);
+        const img = new Image();
+        img.onload = function () {
+          const scale = 2; // 2800x1540 crisp Retina PNG
+          const canvas = document.createElement('canvas');
+          canvas.width = 1400 * scale;
+          canvas.height = 770 * scale;
+          const ctx = canvas.getContext('2d');
+          ctx.fillStyle = '#F8FAFC';
+          ctx.fillRect(0, 0, canvas.width, canvas.height);
+          ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+          URL.revokeObjectURL(url);
+
+          canvas.toBlob(function (pngBlob) {
+            const pngUrl = URL.createObjectURL(pngBlob);
+            const link = document.createElement('a');
+            link.href = pngUrl;
+            link.download = `zest-intermodal-working-capital-${currentMode}.png`;
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+            URL.revokeObjectURL(pngUrl);
+            showToast('Downloaded 2x Retina PNG exhibit.');
+          }, 'image/png');
+        };
+        img.src = url;
+      } catch (err) {
+        showToast('PNG export encountered an error.');
+      }
+    }
+
+    // Initialize default inspector view
+    window.addEventListener('DOMContentLoaded', () => {
+      setArchitectureMode('baseline');
+    });
+  </script>
+</body>
+</html>

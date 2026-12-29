@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Project Open ZeST — Financial Contract Lifecycle &amp; Working Capital Velocity</title>
+  <style>
+    :root {
+      --bg: #ffffff;
+      --panel: #f8fafc;
+      --border: #cbd5e1;
+      --text: #0f172a;
+      --muted: #475569;
+      --blue: #1d4ed8;
+      --green: #15803d;
+      --red: #b91c1c;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 20px 24px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.45;
+    }
+    h1 { font-size: 1.22rem; margin: 0 0 4px 0; }
+    .sub { font-size: 0.87rem; color: var(--muted); margin: 0 0 14px 0; }
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      align-items: center;
+      padding: 12px 14px;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      margin-bottom: 14px;
+    }
+    .toolbar label {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--muted);
+      text-transform: uppercase;
+    }
+    .toolbar input[type="range"] { width: 160px; vertical-align: middle; margin: 0 8px; }
+    .metrics {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(185px, 1fr));
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .card {
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px 12px;
+      background: #ffffff;
+    }
+    .card .lbl { font-size: 0.72rem; font-weight: 700; text-transform: uppercase; color: var(--muted); }
+    .card .val { font-size: 1.16rem; font-weight: 700; margin-top: 2px; color: var(--green); }
+    .card .note { font-size: 0.75rem; color: var(--muted); margin-top: 2px; }
+    .diagram-wrap {
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 12px;
+      background: #ffffff;
+      margin-bottom: 14px;
+      overflow-x: auto;
+    }
+    .bridges {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 10px;
+    }
+    .bridge {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px 12px;
+      font-size: 0.81rem;
+    }
+    .bridge strong { display: block; margin-bottom: 4px; color: var(--text); }
+  </style>
+</head>
+<body>
+  <h1>Financial Lifecycle: Contract Milestones (M1–M7) &amp; Working Capital Velocity</h1>
+  <p class="sub">Bridging commercial title, statutory corridor clearance, and open-account Net 30/60 supply-chain financing via Verified Trade Events (VTE) and ISO 20022 SEPA Instant finality.</p>
+
+  <div class="toolbar">
+    <div>
+      <label for="teuInput">Cohort Volume:</label>
+      <input type="range" id="teuInput" min="500" max="5000" step="100" value="2800" />
+      <strong id="teuVal">2,800 TEU</strong>
+    </div>
+    <div>
+      <label for="cargoInput">Avg Cargo Value / TEU:</label>
+      <input type="range" id="cargoInput" min="20000" max="90000" step="5000" value="45000" />
+      <strong id="cargoVal">&euro;45,000</strong>
+    </div>
+  </div>
+
+  <div class="metrics" id="metricCards"></div>
+
+  <div class="diagram-wrap">
+    <svg viewBox="0 0 960 335" width="100%" height="335" aria-label="Contract Lifecycle and Working Capital Velocity Diagram">
+      <!-- Track Backgrounds -->
+      <rect x="10" y="10" width="940" height="92" rx="6" fill="#f8fafc" stroke="#cbd5e1"/>
+      <rect x="10" y="114" width="940" height="86" rx="6" fill="#eff6ff" stroke="#bfdbfe"/>
+      <rect x="10" y="212" width="940" height="112" rx="6" fill="#f0fdf4" stroke="#bbf7d0"/>
+
+      <!-- Track Labels -->
+      <text x="22" y="30" font-size="11" font-weight="700" fill="#334155">1. CONTRACT &amp; TITLE LIFECYCLE (M1 &rarr; M7)</text>
+      <text x="22" y="134" font-size="11" font-weight="700" fill="#1e40af">2. IDENTITY &amp; SCHEMA SYNCHRONIZATION GATES (LAYER 2 VTE POINTERS)</text>
+      <text x="22" y="232" font-size="11" font-weight="700" fill="#166534">3. WORKING CAPITAL VELOCITY (LEGACY WIP DRAG vs. ZEST DOCK-TO-BANK PULL)</text>
+
+      <!-- M1 to M7 Nodes -->
+      <g font-size="10" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, sans-serif">
+        <!-- M1 -->
+        <rect x="24" y="42" width="116" height="48" rx="5" fill="#ffffff" stroke="#64748b" stroke-width="1.4"/>
+        <text x="82" y="59" font-weight="700" fill="#0f172a">M1 · Order &amp; PO</text>
+        <text x="82" y="73" fill="#475569">CASH_CLOCK_START</text>
+        <text x="82" y="85" font-size="9" fill="#64748b">EN 16931 + vLEI</text>
+
+        <!-- M2 -->
+        <rect x="156" y="42" width="116" height="48" rx="5" fill="#ffffff" stroke="#64748b" stroke-width="1.4"/>
+        <text x="214" y="59" font-weight="700" fill="#0f172a">M2 · On-Board</text>
+        <text x="214" y="73" fill="#475569">DCSA eBL 3.0 Title</text>
+        <text x="214" y="85" font-size="9" fill="#64748b">MLETR + ICS2 ENS</text>
+
+        <!-- M3 -->
+        <rect x="288" y="42" width="122" height="48" rx="5" fill="#dcfce7" stroke="#16a34a" stroke-width="1.8"/>
+        <text x="349" y="59" font-weight="700" fill="#14532d">M3 · T-5 Gate</text>
+        <text x="349" y="73" fill="#166534">PRE_CLEARED_RAIL</text>
+        <text x="349" y="85" font-size="9" fill="#15803d">NCTS T1 + Release</text>
+
+        <!-- M4 -->
+        <rect x="426" y="42" width="118" height="48" rx="5" fill="#ffffff" stroke="#64748b" stroke-width="1.4"/>
+        <text x="485" y="59" font-weight="700" fill="#0f172a">M4 · Rail Consist</text>
+        <text x="485" y="73" fill="#475569">ON_CORRIDOR_RAIL</text>
+        <text x="485" y="85" font-size="9" fill="#64748b">e-CIM + EVN Bind</text>
+
+        <!-- M5 -->
+        <rect x="560" y="42" width="118" height="48" rx="5" fill="#ffffff" stroke="#64748b" stroke-width="1.4"/>
+        <text x="619" y="59" font-weight="700" fill="#0f172a">M5 · Border / Hub</text>
+        <text x="619" y="73" fill="#475569">BORDER_CLEARED</text>
+        <text x="619" y="85" font-size="9" fill="#64748b">eFTI UIL Zero-Stop</text>
+
+        <!-- M6 -->
+        <rect x="694" y="42" width="118" height="48" rx="5" fill="#dcfce7" stroke="#16a34a" stroke-width="1.8"/>
+        <text x="753" y="59" font-weight="700" fill="#14532d">M6 · Dock ePOD</text>
+        <text x="753" y="73" fill="#166534">EIR STOP-CLOCK</text>
+        <text x="753" y="85" font-size="9" fill="#15803d">QES eCMR + VTE</text>
+
+        <!-- M7 -->
+        <rect x="826" y="42" width="112" height="48" rx="5" fill="#1e3a8a" stroke="#1e3a8a"/>
+        <text x="882" y="59" font-weight="700" fill="#ffffff">M7 · Bank Gate</text>
+        <text x="882" y="73" fill="#dbeafe">SEPA INSTANT</text>
+        <text x="882" y="85" font-size="9" fill="#bfdbfe">&lt;10s SCF Payout</text>
+      </g>
+
+      <!-- Track 2 Bridges -->
+      <g font-size="10" font-family="-apple-system, BlinkMacSystemFont, sans-serif">
+        <rect x="24" y="144" width="275" height="44" rx="5" fill="#ffffff" stroke="#93c5fd"/>
+        <text x="34" y="161" font-weight="700" fill="#1e3a8a">vLEI / EUDI Entity Cross-Walk</text>
+        <text x="34" y="177" fill="#334155">Unifies EORI + VAT/EUID + RICS + LEI/IBAN</text>
+
+        <rect x="316" y="144" width="310" height="44" rx="5" fill="#ffffff" stroke="#93c5fd"/>
+        <text x="326" y="161" font-weight="700" fill="#1e3a8a">Layer 2 Physical-to-Invoice Binding</text>
+        <text x="326" y="177" fill="#334155">Binds ISO 6346 + eFTI UIL + MRN to EN 16931 ref</text>
+
+        <rect x="642" y="144" width="296" height="44" rx="5" fill="#ffffff" stroke="#93c5fd"/>
+        <text x="652" y="161" font-weight="700" fill="#1e3a8a">ISO 20022 pacs.008 Short-Pointer Gate</text>
+        <text x="652" y="177" fill="#334155">35-char EndToEndId VTE token triggers bank release</text>
+      </g>
+
+      <!-- Track 3 Velocity Bars -->
+      <g font-size="10.5" font-family="-apple-system, BlinkMacSystemFont, sans-serif">
+        <!-- Legacy Bar -->
+        <rect x="24" y="246" width="890" height="28" rx="4" fill="#fee2e2" stroke="#ef4444"/>
+        <text x="34" y="264" font-weight="700" fill="#991b1b">Legacy Paper SOP: 66.5h Port/Rail Dwell + Demurrage Exposure + ~30-Day Manual 3-Way Match WIP Lock</text>
+
+        <!-- ZeST Bar -->
+        <rect x="24" y="284" width="540" height="28" rx="4" fill="#dcfce7" stroke="#16a34a" stroke-width="1.5"/>
+        <text x="34" y="302" font-weight="700" fill="#14532d">ZeST T-5 Sync: 10.1h Rail Dwell &rarr; VTE Dock ePOD &rarr; &lt;10-Day Financed WIP Cycle</text>
+
+        <rect x="574" y="284" width="340" height="28" rx="4" fill="#ffffff" stroke="#16a34a" stroke-dasharray="5,3"/>
+        <text x="586" y="302" font-weight="700" fill="#15803d">6.2s SEPA Instant Payout (Buyer keeps Net 30/60 terms)</text>
+      </g>
+    </svg>
+  </div>
+
+  <div class="bridges">
+    <div class="bridge">
+      <strong>1. Closing the EN 16931 Container Blind Spot</strong>
+      Standard EU e-invoices carry SKU lines and buyer VAT numbers, not active <code>ISO 6346</code> container tokens, <code>eFTI UIL</code> links, or customs <code>MRN</code> states. Layer 2 VTE records bind physical unit proof prior to bank approval.
+    </div>
+    <div class="bridge">
+      <strong>2. Resolving the Four-Way Entity Silo</strong>
+      Customs checks <code>EORI</code>, tax/eFTI checks <code>VAT/EUID</code>, rail uses <code>RICS</code>, and banks settle on <code>LEI/IBAN</code>. Upfront <code>vLEI</code> / EUDI Wallet mapping prevents manual compliance holds at M7.
+    </div>
+    <div class="bridge">
+      <strong>3. Respecting ISO 20022 Payload Limits</strong>
+      <code>pacs.008</code> instant payment messages cap structured references (`EndToEndId` at 35 chars; unstructured at 140 chars). Full trade files stay federated at source while a verified VTE hash pointer clears the bank gate.
+    </div>
+  </div>
+
+  <script>
+    function updateCalc() {
+      const teu = parseInt(document.getElementById("teuInput").value, 10);
+      const valPerTeu = parseInt(document.getElementById("cargoInput").value, 10);
+
+      document.getElementById("teuVal").textContent = teu.toLocaleString() + " TEU";
+      document.getElementById("cargoVal").textContent = "\u20AC" + valPerTeu.toLocaleString();
+
+      // Scaled from 2,800 TEU baseline -> 4,840 TEU-days freed (1.72857 days/TEU corridor + yard cycle compression)
+      const teuDaysFreed = Math.round(teu * (4840 / 2800));
+      const capitalUnlockedM = ((teuDaysFreed * valPerTeu) / 1000000).toFixed(1);
+
+      const cards = [
+        {
+          lbl: "Rail Transition Dwell",
+          val: "66.5h \u2192 10.1h",
+          note: "-56.4h (-84.8%) via T-5 pre-arrival gating"
+        },
+        {
+          lbl: "TEU-Days Freed (Cohort)",
+          val: teuDaysFreed.toLocaleString() + " TEU-days",
+          note: "72-hour yard clearance rises from 69% to 100%"
+        },
+        {
+          lbl: "Working Capital Unlocked",
+          val: "\u20AC" + capitalUnlockedM + "M",
+          note: "Inventory WIP freed across modeled batch"
+        },
+        {
+          lbl: "Dock-to-Bank Finality",
+          val: "< 10 sec (6.2s)",
+          note: "Financed WIP cycle drops from ~30d to <10d"
+        }
+      ];
+
+      document.getElementById("metricCards").innerHTML = cards.map(c => `
+        <div class="card">
+          <div class="lbl">${c.lbl}</div>
+          <div class="val">${c.val}</div>
+          <div class="note">${c.note}</div>
+        </div>
+      `).join("");
+    }
+
+    document.getElementById("teuInput").addEventListener("input", updateCalc);
+    document.getElementById("cargoInput").addEventListener("input", updateCalc);
+    updateCalc();
+  </script>
+</body>
+</html>
