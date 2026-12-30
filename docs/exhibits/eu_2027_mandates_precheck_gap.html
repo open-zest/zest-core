@@ -1,0 +1,1137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>2027 EU Intermodal Mandates &amp; The Pre-Validation Gap | Open-ZeST Exhibit</title>
+  <style>
+    :root {
+      --bg: #ffffff;
+      --surface: #f8fafc;
+      --surface-alt: #f1f5f9;
+      --border: #cbd5e1;
+      --border-light: #e2e8f0;
+      --text: #0f172a;
+      --text-muted: #475569;
+      --accent: #0f4c81;
+      --accent-soft: #e0f2fe;
+      --green-bg: #ecfdf5;
+      --green-border: #6ee7b7;
+      --green-text: #065f46;
+      --amber-bg: #fffbeb;
+      --amber-border: #fcd34d;
+      --amber-text: #92400e;
+      --red-bg: #fef2f2;
+      --red-border: #fca5a5;
+      --red-text: #991b1b;
+      --slate-badge: #e2e8f0;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+      --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--sans);
+      line-height: 1.5;
+      font-size: 14px;
+    }
+
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 28px 24px 56px;
+    }
+
+    /* Header */
+    .top-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding-bottom: 14px;
+      border-bottom: 2px solid var(--text);
+      margin-bottom: 20px;
+    }
+
+    .eyebrow {
+      font-family: var(--mono);
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent);
+      font-weight: 700;
+    }
+
+    .meta-tag {
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--text-muted);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 4px 10px;
+      border-radius: 4px;
+    }
+
+    h1 {
+      font-size: 24px;
+      line-height: 1.25;
+      margin: 0 0 8px 0;
+      letter-spacing: -0.01em;
+    }
+
+    .subtitle {
+      margin: 0 0 22px 0;
+      color: var(--text-muted);
+      max-width: 960px;
+      font-size: 14.5px;
+    }
+
+    /* KPI Strip */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      margin-bottom: 24px;
+    }
+
+    .kpi-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--accent);
+      border-radius: 6px;
+      padding: 14px 16px;
+    }
+
+    .kpi-label {
+      font-family: var(--mono);
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+      font-weight: 600;
+    }
+
+    .kpi-title {
+      font-size: 15px;
+      font-weight: 700;
+      margin-bottom: 6px;
+      color: var(--text);
+    }
+
+    .kpi-desc {
+      font-size: 12.5px;
+      color: var(--text-muted);
+      margin: 0;
+    }
+
+    /* Navigation Tabs */
+    .nav-controls {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 8px 12px;
+      margin-bottom: 24px;
+    }
+
+    .tab-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .tab-btn {
+      appearance: none;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--text-muted);
+      font-family: var(--sans);
+      font-weight: 600;
+      font-size: 13.5px;
+      padding: 8px 14px;
+      border-radius: 4px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .tab-btn:hover {
+      color: var(--text);
+      background: rgba(255, 255, 255, 0.65);
+    }
+
+    .tab-btn.active {
+      background: var(--bg);
+      color: var(--accent);
+      border-color: var(--border);
+      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.06);
+    }
+
+    .print-btn {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--mono);
+      font-size: 11.5px;
+      padding: 6px 12px;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+
+    .print-btn:hover {
+      background: var(--surface);
+    }
+
+    .section-panel {
+      display: none;
+    }
+
+    .section-panel.active {
+      display: block;
+    }
+
+    h2 {
+      font-size: 18px;
+      margin: 0 0 6px 0;
+      padding-bottom: 6px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    h3 {
+      font-size: 15px;
+      margin: 20px 0 8px 0;
+    }
+
+    .section-lead {
+      color: var(--text-muted);
+      font-size: 13.5px;
+      margin: 0 0 16px 0;
+    }
+
+    /* Tier Triage Summary Grid */
+    .triage-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    .triage-card {
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 12px 14px;
+      background: var(--bg);
+    }
+
+    .triage-card.t1 { border-top: 4px solid #b91c1c; }
+    .triage-card.t2 { border-top: 4px solid #0f4c81; }
+    .triage-card.t3 { border-top: 4px solid #b45309; }
+    .triage-card.t4 { border-top: 4px solid #475569; }
+
+    .triage-tier {
+      font-family: var(--mono);
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      margin-bottom: 4px;
+    }
+
+    .triage-card h4 {
+      margin: 0 0 6px 0;
+      font-size: 13.5px;
+    }
+
+    .triage-card p {
+      margin: 0;
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    /* Filter Bar */
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 12px;
+      padding: 10px 12px;
+      background: var(--surface);
+      border: 1px solid var(--border-light);
+      border-radius: 6px;
+    }
+
+    .pill-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .filter-pill {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text-muted);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 5px 10px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+
+    .filter-pill:hover {
+      color: var(--text);
+      border-color: var(--text-muted);
+    }
+
+    .filter-pill.active {
+      background: var(--accent);
+      color: #ffffff;
+      border-color: var(--accent);
+    }
+
+    .search-input {
+      border: 1px solid var(--border);
+      background: var(--bg);
+      padding: 6px 10px;
+      border-radius: 4px;
+      font-size: 12.5px;
+      min-width: 220px;
+      color: var(--text);
+    }
+
+    /* Tables */
+    .table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      margin-bottom: 22px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background: var(--bg);
+      font-size: 12.8px;
+    }
+
+    th {
+      background: var(--surface-alt);
+      color: var(--text);
+      font-weight: 700;
+      text-align: left;
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border);
+      white-space: nowrap;
+      font-size: 12px;
+    }
+
+    td {
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border-light);
+      vertical-align: top;
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    tr:hover td {
+      background: #fcfdff;
+    }
+
+    .date-cell {
+      font-family: var(--mono);
+      font-weight: 700;
+      font-size: 12px;
+      white-space: nowrap;
+      color: var(--text);
+    }
+
+    .badge {
+      display: inline-block;
+      font-family: var(--mono);
+      font-size: 10.5px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 4px;
+      border: 1px solid transparent;
+      white-space: nowrap;
+    }
+
+    .badge-red {
+      background: var(--red-bg);
+      border-color: var(--red-border);
+      color: var(--red-text);
+    }
+
+    .badge-blue {
+      background: var(--accent-soft);
+      border-color: #7dd3fc;
+      color: var(--accent);
+    }
+
+    .badge-amber {
+      background: var(--amber-bg);
+      border-color: var(--amber-border);
+      color: var(--amber-text);
+    }
+
+    .badge-green {
+      background: var(--green-bg);
+      border-color: var(--green-border);
+      color: var(--green-text);
+    }
+
+    .badge-slate {
+      background: var(--surface-alt);
+      border-color: var(--border);
+      color: var(--text-muted);
+    }
+
+    /* Shared Invariants Ribbon */
+    .invariants-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 14px 16px;
+      margin-bottom: 22px;
+    }
+
+    .invariants-title {
+      font-family: var(--mono);
+      font-size: 11.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 8px;
+    }
+
+    .invariant-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .chip {
+      font-family: var(--mono);
+      font-size: 11.5px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      padding: 5px 10px;
+      border-radius: 4px;
+      color: var(--text);
+    }
+
+    /* Part 2: 3-Layer Comparison */
+    .layer-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      margin-bottom: 24px;
+    }
+
+    .layer-card {
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 16px;
+      background: var(--bg);
+    }
+
+    .layer-card.missing {
+      border: 2px solid var(--accent);
+      background: #f8fbff;
+    }
+
+    .layer-tag {
+      font-family: var(--mono);
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      margin-bottom: 6px;
+      display: block;
+    }
+
+    .layer-card h4 {
+      margin: 0 0 8px 0;
+      font-size: 15px;
+    }
+
+    .layer-card ul {
+      margin: 8px 0 0 0;
+      padding-left: 18px;
+      font-size: 12.5px;
+      color: var(--text-muted);
+    }
+
+    .layer-card li {
+      margin-bottom: 5px;
+    }
+
+    /* Interactive False-Green Simulator */
+    .sim-box {
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      background: var(--surface);
+      padding: 18px;
+      margin-bottom: 24px;
+    }
+
+    .sim-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .sim-toggle {
+      display: inline-flex;
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      overflow: hidden;
+      background: var(--bg);
+    }
+
+    .sim-btn {
+      appearance: none;
+      border: none;
+      background: transparent;
+      padding: 7px 12px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      color: var(--text-muted);
+    }
+
+    .sim-btn.active {
+      background: var(--accent);
+      color: #ffffff;
+    }
+
+    .sim-docs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .doc-card {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 5px;
+      padding: 12px;
+    }
+
+    .doc-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+      padding-bottom: 6px;
+      border-bottom: 1px solid var(--border-light);
+      font-weight: 700;
+      font-size: 12.5px;
+    }
+
+    .kv-row {
+      display: flex;
+      justify-content: space-between;
+      font-family: var(--mono);
+      font-size: 11.5px;
+      padding: 3px 0;
+      color: var(--text-muted);
+    }
+
+    .kv-val {
+      color: var(--text);
+      font-weight: 600;
+    }
+
+    .kv-val.conflict {
+      color: var(--red-text);
+      background: var(--red-bg);
+      padding: 0 4px;
+      border-radius: 2px;
+    }
+
+    .sim-outcome {
+      padding: 12px 14px;
+      border-radius: 5px;
+      font-size: 13px;
+      border: 1px solid var(--red-border);
+      background: var(--red-bg);
+      color: var(--red-text);
+    }
+
+    .sim-outcome.gated {
+      border-color: var(--green-border);
+      background: var(--green-bg);
+      color: var(--green-text);
+    }
+
+    /* Reference Architecture Footer Box */
+    .arch-strip {
+      border: 1px solid var(--border);
+      border-left: 4px solid #059669;
+      background: var(--surface);
+      border-radius: 6px;
+      padding: 14px 16px;
+      margin-top: 16px;
+    }
+
+    .footer-note {
+      margin-top: 32px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      font-size: 11.5px;
+      color: var(--text-muted);
+      font-family: var(--mono);
+    }
+
+    @media (max-width: 960px) {
+      .kpi-grid, .triage-grid, .layer-grid, .sim-docs {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media print {
+      .nav-controls, .filter-bar, .sim-toggle {
+        display: none !important;
+      }
+      .section-panel {
+        display: block !important;
+        margin-bottom: 28px;
+      }
+      body {
+        font-size: 11.5px;
+      }
+      .container {
+        max-width: 100%;
+        padding: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="top-bar">
+      <div class="eyebrow">Open-ZeST Working Group &bull; Regulatory-Administrative &amp; Financial Exhibit</div>
+      <div class="meta-tag">Baseline: Dec 2026 &bull; License: Apache 2.0</div>
+    </div>
+
+    <h1>2027 EU Intermodal Mandates &amp; The Pre-Validation Gap</h1>
+    <p class="subtitle">
+      Part 1 maps the 18 statutory transport, customs, carbon, provenance, and structured e-invoicing milestones hitting European freight corridors across 2027, ranked by operational impact and enforcement mechanics. Part 2 diagnoses what pre-checking mechanisms exist today—and why single-document syntax validators miss cross-ledger failures without an upstream pre-validation state gate.
+    </p>
+
+    <!-- Header KPI Strip -->
+    <div class="kpi-grid">
+      <div class="kpi-card">
+        <div class="kpi-label">1. Q3 2027 Triple Lock (74 Days)</div>
+        <div class="kpi-title">9 Jul &rarr; 1 Sep &rarr; 21–30 Sep 2027</div>
+        <p class="kpi-desc">
+          eFTI authority acceptance &amp; CEE Instant Payments (9 Jul), French SME e-invoicing &amp; ERA PLC cutover (1 Sep), new UCC Art. 31 Trust &amp; Check (21 Sep), and first CBAM &amp; 100% Maritime ETS surrender (30 Sep).
+        </p>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">2. Financial Pull Over Legal Opt-In</div>
+        <div class="kpi-title">AP &amp; Border Gates Force Data Hygiene</div>
+        <p class="kpi-desc">
+          Operators can legally keep paper under eFTI in 2027, yet EN 16931 e-invoicing (DE/PL/SK/FR), CBAM 50% quarterly buffers, and EUDR TRACES IDs trigger automated invoice or customs rejections on the same core fields.
+        </p>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">3. The Pre-Validation Blind Spot</div>
+        <div class="kpi-title">Single-Silo Syntax vs. Shared Truth</div>
+        <p class="kpi-desc">
+          Official tools check one XML/JSON schema at a time or sit inside EORI/mTLS certification sandboxes. No public EU portal cross-checks weights, HS codes, and cycle IDs across customs, rail, and billing before gate-in.
+        </p>
+      </div>
+    </div>
+
+    <!-- Navigation Switcher -->
+    <div class="nav-controls">
+      <div class="tab-group" role="tablist">
+        <button class="tab-btn active" onclick="switchView('part1', this)">Part 1: 2027 Pending Mandates (18 Milestones)</button>
+        <button class="tab-btn" onclick="switchView('part2', this)">Part 2: The Pre-Validation Gap &amp; Architecture</button>
+        <button class="tab-btn" onclick="switchView('both', this)">Combined View (Part 1 + Part 2)</button>
+      </div>
+      <button class="print-btn" onclick="window.print()">Print / Save PDF</button>
+    </div>
+
+    <!-- ==================== PART 1 ==================== -->
+    <section id="panel-part1" class="section-panel active">
+      <h2>Part 1: 2027 Pending EU Mandates — Impact vs. Enforcement Triage</h2>
+      <p class="section-lead">
+        Legal obligation and day-one industry compliance diverge based on enforcement mechanics. Mandates wired directly into tax-clearance APIs, registry cash accounts, or border gates typically drive immediate compliance; voluntary fast-tracks and multi-year infrastructure rules move more selectively. National transposition details vary by Member State.
+      </p>
+
+      <div class="triage-grid">
+        <div class="triage-card t1">
+          <div class="triage-tier" style="color:#b91c1c;">Tier 1 &bull; Hard System Blockers</div>
+          <h4>Cash, Invoice &amp; Border Gates</h4>
+          <p><strong>Enforcement:</strong> Deterministic machine rejection (EN 16931 AP gateways, CBAM/ETS registries, TRACES customs holds).<br/><strong>Likely 2027 Compliance:</strong> Very High.</p>
+        </div>
+        <div class="triage-card t2">
+          <div class="triage-tier" style="color:#0f4c81;">Tier 2 &bull; Corridor Architecture</div>
+          <h4>eFTI, UCC Art. 31 &amp; Instant Pay</h4>
+          <p><strong>Enforcement:</strong> Mandatory for Member State authorities/PSPs; voluntary or opt-in fast-track (3-yr ERP lookback) for shippers.<br/><strong>Likely 2027 Compliance:</strong> Bifurcated (High public / Selective private).</p>
+        </div>
+        <div class="triage-card t3">
+          <div class="triage-tier" style="color:#b45309;">Tier 3 &bull; Event &amp; Tender Driven</div>
+          <h4>Forced Labour, CRA, AI &amp; ISO 14083</h4>
+          <p><strong>Enforcement:</strong> Risk-based ICSMS border holds, CE hardware conformity, and shipper Scope 3 procurement clauses.<br/><strong>Likely 2027 Compliance:</strong> High Tier-1 / Uneven SMEs.</p>
+        </div>
+        <div class="triage-card t4">
+          <div class="triage-tier" style="color:#475569;">Tier 4 &bull; Topology &amp; Prep</div>
+          <h4>TEL TSI, ETS2 Report &amp; PPWR</h4>
+          <p><strong>Enforcement:</strong> Infrastructure Manager location coding and fuel-supplier reporting ahead of 2028–2030 cutovers.<br/><strong>Likely 2027 Compliance:</strong> High institutional / Low desk impact.</p>
+        </div>
+      </div>
+
+      <!-- Interactive Filter Bar -->
+      <div class="filter-bar">
+        <div class="pill-group">
+          <button class="filter-pill active" onclick="filterMandates('ALL', this)">All Milestones (18)</button>
+          <button class="filter-pill" onclick="filterMandates('CASH', this)">Tier 1: Cash &amp; Invoice Blockers</button>
+          <button class="filter-pill" onclick="filterMandates('BORDER', this)">Tier 1: Border &amp; Cargo Stoppers</button>
+          <button class="filter-pill" onclick="filterMandates('ARCH', this)">Tier 2: Corridor Architecture (eFTI / UCC)</button>
+          <button class="filter-pill" onclick="filterMandates('TAIL', this)">Tier 3–4: Tail Risk &amp; Topology</button>
+        </div>
+        <input type="text" id="mandateSearch" class="search-input" placeholder="Filter by keyword (e.g. CBAM, rail, eFTI)..." oninput="applySearch()" />
+      </div>
+
+      <div class="table-wrap">
+        <table id="mandatesTable">
+          <thead>
+            <tr>
+              <th>2027 Date</th>
+              <th>Mandate &amp; Legal Instrument</th>
+              <th>Primary Stream</th>
+              <th>Tier &amp; Compliance Profile</th>
+              <th>Operational &amp; Working-Capital Impact</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr data-cat="CASH">
+              <td class="date-cell">01 Jan 2027</td>
+              <td><strong>Mandatory B2B E-Invoicing Wave 1 (DE, PL, SK)</strong><br/><span style="color:var(--text-muted);font-size:11.5px;">EN 16931 / ViDA domestic rollouts (XRechnung, KSeF, eFaktúra)</span></td>
+              <td><span class="badge badge-red">Financial / AP-AR</span></td>
+              <td><span class="badge badge-red">Tier 1 &bull; Very High</span><br/><span style="font-size:11.5px;color:var(--text-muted);">Machine schema clearance</span></td>
+              <td>Germany (&gt;&euro;800k issuers), Poland (full KSeF scope), and Slovakia reject unstructured PDFs; mismatched PO, weight, or container fields stall carrier DSO.</td>
+            </tr>
+            <tr data-cat="CASH">
+              <td class="date-cell">01 Jan 2027</td>
+              <td><strong>EU ETS Maritime — 100% Emissions Liability</strong><br/><span style="color:var(--text-muted);font-size:11.5px;">Directive 2003/87/EC (plus offshore vessels &ge;5,000 GT)</span></td>
+              <td><span class="badge badge-red">Carbon / Financial</span></td>
+              <td><span class="badge badge-red">Tier 1 &bull; Very High</span><br/><span style="font-size:11.5px;color:var(--text-muted);">Statutory registry liability</span></td>
+              <td>Share of verified maritime emissions rises from 70% to full 100% scope, increasing ocean/feeder ETS surcharges and shifting cost curves toward electrified rail.</td>
+            </tr>
+            <tr data-cat="CASH">
+              <td class="date-cell">01 Feb 2027</td>
+              <td><strong>CBAM Certificate Sales Open</strong><br/><span style="color:var(--text-muted);font-size:11.5px;">Reg. (EU) 2023/956 &amp; Reg. (EU) 2025/2083</span></td>
+              <td><span class="badge badge-red">Financial &amp; Customs</span></td>
+              <td><span class="badge badge-red">Tier 1 &bull; Very High</span><br/><span style="font-size:11.5px;color:var(--text-muted);">Authorized declarant gate</span></td>
+              <td>Transitions CBAM from accounting accrual to cash outlay on steel, aluminum, cement, fertilizers, and hydrogen imports entering EU ports and rail corridors.</td>
+            </tr>
+            <tr data-cat="TAIL">
+              <td class="date-cell">12 Feb 2027</td>
+              <td><strong>PPWR National Penalty Regimes Active</strong><br/><span style="color:var(--text-muted);font-size:11.5px;">Packaging &amp; Packaging Waste Reg. (EU) 2025/40</span></td>
+              <td><span class="badge badge-slate">Transport Packaging</span></td>
+              <td><span class="badge badge-slate">Tier 4 &bull; Moderate</span><br/><span style="font-size:11.5px;color:var(--text-muted);">National inspection / EPR</span></td>
+              <td>Member States enforce penalty frameworks covering transport packaging (pallets, shrink wraps, reusable pooling Declarations of Conformity, and EPR data).</td>
+            </tr>
+            <tr data-cat="BORDER">
+              <td class="date-cell">18 Feb 2027</td>
+              <td><strong>EU Battery Passport (First Mandatory DPP)</strong><br/><span style="color:var(--text-muted);font-size:11.5px;">Batteries Reg. (EU) 2023/1542 &amp; DPP Registry</span></td>
+              <td><span class="badge badge-amber">Customs / Provenance</span></td>
+              <td><span class="badge badge-red">Tier 1 &bull; Very High</span><br/><span style="font-size:11.5px;color:var(--text-muted);">Market placement / QR gate</span></td>
+              <td>Mandatory QR-linked Digital Product Passport for EV, LMT, and industrial batteries &gt;2 kWh on automotive and industrial corridors; missing DPP blocks EU placement.</td>
+            </tr>
+            <tr data-cat="TAIL">
+              <td class="date-cell">02 Mar 2027</td>
+              <td><strong>Rail Telematics TSI Central Repository Milestone</strong><br/><span style="color:var(--text-muted);font-size:11.5px;">Implementing Reg. (EU) 2026/253 (repealing TAF/TAP TSI)</span></td>
+              <td><span class="badge badge-blue">Rail Data / Topology</span></td>
+              <td><span class="badge badge-slate">Tier 4 &bull; Institutional</span><br/><span style="font-size:11.5px;color:var(--text-muted);">ERA monitoring starts 2027</span></td>
+              <td>12-month milestone for ERA Ontology common reference data; brings multimodal freight terminals and intermodal operators inside formal rail telematics scope.</td>
+            </tr>
+            <tr data-cat="CASH">
+              <td class="date-cell">31 Mar 2027</td>
+              <td><strong>CBAM First 50% Quarterly Holding Check</strong><br/><span style="color:var(--text-muted);font-size:11.5px;">Reg. (EU) 2023/956 Art. 22(2) (repeats Jun 30, Sep 30, Dec 31)</span></td>
+              <td><span class="badge badge-red">Working Capital</span></td>
+              <td><span class="badge badge-red">Tier 1 &bull; Very High</span><br/><span style="font-size:11.5px;color:var(--text-muted);">Automated registry check</span></td>
+              <td>Importers must hold certificates covering &ge;50% of YTD embedded emissions each quarter-end; CN-code or net-mass errors on manifests distort treasury buffers.</td>
+            </tr>
+            <tr data-cat="TAIL">
+              <td class="date-cell">30 Apr 2027</td>
+              <td><strong>EU ETS2 Annual Fuel Emissions Report</strong><br/><span style="color:var(--text-muted);font-size:11.5px;">Directive 2003/87/EC &amp; Reg. (EU) 2026/667 postponement</span></td>
+              <td><span class="badge badge-slate">Road / Terminal Fuel</span></td>
+              <td><span class="badge badge-slate">Tier 4 &bull; High (Upstream)</span><br/><span style="font-size:11.5px;color:var(--text-muted);">Cash surrender shifted to 2028</span></td>
+              <td>Verified 2026 fuel emissions reporting continues in 2027, while ETS2 allowance surrender was postponed to 1 Jan 2028 (national CO2 truck tolls still apply).</td>
+            </tr>
+            <tr data-cat="BORDER">
+              <td class="date-cell">30 Jun 2027</td>
+              <td><strong>EUDR SME Enforcement &amp; TRACES Gate</strong><br/><span style="color:var(--text-muted);font-size:11.5px;">Deforestation Reg. (EU) 2023/1115 (follows Dec 2026 large-firm start)</span></td>
+              <td><span class="badge badge-amber">Customs / Geo-Data</span></td>
+              <td><span class="badge badge-red">Tier 1 &bull; Very High</span><br/><span style="font-size:11.5px;color:var(--text-muted);">Customs DDS reference check</span></td>
+              <td>Extends mandatory TRACES Due Diligence Statement (DDS) reference numbers and GeoJSON plot coordinates to micro/small operators; missing DDS halts clearance.</td>
+            </tr>
+            <tr data-cat="BORDER">
+              <td class="date-cell">01 Jul 2027</td>
+              <td><strong>ADR / RID / ADN 2027 Dangerous Goods Cutover</strong><br/><span style="color:var(--text-muted);font-size:11.5px;">UNECE &amp; EU Inland Dangerous Goods Directives</span></td>
+              <td><span class="badge badge-amber">Hazmat / Safety Data</span></td>
+              <td><span class="badge badge-red">Tier 1 &bull; Very High</span><br/><span style="font-size:11.5px;color:var(--text-muted);">Terminal &amp; roadside stop</span></td>
+              <td>Ends 6-month transition from Jan 2027; updated dangerous-goods classifications and digital transport fields become mandatory across road, rail, and IWW legs.</td>
+            </tr>
+            <tr data-cat="ARCH">
+              <td class="date-cell">09 Jul 2027</td>
+              <td><strong>EU eFTI Mandatory Authority Acceptance</strong><br/><span style="color:var(--text-muted);font-size:11.5px;">Reg. (EU) 2020/1056 &amp; Impl. Reg. (EU) 2024/1942, 2025/2243</span></td>
+              <td><span class="badge badge-blue">Multimodal Transport</span></td>
+              <td><span class="badge badge-blue">Tier 2 &bull; Bifurcated</span><br/><span style="font-size:11.5px;color:var(--text-muted);">Mandatory authorities / Opt-in ops</span></td>
+              <td>All 27 Member States must accept machine-readable eCMR, e-CIM, CMNI, and hazmat data via certified eFTI platforms and FTI004 Unique Information Links.</td>
+            </tr>
+            <tr data-cat="ARCH">
+              <td class="date-cell">09 Jul 2027</td>
+              <td><strong>Euro Instant Payments &amp; Payee Verification (Non-Euro EU)</strong><br/><span style="color:var(--text-muted);font-size:11.5px;">Instant Payments Reg. (EU) 2024/886</span></td>
+              <td><span class="badge badge-blue">Treasury / Settlement</span></td>
+              <td><span class="badge badge-blue">Tier 2 &bull; Very High (PSPs)</span><br/><span style="font-size:11.5px;color:var(--text-muted);">Bank IBAN-name match gate</span></td>
+              <td>PSPs in CEE non-euro states (PL, CZ, RO, HU, BG as applicable) enable instant euro settlement and IBAN/Payee checks—unlocking instant ePOD release if legal names match.</td>
+            </tr>
+            <tr data-cat="CASH">
+              <td class="date-cell">01 Sep 2027</td>
+              <td><strong>France Full SME E-Invoicing &amp; ERA PLC Web App</strong><br/><span style="color:var(--text-muted);font-size:11.5px;">FR Finance Law (PDP/Chorus) &amp; TEL TSI Reg. 2026/253</span></td>
+              <td><span class="badge badge-red">Financial &amp; Rail Loc</span></td>
+              <td><span class="badge badge-red">Tier 1 &bull; Very High</span><br/><span style="font-size:11.5px;color:var(--text-muted);">Tax platform + ERA registry</span></td>
+              <td>All remaining French SMEs/hauliers must issue structured e-invoices and e-reporting; ERA requires its web app for new rail Primary Location Codes (PLCs) aligned with RINF.</td>
+            </tr>
+            <tr data-cat="ARCH">
+              <td class="date-cell">21 Sep 2027</td>
+              <td><strong>New Union Customs Code &amp; "Trust and Check" Opens</strong><br/><span style="color:var(--text-muted);font-size:11.5px;">Reg. (EU) 2026/2108 Art. 31 (repealing Reg. 952/2013)</span></td>
+              <td><span class="badge badge-blue">Customs &amp; Live ERP</span></td>
+              <td><span class="badge badge-blue">Tier 2 &bull; Selective Early</span><br/><span style="font-size:11.5px;color:var(--text-muted);">3-year historical data audit</span></td>
+              <td>Traders apply for deferred duty and self-release (live Jul 2028) by granting customs near-real-time electronic access to ERP, transport, accounting, and movement records.</td>
+            </tr>
+            <tr data-cat="CASH">
+              <td class="date-cell">30 Sep 2027</td>
+              <td><strong>First CBAM Annual Surrender + Maritime ETS Surrender</strong><br/><span style="color:var(--text-muted);font-size:11.5px;">Reg. (EU) 2023/956 &amp; Directive 2003/87/EC</span></td>
+              <td><span class="badge badge-red">Financial Settlement</span></td>
+              <td><span class="badge badge-red">Tier 1 &bull; Very High</span><br/><span style="font-size:11.5px;color:var(--text-muted);">&euro;100/tCO2 statutory penalty</span></td>
+              <td>First cash certificate surrender covering full-year 2026 CBAM imports alongside annual Maritime ETS surrender; unverified supplier emissions force punitive default values.</td>
+            </tr>
+            <tr data-cat="TAIL">
+              <td class="date-cell">02 Dec 2027</td>
+              <td><strong>EU AI Act — Standalone High-Risk AI Deadline</strong><br/><span style="color:var(--text-muted);font-size:11.5px;">Reg. (EU) 2024/1689 adjusted via Digital Omnibus Reg. 2026/1744</span></td>
+              <td><span class="badge badge-slate">AI Governance</span></td>
+              <td><span class="badge badge-amber">Tier 3 &bull; Moderate-High</span><br/><span style="font-size:11.5px;color:var(--text-muted);">Conformity &amp; audit logs</span></td>
+              <td>Applies governance, logging, and human-oversight rules to Annex III standalone high-risk AI (critical infrastructure traffic/dispatch), reinforcing deterministic compliance gates.</td>
+            </tr>
+            <tr data-cat="TAIL">
+              <td class="date-cell">11 Dec 2027</td>
+              <td><strong>EU Cyber Resilience Act (CRA) Full Application</strong><br/><span style="color:var(--text-muted);font-size:11.5px;">Reg. (EU) 2024/2847 (follows Sep 2026 vulnerability reporting)</span></td>
+              <td><span class="badge badge-slate">Telematics / IoT / TMS</span></td>
+              <td><span class="badge badge-amber">Tier 3 &bull; High (Vendors)</span><br/><span style="font-size:11.5px;color:var(--text-muted);">CE market-placement rule</span></td>
+              <td>Requires CE cybersecurity conformity, SBOMs, and security patching for connected container trackers, smart-gate OCR/RFID readers, wagon sensors, and commercial software.</td>
+            </tr>
+            <tr data-cat="BORDER">
+              <td class="date-cell">14 Dec 2027</td>
+              <td><strong>EU Forced Labour Regulation Market &amp; Border Ban</strong><br/><span style="color:var(--text-muted);font-size:11.5px;">Reg. (EU) 2024/3015 (+ 30 Dec 2027 EUDR Annex I expansion)</span></td>
+              <td><span class="badge badge-amber">Customs / Provenance</span></td>
+              <td><span class="badge badge-amber">Tier 3 &bull; Asymmetric Risk</span><br/><span style="font-size:11.5px;color:var(--text-muted);">ICSMS decision &amp; border hold</span></td>
+              <td>Prohibits import, EU sale, or export of goods linked to forced labour via ICSMS/customs enforcement—capable of quarantining mixed containers and bonded warehouse stock.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p style="font-size:12px;color:var(--text-muted);margin-top:-10px;">
+        <em>Note on continuous 2027 frameworks:</em> <strong>CountEmissionsEU (Reg. 2026/1030)</strong> requires EN ISO 14083:2023 methodology whenever carriers publish or report GHG emissions in 2027 tenders, supporting <strong>CSRD FY2027 Scope 3</strong> capture ahead of 2028 audits.
+      </p>
+    </section>
+
+    <!-- ==================== PART 2 ==================== -->
+    <section id="panel-part2" class="section-panel">
+      <h2>Part 2: The Pre-Validation Gap — How Pre-Checking Works Today vs. What Is Missing</h2>
+      <p class="section-lead">
+        When an operator asks, <em>"How do I pre-check my shipment documents before pushing them into these 2027 systems?"</em>, current European tooling offers isolated syntax validators and credential-locked certification sandboxes—leaving cross-document consistency unverified prior to physical dispatch.
+      </p>
+
+      <!-- Shared Invariants Ribbon -->
+      <div class="invariants-box">
+        <div class="invariants-title">The 7 Core Shipment Invariants Shared Across Transport, Customs, Carbon &amp; E-Invoicing</div>
+        <div class="invariant-chips">
+          <span class="chip">1. Temporal Container Cycle ID (BIC + Epoch)</span>
+          <span class="chip">2. Party IDs (EORI / VAT / Legal Bank Name)</span>
+          <span class="chip">3. Commodity Classification (HS6 / CN8)</span>
+          <span class="chip">4. Verified Mass (Net / Tare / Gross / VGM)</span>
+          <span class="chip">5. Locations &amp; Consist (UN/LOCODE / ERA PLC)</span>
+          <span class="chip">6. Provenance Tokens (TRACES DDS / CBAM / DPP)</span>
+          <span class="chip">7. Settlement Keys (PO / DCSA eBL / EN 16931 Ref)</span>
+        </div>
+      </div>
+
+      <!-- 3-Column Comparison -->
+      <div class="layer-grid">
+        <div class="layer-card">
+          <span class="layer-tag" style="color:var(--green-text);">Layer 1 &bull; Available Offline Today</span>
+          <h4>Stateless Single-File Syntax Artifacts</h4>
+          <p style="font-size:12.5px;color:var(--text-muted);margin:0;">
+            Open machine-readable rule sets that run locally in milliseconds without authority credentials:
+          </p>
+          <ul>
+            <li><strong>E-Invoicing:</strong> EN 16931 XSD + KoSIT / OpenPeppol ISO Schematron rules.</li>
+            <li><strong>eFTI:</strong> Published XML/XSD schemas mapped to UN/CEFACT MMT.</li>
+            <li><strong>Rail:</strong> ERA Ontology v4.0.0 W3C SHACL shapes (GitLab).</li>
+            <li><strong>Customs / Ocean:</strong> CIRCABC ICS2 stop-word lists &amp; DCSA OpenAPI JSON schemas.</li>
+          </ul>
+          <p style="font-size:12px;margin:10px 0 0 0;"><strong>Limit:</strong> Checks single-file grammar only; blind to mismatches across sister documents.</p>
+        </div>
+
+        <div class="layer-card">
+          <span class="layer-tag" style="color:var(--amber-text);">Layer 2 &bull; Restricted to IT Onboarding</span>
+          <h4>Credentialed Authority Sandboxes</h4>
+          <p style="font-size:12.5px;color:var(--text-muted);margin:0;">
+            Government conformance test beds built to certify software vendors rather than screen daily freight:
+          </p>
+          <ul>
+            <li><strong>EC DIGIT ITB:</strong> Certifies eFTI platforms &amp; eDelivery access points.</li>
+            <li><strong>ICS2 STI-STP:</strong> Self-conformance testing gated behind EORI, UUM&amp;DS &amp; mTLS certs.</li>
+            <li><strong>KSeF Test &amp; EUDR ACCEPTANCE:</strong> Separate API keys per legal entity.</li>
+          </ul>
+          <p style="font-size:12px;margin:10px 0 0 0;"><strong>Limit:</strong> High credential friction for SMEs/3PLs; zero cross-party or cross-regime state sharing.</p>
+        </div>
+
+        <div class="layer-card missing">
+          <span class="layer-tag" style="color:var(--accent);">Layer 3 &bull; The Structural Gap</span>
+          <h4>Cross-Document Invariant Pre-Validation</h4>
+          <p style="font-size:12.5px;color:var(--text-muted);margin:0;">
+            What shippers, forwarders, and carriers lack ahead of Q3 2027:
+          </p>
+          <ul>
+            <li><strong>Confidential Pre-Flight Check:</strong> Stateless screening of multi-document packs 24h before gate-in.</li>
+            <li><strong>Epoch-Bound Binding:</strong> Tying ERP, customs, eBL, rail consist, and invoice records to one <em>Temporal Container Cycle ID</em>.</li>
+            <li><strong>Deterministic Red/Yellow/Green Output:</strong> Flagging field drift without AI hallucinating missing values.</li>
+          </ul>
+          <p style="font-size:12px;margin:10px 0 0 0;color:var(--accent);"><strong>Payoff:</strong> Raises First-Time-Through (FTT) yield before cargo enters congested port or rail buffers.</p>
+        </div>
+      </div>
+
+      <!-- Interactive False-Green Scenario -->
+      <div class="sim-box">
+        <div class="sim-header">
+          <div>
+            <div class="eyebrow">Diagnostic Walkthrough &bull; Cycle ID: TGMU2604172-2027Q3-RO-SK</div>
+            <h3 style="margin:4px 0 0 0;">Why Three "Valid" Files Still Stall the Container &amp; Freeze Cash Flow</h3>
+          </div>
+          <div class="sim-toggle">
+            <button class="sim-btn active" id="btnFalseGreen" onclick="setSimMode('silo')">1. Siloed Syntax Check (False Green)</button>
+            <button class="sim-btn" id="btnPokaYoke" onclick="setSimMode('gated')">2. Cross-Document Pre-Validation Gate</button>
+          </div>
+        </div>
+
+        <div class="sim-docs">
+          <div class="doc-card">
+            <div class="doc-head">
+              <span>A. ICS2 ENS Pre-Arrival XML</span>
+              <span class="badge badge-green" id="badgeDocA">XSD PASS</span>
+            </div>
+            <div class="kv-row"><span>Unit ID:</span><span class="kv-val">TGMU 260417 2</span></div>
+            <div class="kv-row"><span>Commodity (HS6):</span><span class="kv-val">760421 (Alum. Profiles)</span></div>
+            <div class="kv-row"><span>Gross Mass:</span><span class="kv-val" id="valMassA">24,200 kg</span></div>
+            <div class="kv-row"><span>CBAM / Declarant:</span><span class="kv-val">SK-EORI-884120</span></div>
+          </div>
+
+          <div class="doc-card">
+            <div class="doc-head">
+              <span>B. eFTI / e-CIM Rail Consist</span>
+              <span class="badge badge-green" id="badgeDocB">XSD PASS</span>
+            </div>
+            <div class="kv-row"><span>Unit ID:</span><span class="kv-val">TGMU 260417 2</span></div>
+            <div class="kv-row"><span>NHM / Commodity:</span><span class="kv-val" id="valHsB">760400 (Alum. Bars)</span></div>
+            <div class="kv-row"><span>Gross Mass:</span><span class="kv-val" id="valMassB">24,850 kg (+650 kg)</span></div>
+            <div class="kv-row"><span>Dest. ERA PLC:</span><span class="kv-val">SK-PLC-ZILINA-04</span></div>
+          </div>
+
+          <div class="doc-card">
+            <div class="doc-head">
+              <span>C. EN 16931 eFaktúra / XRechnung</span>
+              <span class="badge badge-green" id="badgeDocC">SCHEMATRON PASS</span>
+            </div>
+            <div class="kv-row"><span>Container Ref:</span><span class="kv-val">TGMU2604172</span></div>
+            <div class="kv-row"><span>CN8 Billed Item:</span><span class="kv-val">7604 21 00</span></div>
+            <div class="kv-row"><span>Net Mass / PO Ref:</span><span class="kv-val" id="valPoC">23,900 kg | PO: MISSING</span></div>
+            <div class="kv-row"><span>Payee Legal Name:</span><span class="kv-val">Danube Rail Sped s.r.o.</span></div>
+          </div>
+        </div>
+
+        <div class="sim-outcome" id="simOutcomeBox">
+          <strong>Downstream Consequence (Unscreened Drift):</strong> Every file passed its isolated syntax schema, yet the 650 kg mass discrepancy between ICS2 and the rail consist plus the missing buyer PO reference in the EN 16931 XML triggers (1) a port-to-rail customs/terminal hold &amp; demurrage, (2) a corrupted quarterly CBAM embedded-emissions ledger &amp; UCC Art. 31 audit variance, and (3) automatic Accounts Payable rejection of the freight invoice.
+        </div>
+      </div>
+
+      <!-- Official Tooling Inventory Table -->
+      <h3>Inventory of Official 2027 Pre-Check Artifacts &amp; Sandboxes</h3>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>2027 Regime / Domain</th>
+              <th>Available Pre-Check / Sandbox Mechanism</th>
+              <th>Machine-Readable Rule Artifact</th>
+              <th>Why It Cannot Serve as a Unified Pre-Flight Portal</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>EU eFTI</strong><br/><span style="font-size:11.5px;color:var(--text-muted);">Reg. 2020/1056</span></td>
+              <td>EC DIGIT Interoperability Test Bed (ITB) &amp; national eFTI Gate test suites</td>
+              <td>XML / XSD subsets mapped to UN/CEFACT MMT (Impl. Reg. 2024/1942 &amp; 2025/2243)</td>
+              <td>Built to certify eFTI platform software &amp; eDelivery nodes, not for multi-party shipper/forwarder pre-shipment validation.</td>
+            </tr>
+            <tr>
+              <td><strong>B2B E-Invoicing</strong><br/><span style="font-size:11.5px;color:var(--text-muted);">DE, PL, SK, FR</span></td>
+              <td>KoSIT Validator (DE), OpenPeppol BIS 3.0 tools, Poland KSeF Test API FA(3)</td>
+              <td>EN 16931 XSD + ISO Schematron tax/arithmetic rule sets (CLI / Docker)</td>
+              <td>Verifies XML structure and VAT math accurately, while remaining blind to whether billed weights, containers, or incoterms match eCMR/CIM.</td>
+            </tr>
+            <tr>
+              <td><strong>EU Customs (ICS2)</strong><br/><span style="font-size:11.5px;color:var(--text-muted);">ENS &amp; UCC Prep</span></td>
+              <td>STI-STP Self-Conformance via EU Customs Trader Portal + CIRCABC Known Error Lists</td>
+              <td>XML IE-message rules, mandatory EORI/HS6 checks &amp; official stop-word lists</td>
+              <td>Requires EORI, EU Login, UUM&amp;DS delegation, and mutual-TLS certificates; validates ENS alone without checking ERP or rail manifests.</td>
+            </tr>
+            <tr>
+              <td><strong>Rail TEL TSI &amp; RINF</strong><br/><span style="font-size:11.5px;color:var(--text-muted);">Impl. Reg. 2026/253</span></td>
+              <td>Local RDF graph validation using ERA-published ontology resources</td>
+              <td>ERA Ontology v4.0.0 W3C SHACL shapes &amp; OGC GeoSPARQL topology checks</td>
+              <td>Validates track topology, Primary Location Codes (PLCs), and train parameters locally without linking commercial customs or eBL state.</td>
+            </tr>
+            <tr>
+              <td><strong>EUDR &amp; Battery DPP</strong><br/><span style="font-size:11.5px;color:var(--text-muted);">TRACES &amp; DPP Reg.</span></td>
+              <td>EUDR ACCEPTANCE replica server &amp; CEN/CENELEC JTC24 DPP Registry test env</td>
+              <td>GeoJSON polygon checks, HS rules, DDS reference validation &amp; QR identifier schemas</td>
+              <td>Requires separate API credentials; confirms the standalone DDS/DPP record without verifying whether customs declarations cite the matching ID.</td>
+            </tr>
+            <tr>
+              <td><strong>Maritime / Port PCS</strong><br/><span style="font-size:11.5px;color:var(--text-muted);">DCSA eBL &amp; EMSW</span></td>
+              <td>DCSA GitHub schema tools &amp; port-specific MNSW / PCS onboarding sandboxes</td>
+              <td>OpenAPI / JSON Schema (DCSA eBL, T&amp;T) &amp; UN/EDIFACT (COPRAR, BAPLIE, VERMAS)</td>
+              <td>Port- or carrier-scoped; stops at the terminal exit gate unless bound forward via an epoch-bound Container Cycle ID.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Reference Architecture Strip -->
+      <div class="arch-strip">
+        <div class="eyebrow" style="color:#065f46;margin-bottom:4px;">Zero-CapEx Reference Pattern &bull; Stateless Pre-Validation Gate (Poka-Yoke)</div>
+        <p style="margin:0;font-size:13px;color:var(--text);">
+          <strong>Closing the Gap Before July–September 2027:</strong> Wrap official Layer-1 open artifacts (EN 16931 Schematron, eFTI XSDs, ERA SHACL shapes, ICS2 stop-word rules, ISO 6346 BIC check-digit math) inside a <strong>stateless, zero-retention pre-validation service</strong> keyed to one <strong>Temporal Container Cycle ID</strong> (scoped from stuffing to final delivery, empty return, loss, or damage). Deterministically flag <strong>Red / Yellow / Green</strong> cross-document drift 24 hours before vessel berth or rail gate-in—raising First-Time-Through (FTT) yield across customs, corridor operations, and Accounts Payable without storing proprietary commercial data.
+        </p>
+      </div>
+    </section>
+
+    <div class="footer-note">
+      <span>Open-ZeST Working Group (open-zest/zest-core) &bull; Vendor-Neutral Reference Exhibit</span>
+      <span>Standalone HTML &bull; No External Dependencies &bull; Apache License 2.0</span>
+    </div>
+  </div>
+
+  <script>
+    function switchView(mode, btn) {
+      var buttons = document.querySelectorAll('.tab-btn');
+      buttons.forEach(function(b) { b.classList.remove('active'); });
+      btn.classList.add('active');
+
+      var p1 = document.getElementById('panel-part1');
+      var p2 = document.getElementById('panel-part2');
+
+      if (mode === 'part1') {
+        p1.classList.add('active');
+        p2.classList.remove('active');
+      } else if (mode === 'part2') {
+        p1.classList.remove('active');
+        p2.classList.add('active');
+      } else {
+        p1.classList.add('active');
+        p2.classList.add('active');
+      }
+    }
+
+    var currentCategory = 'ALL';
+
+    function filterMandates(category, btn) {
+      currentCategory = category;
+      var pills = document.querySelectorAll('.filter-pill');
+      pills.forEach(function(p) { p.classList.remove('active'); });
+      btn.classList.add('active');
+      applySearch();
+    }
+
+    function applySearch() {
+      var query = (document.getElementById('mandateSearch').value || '').toLowerCase();
+      var rows = document.querySelectorAll('#mandatesTable tbody tr');
+      rows.forEach(function(row) {
+        var cat = row.getAttribute('data-cat');
+        var text = row.innerText.toLowerCase();
+        var catMatch = (currentCategory === 'ALL') || (cat === currentCategory);
+        var textMatch = !query || text.indexOf(query) !== -1;
+        row.style.display = (catMatch && textMatch) ? '' : 'none';
+      });
+    }
+
+    function setSimMode(mode) {
+      var btnSilo = document.getElementById('btnFalseGreen');
+      var btnGated = document.getElementById('btnPokaYoke');
+      var badgeB = document.getElementById('badgeDocB');
+      var badgeC = document.getElementById('badgeDocC');
+      var massB = document.getElementById('valMassB');
+      var hsB = document.getElementById('valHsB');
+      var poC = document.getElementById('valPoC');
+      var outcome = document.getElementById('simOutcomeBox');
+
+      if (mode === 'silo') {
+        btnSilo.classList.add('active');
+        btnGated.classList.remove('active');
+        badgeB.className = 'badge badge-green';
+        badgeB.innerText = 'XSD PASS';
+        badgeC.className = 'badge badge-green';
+        badgeC.innerText = 'SCHEMATRON PASS';
+        massB.classList.remove('conflict');
+        hsB.classList.remove('conflict');
+        poC.classList.remove('conflict');
+        outcome.className = 'sim-outcome';
+        outcome.innerHTML = '<strong>Downstream Consequence (Unscreened Drift):</strong> Every file passed its isolated syntax schema, yet the 650 kg mass discrepancy between ICS2 and the rail consist plus the missing buyer PO reference in the EN 16931 XML triggers (1) a port-to-rail customs/terminal hold &amp; demurrage, (2) a corrupted quarterly CBAM embedded-emissions ledger &amp; UCC Art. 31 audit variance, and (3) automatic Accounts Payable rejection of the freight invoice.';
+      } else {
+        btnSilo.classList.remove('active');
+        btnGated.classList.add('active');
+        badgeB.className = 'badge badge-red';
+        badgeB.innerText = 'INVARIANT HOLD';
+        badgeC.className = 'badge badge-red';
+        badgeC.innerText = 'AP GATE HOLD';
+        massB.classList.add('conflict');
+        hsB.classList.add('conflict');
+        poC.classList.add('conflict');
+        outcome.className = 'sim-outcome gated';
+        outcome.innerHTML = '<strong>Upstream Poka-Yoke Resolution (24h Pre-Berth):</strong> Stateless cross-document check binds Docs A, B, and C to Cycle ID <code>TGMU2604172-2027Q3-RO-SK</code>, blocks dispatch on RED invariant mismatch (650 kg gross-mass delta, HS6/NHM drift, missing EN 16931 PO reference), and returns exact line-level fixes to the forwarder before the box touches the terminal gate or triggers an AP rejection.';
+      }
+    }
+  </script>
+</body>
+</html>
