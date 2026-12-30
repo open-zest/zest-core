@@ -83,3 +83,9 @@ Discrete-event terminal and rail-corridor simulations in [`open-zest/zest-core`]
 ## Bottleneck & Continuity Diagnostic Exhibit
 
 * **VTE Diagnostic:** [Open Interactive Diagnostic](../../exhibits/zest_vte_diagnostic.html)
+
+---
+
+## 2027 Enforcement Triage & Pre-Validation Tooling Audit
+
+For the chronological breakdown of all 18 statutory 2027 EU milestones—and why isolated single-file syntax validators leave a cross-document pre-validation blind spot ahead of July–September 2027—see **[2027 Mandates & Pre-Check Gap](2027-mandates-and-precheck-gap.md)**.

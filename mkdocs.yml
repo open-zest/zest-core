@@ -34,6 +34,7 @@ draft_docs: |
 not_in_nav: |
   /series/s01/*.md
   /series/s2.md
+  /series/mandate-convergence-2027.md
 
 nav:
   - Home: index.md
